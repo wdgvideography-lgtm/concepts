@@ -62,7 +62,11 @@ tr.sec>td{background:var(--band)!important;color:var(--band-ink);font-weight:600
 tr.tot>td{background:#f3ebe1!important;font-weight:600;border-top:2px solid var(--claret-dk)}
 td.why{color:var(--ink2);font-style:italic;font-size:12px;white-space:normal;min-width:14rem}
 td.wrap{white-space:normal;min-width:12rem}
+td.nl{white-space:pre-line}
+.noteadd textarea{min-height:3.2rem}
 td.inp{background:var(--input)!important}
+td.lab{white-space:normal;min-width:8rem}
+td.inp select{width:11rem}
 td input,td select{background:var(--input);color:var(--input-ink);border:1px solid var(--input-bd);border-radius:2px;padding:2px 5px;font:inherit;text-align:right;width:8.5rem}
 td input:focus,td select:focus{outline:2px solid var(--input-ink);outline-offset:0}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
@@ -88,6 +92,7 @@ td input[type=checkbox]{width:17px;height:17px;accent-color:var(--claret-dk);ver
 .dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px double var(--claret);padding-bottom:12px;margin-bottom:4px}
 .dtop h2{font-size:20px}
 .dtop .ref{margin-top:3px}
+.nextstep{margin:12px 0 0;padding:8px 10px;background:#fcfaf6;border:1px solid var(--grid);border-left:3px solid var(--claret);font-size:13.5px}
 .close{border:1px solid var(--rule);background:#fff;padding:6px 12px;cursor:pointer;font-size:13px;border-radius:2px;flex:none}
 .paper .sh{border-color:var(--rule)}
 label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
@@ -135,10 +140,68 @@ td textarea.tpl{width:100%;min-height:9rem;border:1px solid var(--input-bd);back
 .ph code{background:#f3ebe1;padding:1px 5px;border-radius:2px;font-size:11.5px}
 tr[data-diary],tr[data-ag],tr[data-rec],tr[data-cmp]{cursor:pointer}
 tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:hover>td{background:var(--hover)}
+.srch{max-width:76rem;margin:10px auto 0;padding:0 20px;position:relative}
+.srch input{width:100%;max-width:26rem;padding:7px 10px;border:1px solid #cbbfae;border-radius:2px;background:#fff;font-size:13.5px}
+.srch input:focus{outline:2px solid var(--claret);outline-offset:0}
+.sres{position:absolute;left:20px;right:20px;max-width:40rem;top:40px;background:#fff;border:1px solid #cfc3b0;box-shadow:0 10px 30px rgba(40,28,24,.18);z-index:30;display:none;max-height:60vh;overflow:auto}
+.sres.on{display:block}
+.sres .sh{margin:0;border:0}
+.welcome{background:#fff;border:1px solid #cfc3b0;max-width:46rem;margin:6px auto 0;padding:30px 34px;font-size:15px;line-height:1.6}
+.welcome h1{font-size:26px;color:var(--claret);margin-bottom:14px}
+.welcome ol{padding-left:20px}.welcome li{margin:4px 0}
+.welcome .sig{font-family:var(--serif);font-size:18px;margin-top:4px}
+.phonebar{display:none}
+.cust-page{max-width:420px;margin:16px auto 0;border:10px solid #2b2522;border-radius:28px;overflow:hidden;background:var(--paper)}
+.cust-page .ch{background:#fff;border-bottom:3px double var(--claret);padding:14px 16px}
+.cust-page .ch b{font-family:var(--serif);color:var(--claret);font-size:19px}
+.cust-page .cb{padding:14px 16px}
+.cust-page .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--grid);padding:10px 0}
+.cust-page .row2:last-child{border-bottom:0}
+.up{position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.track{display:flex;gap:3px;margin:8px 0 4px}.track i{flex:1;height:5px;background:var(--grid)}.track i.on{background:var(--claret)}
+@media (max-width:640px){
+  table.stack thead{display:none}
+  table.stack tr{display:block;border-bottom:1px solid var(--rule)}
+  table.stack tr.sec,table.stack tr.tot{border-bottom:0}
+  table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal;padding:5px 10px;text-align:right}
+  table.stack td:first-child{padding-top:9px}
+  table.stack td:last-child{padding-bottom:9px}
+  table.stack td::before{content:attr(data-l);color:var(--ink2);font-size:12px;text-align:left;flex:none;max-width:45%}
+  table.stack td[data-l=""]::before{content:none}
+  table.stack tr.sec td,table.stack tr.tot td{justify-content:flex-start}
+  table.stack td.wrap,table.stack td.why{min-width:0}
+  table:not(.stack) td{white-space:normal;overflow-wrap:anywhere}
+  table:not(.stack) td.wrap,table:not(.stack) td.why{min-width:0}
+  table:not(.stack) td.n{white-space:nowrap}
+  table.stack td:empty{display:none}
+  table.stack td .cv{flex:1;min-width:0;text-align:right}
+  /* label | figure sheets (quote, accounts, report, savings): one line per item, the note underneath */
+  table.kv thead{display:none}
+  table.kv tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-bottom:1px solid var(--grid)}
+  table.kv td{border:0;white-space:normal;padding:7px 10px}
+  table.kv td[colspan]{grid-column:1/-1}
+  table.kv td.why{grid-column:1/-1;min-width:0;padding:0 10px 7px}
+  table.kv td.why:empty,table.kv td:empty{display:none}
+  table.kv td input{width:7.5rem}
+  td{white-space:normal}
+  .acts{display:grid;grid-template-columns:1fr 1fr}
+  .acts .btn{padding:10px 6px;font-size:13px}
+  .acts .btn.wide{grid-column:1/-1}
+  .note{padding:6px 10px;font-size:12px}
+  .idx{flex-wrap:wrap;overflow:visible;padding:0 14px;margin-top:10px}
+  .idx button{padding:6px 8px 5px;font-size:13px}
+  .note .long{display:none}
+  .phonebar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .phonebar .btn{padding:12px 8px;font-size:14px}
+  .welcome{padding:20px 18px;font-size:14.5px}
+}
+@media print{.srch,.guide,.note,.idx{display:none!important}}
 .foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:11.5px;color:var(--ink2)}
 
 @keyframes lay{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #view>*{animation:lay .45s cubic-bezier(.2,.8,.2,1) backwards}
+#view.still>*{animation:none}
 #view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}#view>*:nth-child(n+4){animation-delay:.12s}
 .lh{animation:lay .6s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -163,10 +226,11 @@ tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:
   </div>
   <nav class="idx" id="idx" aria-label="Sections"></nav>
 </header>
+<div class="srch"><input id="q" type="search" placeholder="Search farms, deals, lenders, phone numbers…" autocomplete="off" aria-label="Search everything"><div class="sres" id="sres"></div></div>
 
 <main class="page">
   <div class="guide" id="guide"></div>
-  <div class="note" role="note"><span>Demonstration copy. Customers, lenders' decisions and figures are samples, and nothing is actually sent. Changes stay on this device.</span><button type="button" id="reset">Start the demonstration again</button></div>
+  <div class="note" role="note"><span>Demonstration copy: nothing is really sent.<span class="long"> Customers, lenders' decisions and figures are samples, and changes stay on this device.</span></span><span>Questions? <a href="tel:+447584065559">Ring Will, 07584 065559</a> · <button type="button" id="rewel" class="linkb" style="font-size:12.5px">Will's note</button> · <button type="button" id="reset">Start again</button></span></div>
   <div id="view"></div>
   <div class="foot" id="foot">Wadland Finance is a trading style of A.J. Wadland Ltd, a credit broker, not a lender. Office system prepared for A.J. Wadland Ltd by WDG Videography, Cheltenham.</div>
 </main>
@@ -178,11 +242,23 @@ tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:
 <script>
 (function(){
 "use strict";
-const KEY="wadland-demo-v6";
+const KEY="wadland-demo-v8", OLDKEYS=["wadland-demo-v8c","wadland-demo-v8b","wadland-demo-v7"];
 const STAGES=["Proposal received","With lender","Approved","Documents signed","Paid out"];
 let LENDERS=["Aldermore","BNP Paribas","Close Asset Finance","Northridge Finance","Santander"];
 let PRODUCTS=["Hire purchase","Finance lease","Business loan"];
-let DOCS=["Identity and address verified","Initial disclosure document issued","Demands and needs recorded","Last two years' accounts received","Supplier's invoice received","Proposal form signed","Finance agreement signed (e-sign)","Supplier paid by lender"];
+/* First three are the pre-contract checks (Compliance page). First five are what the customer is asked for. */
+let DOCS=["Identity and address verified","Terms of business issued (broker status, panel and commission)","Needs and circumstances recorded","Last two years' accounts received","Supplier's invoice received","Proposal signed, with consent to a credit search","Finance agreement signed (e-sign)","Delivery and acceptance note signed","Supplier paid by lender"];
+/* Who the customer is decides whether the Consumer Credit Act applies. */
+const BTYPES=["Not recorded","Limited company or LLP","Partnership of 4 or more","Partnership of 2 or 3","Sole trader"];
+const USES=["Not checked yet","Mainly business","Mainly private"];
+function regOf(btype,use,credit){
+  if(btype==="Limited company or LLP"||btype==="Partnership of 4 or more") return {s:"Not regulated",ok:1,why:"The customer is not an individual under the Consumer Credit Act."};
+  if(btype!=="Sole trader"&&btype!=="Partnership of 2 or 3") return {s:"Check: customer type",ok:0,why:"Record whether it's a company, a partnership or a sole trader."};
+  if(use==="Mainly private") return {s:"Regulated",ok:1,why:"Mainly private use. Use the lender's regulated paperwork. Consumer Duty applies."};
+  if(credit<=25000) return {s:"Regulated",ok:1,why:"£25,000 or less to a sole trader or small partnership. Use the lender's regulated paperwork. Consumer Duty applies."};
+  if(use==="Mainly business") return {s:"Exempt: business declaration",ok:1,why:"Over £25,000 and mainly for the business. Exempt only if the customer signs the business declaration in the agreement."};
+  return {s:"Check: business or private use",ok:0,why:"Over £25,000 to a sole trader or small partnership. Exempt only if it's mainly for the business and the customer signs the business declaration."};
+}
 const DEF_TPL={
  reply:"Dear {first},\n\nThank you for your enquiry about finance for the {goods}. I'll ring you today to talk it through.\n\nTo get things moving, it helps to have:\n- the supplier's quote or invoice\n- your last two years' accounts\n\nYou can reply to this email with photos of them.",
  docs:"Dear {first},\n\nTo get your finance for the {goods} to the lender, I just need:\n\n{list}\n\nReply to this email with photos, or use the upload link below.",
@@ -193,31 +269,31 @@ const DEF_TPL={
 };
 const DEF_CFG=()=>({
  biz:{name:"Wadland Finance",company:"A.J. Wadland Ltd",addr:"Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS",office:"01242 890524",mobile:"07825 152306",email:"andrew.wadland@btconnect.com",frn:"595373",signoff:"Andrew Wadland",greeting:"Kind regards"},
- lenders:[{name:"Aldermore",comm:2,contact:"Broker team"},{name:"BNP Paribas",comm:2,contact:"Agriculture desk"},{name:"Close Asset Finance",comm:2,contact:"New business team"},{name:"Northridge Finance",comm:2,contact:"Payouts"},{name:"Santander",comm:2,contact:"Consumer finance"}],
+ lenders:[{name:"Aldermore",comm:2.5,contact:"Broker team"},{name:"BNP Paribas",comm:2.5,contact:"Agriculture desk"},{name:"Close Asset Finance",comm:2.5,contact:"New business team"},{name:"Northridge Finance",comm:2.5,contact:"Broker support"},{name:"Santander",comm:2.5,contact:"Asset finance team"}],
  products:["Hire purchase","Finance lease","Business loan"],
  docs:DOCS.slice(),
- costs:[{l:"Office",a:850},{l:"Vehicle and fuel",a:420},{l:"Telephone and broadband",a:65},{l:"Professional indemnity insurance",a:110},{l:"Software and e-signing",a:60},{l:"Sundries",a:120}],
+ costs:[{l:"Office",a:850},{l:"Vehicle and fuel",a:420},{l:"Telephone and broadband",a:65},{l:"Professional indemnity insurance",a:110},{l:"FCA and Ombudsman fees",a:60},{l:"Software and e-signing",a:60},{l:"Sundries",a:120}],
  tpl:Object.assign({},DEF_TPL)
 });
 const day=864e5, today=new Date(); today.setHours(9,0,0,0);
 const d=o=>new Date(today.getTime()+o*day).toISOString();
 
 function seed(){
-  const deal=(id,client,contact,phone,goods,supplier,product,price,dep,term,lender,lref,rate,comm,stage,docsDone,daysAgo,notes)=>({id,client,contact,phone,goods,supplier,product,price,dep,term,lender,lref,rate,comm,stage,docs:DOCS.map((n,i)=>i<docsDone?d(Math.min(0,-daysAgo+i)):null),notes,log:[{at:d(-daysAgo),t:"Enquiry received via website quote form"},{at:d(Math.min(0,-daysAgo+1)),t:"Proposal prepared and sent to "+lender}]});
+  const deal=(id,client,contact,phone,goods,supplier,product,price,dep,term,lender,lref,rate,stage,docsDone,daysAgo,notes,btype,use)=>({id,client,contact,phone,goods,supplier,product,price,dep,term,lender,lref,rate,comm:Math.round((price-dep)*0.025),stage,btype,use,vuln:"",docs:DOCS.map((n,i)=>(Array.isArray(docsDone)?docsDone.includes(i):i<docsDone)?d(i<=5?-daysAgo:Math.min(0,-daysAgo+i)):null),notes,log:[{at:d(-daysAgo),t:"Enquiry received via website quote form"},...(stage!=="Proposal received"?[{at:d(Math.min(0,-daysAgo+1)),t:"Proposal prepared and sent to "+lender}]:[])]});
   return {
     deals:[
-      deal("WF/2611","Brook End Farm","Tom Hadley","07700 900311","40 in-calf Holstein Friesian heifers","Cirencester Market (auction)","Hire purchase",76000,7600,48,"Close Asset Finance","CAF-884120",6.9,1520,"With lender",4,2,"Wants them on farm before the end of the month. Auction completion Friday."),
-      deal("WF/2608","Hillside Dairy Partners","Sarah Pike","07700 900472","50-point rotary parlour and installation","Parlour installer, quote no. 4412","Hire purchase",142000,28400,60,"BNP Paribas","BNPP-AG-31207",7.4,2840,"Approved",5,9,"Install booked for spring. Deposit from own funds."),
-      deal("WF/2604","Coldharbour Contracting","Gareth Lane","07700 900128","Used 240hp tractor, 2021, 3,100 hours","Main dealer, Gloucester","Finance lease",89500,17900,48,"Northridge Finance","NRF-552918",7.9,1790,"Documents signed",7,14,"Lender to pay dealer on receipt of delivery note."),
-      deal("WF/2599","Manor Farm (J & R Ellis)","Rachel Ellis","07700 900655","Telehandler, 2023","Main dealer, Stroud","Hire purchase",61200,9180,36,"Aldermore","ALD-7710453",7.2,1220,"Paid out",8,21,"Complete."),
-      deal("WF/2614","Dene Valley Forestry","Mark Osborne","07700 900891","Eight-wheel forwarder","Importer, Hereford","Hire purchase",118000,23600,60,"Santander","SAN-CF-90412",7.6,2360,"Proposal received",1,1,"Three years' accounts to come from their accountant."),
-      deal("WF/2612","Westfield Livery","Emma Clarke","07700 900234","7.5 tonne horsebox","Coachbuilder, Worcestershire","Hire purchase",54000,10800,48,"Close Asset Finance","",8.4,1080,"Proposal received",2,3,"Part private use: check whether the agreement is regulated."),
-      deal("WF/2609","Upper Barn Farm","Phil Watts","07700 900517","Double-cab pickup","Dealer, Swindon","Hire purchase",38500,5775,48,"Northridge Finance","NRF-553071",8.1,770,"Approved",4,6,""),
-      deal("WF/2602","Brook End Farm","Tom Hadley","07700 900311","Slurry tanker, 2,500 gallon","Dealer, Malmesbury","Hire purchase",29800,4470,36,"Aldermore","ALD-7709988",7.5,600,"Paid out",8,30,"Complete.")
+      deal("WF/2611","Brook End Farm","Tom Hadley","07700 900311","40 in-calf Holstein Friesian heifers","Cirencester Market (auction)","Hire purchase",76000,7600,48,"Close Asset Finance","CAF-884120",6.9,"With lender",[0,1,2,3,5],2,"Wants them on farm before the end of the month. Auction completion Friday.","Partnership of 2 or 3","Mainly business"),
+      deal("WF/2608","Hillside Dairy Partners","Sarah Pike","07700 900472","20/40 herringbone parlour with ACRs, and installation","Parlour installer, quote no. 4412","Hire purchase",142000,28400,60,"BNP Paribas","BNPP-AG-31207",7.4,"Approved",6,9,"Install booked for spring. Deposit from own funds.","Partnership of 4 or more","Mainly business"),
+      deal("WF/2604","Coldharbour Contracting","Gareth Lane","07700 900128","Used 240hp tractor, 2021, 3,100 hours","Main dealer, Gloucester","Finance lease",89500,17900,48,"Northridge Finance","NRF-552918",7.9,"Documents signed",8,14,"Lender pays the dealer once the signed delivery note is in.","Limited company or LLP","Mainly business"),
+      deal("WF/2599","Manor Farm (J & R Ellis)","Rachel Ellis","07700 900655","Telehandler, 2023","Main dealer, Stroud","Hire purchase",61200,9200,36,"Aldermore","ALD-7710453",7.2,"Paid out",9,21,"Complete.","Partnership of 2 or 3","Mainly business"),
+      deal("WF/2614","Dene Valley Forestry","Mark Osborne","07700 900891","Used eight-wheel forwarder, 2019","Importer, Hereford","Hire purchase",118000,23600,60,"Santander","",7.6,"Proposal received",[0,1],1,"Three years' accounts to come from their accountant.","Limited company or LLP","Mainly business"),
+      deal("WF/2612","Westfield Livery","Emma Clarke","07700 900234","Used 7.5 tonne horsebox","Coachbuilder, Worcestershire","Hire purchase",54000,10800,48,"Close Asset Finance","",8.4,"Proposal received",[0,1],3,"For the livery yard and for Emma's own competing. Over £25,000, so it is exempt only if it's mainly for the business and she signs the business declaration. Check the use with her before it goes to the lender.","Sole trader","Not checked yet"),
+      deal("WF/2609","Upper Barn Farm","Phil Watts","07700 900517","Double-cab pickup","Dealer, Swindon","Hire purchase",38500,6500,48,"Northridge Finance","NRF-553071",8.1,"Approved",6,6,"Mostly farm work. Business declaration goes in the agreement.","Sole trader","Mainly business"),
+      deal("WF/2602","Brook End Farm","Tom Hadley","07700 900311","Slurry tanker, 2,500 gallon","Dealer, Malmesbury","Hire purchase",29800,4800,36,"Aldermore","ALD-7709988",7.5,"Paid out",9,30,"Complete.","Partnership of 2 or 3","Mainly business")
     ],
     enquiries:[
       {id:"E-118",name:"Lucy Harper",farm:"Abbots Farm",phone:"07700 900742",goods:"Used combine harvester",amount:165000,at:d(0),src:"Website quote form"},
-      {id:"E-117",name:"Owen Price",farm:"Pen-y-Bryn Dairy",phone:"07700 900193",goods:"60 dairy cows",amount:96000,at:d(-1),src:"Telephone, office"},
+      {id:"E-117",name:"Owen Price",farm:"Pen-y-Bryn Dairy",phone:"07700 900193",goods:"60 dairy cows",amount:114000,at:d(-1),src:"Telephone, office"},
       {id:"E-116",name:"Hannah Moss",farm:"Moss & Sons Haulage",phone:"07700 900860",goods:"Bale trailer",amount:14500,at:d(-2),src:"Website quote form"},
       {id:"E-119",name:"Jim Cotton",farm:"Hollow Lane Farm",phone:"07700 900408",goods:"Solar panels on the grain store",amount:60000,at:d(0),src:"Email, read by the system"}
     ],
@@ -235,16 +311,23 @@ function seed(){
       {id:"A4",client:"Coldharbour Contracting",goods:"Hedge cutter",lender:"Close Asset Finance",ends:d(175)}
     ],
     received:[
-      {deal:"WF/2599",client:"Manor Farm (J & R Ellis)",lender:"Aldermore",amt:1220,at:d(-12)},
-      {deal:"WF/2602",client:"Brook End Farm",lender:"Aldermore",amt:600,at:d(-24)},
+      {deal:"WF/2599",client:"Manor Farm (J & R Ellis)",lender:"Aldermore",amt:1300,at:d(-12)},
+      {deal:"WF/2602",client:"Brook End Farm",lender:"Aldermore",amt:625,at:d(-24)},
       {deal:"WF/2588",client:"Kemble Grange",lender:"BNP Paribas",amt:2150,at:d(-38)},
-      {deal:"WF/2581",client:"Ashwell Farm",lender:"Santander",amt:1640,at:d(-49)}
+      {deal:"WF/2581",client:"Ashwell Farm",lender:"Santander",amt:1640,at:d(-49)},
+      {deal:"WF/2577",client:"Kemble Grange",lender:"Close Asset Finance",amt:980,at:d(-63)},
+      {deal:"WF/2570",client:"Hollybush Farm",lender:"Northridge Finance",amt:1460,at:d(-79)},
+      {deal:"WF/2566",client:"Coln Bank Dairy",lender:"BNP Paribas",amt:3120,at:d(-95)},
+      {deal:"WF/2561",client:"Westwood Contracting",lender:"Aldermore",amt:1230,at:d(-118)},
+      {deal:"WF/2555",client:"Manor Farm (J & R Ellis)",lender:"Close Asset Finance",amt:870,at:d(-140)},
+      {deal:"WF/2549",client:"Brook End Farm",lender:"Close Asset Finance",amt:2240,at:d(-163)},
+      {deal:"WF/2541",client:"Upper Barn Farm",lender:"Santander",amt:690,at:d(-190)}
     ],
     complaints:[],
     cfg:DEF_CFG(),
     emails:[
-      {id:"M1",from:"Close Asset Finance, new business team",at:d(0),subj:"Credit approval: Brook End Farm, your ref WF/2611",body:"Good morning Andrew,\n\nWe are pleased to approve the above proposal for £68,400 over 48 months at 6.9%.\n\nConditions: confirmation of herd numbers on delivery and the auction invoice before payout.\n\nKind regards\nNew Business",att:"",did:"This is an approval for WF/2611. Mark the deal as approved and put the two conditions on the file.",status:"suggest",act:"approve:WF/2611"},
-      {id:"M2",from:"Tom Hadley, Brook End Farm",at:d(0),subj:"Re: a few things I need",body:"Morning Andrew,\n\nAccounts attached as asked. Ring me if you need anything else.\n\nTom",att:"Brook End accounts 2024-25.pdf",did:"Saved the accounts to WF/2611 and ticked \u2018Last two years\u2019 accounts received\u2019.",status:"done"},
+      {id:"M1",from:"Close Asset Finance, new business team",at:d(0),subj:"Credit approval: Brook End Farm, your ref WF/2611",body:"Good morning Andrew,\n\nWe are pleased to approve the above proposal for £68,400 over 48 months, on the terms set out in the proposal.\n\nConditions before payout: the auction invoice, and the ear tag numbers of the heifers once they are on farm.\n\nKind regards\nNew Business",att:"",did:"This is an approval for WF/2611. Mark the deal as approved and put the two payout conditions on the file.",status:"suggest",act:"approve:WF/2611"},
+      {id:"M2",from:"Tom Hadley, Brook End Farm",at:d(-2),subj:"Re: a few things I need",body:"Morning Andrew,\n\nAccounts attached as asked. Ring me if you need anything else.\n\nTom",att:"Brook End accounts 2024-25.pdf",did:"Saved the accounts to WF/2611 and ticked \u2018Last two years\u2019 accounts received\u2019.",status:"done"},
       {id:"M3",from:"Northridge Finance, payouts",at:d(0),subj:"Payout and commission remittance: WF/2604 Coldharbour Contracting",body:"Dear Andrew,\n\nWe confirm payment to the supplier today for the above agreement.\n\nCommission due to A.J. Wadland Ltd: £1,790.00, paid by BACS today.\n\nRegards\nPayouts",att:"Remittance WF-2604.pdf",did:"The lender has paid the dealer and your commission. Mark WF/2604 as paid out and put £1,790 in the books.",status:"suggest",act:"paid:WF/2604"},
       {id:"M4",from:"Jim Cotton, Hollow Lane Farm",at:d(0),subj:"Solar panels",body:"Hello, do you do finance on solar panels? Looking at about £60k for the grain store roof. Jim Cotton, Hollow Lane Farm, 07700 900408",att:"",did:"New enquiry E-119 created, acknowledged by email and put on today\u2019s list.",status:"done"},
       {id:"M5",from:"Gareth Lane, Coldharbour Contracting",at:d(-1),subj:"Delivery note for the tractor",body:"Andrew, delivery note attached, tractor's here. Cheers, Gareth",att:"Delivery note 55817.pdf",did:"Saved the delivery note to WF/2604 and sent it on to Northridge Finance.",status:"done"},
@@ -255,12 +338,43 @@ function seed(){
     tour:{form:false,deal:false,quote:false,inbox:false,proposal:false,docs:false,renewal:false,saves:false}
   };
 }
-let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.deals||!S.cfg) S=seed();
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+/* Bring saved data (this version or v7) up to date, filling anything missing so nothing breaks. */
+function migrate(s){
+  if(!s||typeof s!=="object"||!Array.isArray(s.deals)) return null;
+  const F=seed(), arr=k=>{if(!Array.isArray(s[k]))s[k]=F[k]};
+  ["enquiries","diary","agreements","received","complaints","emails"].forEach(arr);
+  if(!s.cfg||typeof s.cfg!=="object") s.cfg=DEF_CFG();
+  const c=s.cfg, D=DEF_CFG();
+  c.biz=Object.assign({},D.biz,c.biz||{});
+  if(!Array.isArray(c.lenders)||!c.lenders.length) c.lenders=D.lenders;
+  if(!Array.isArray(c.products)||!c.products.length) c.products=D.products;
+  if(!Array.isArray(c.docs)) c.docs=D.docs;
+  if(!Array.isArray(c.costs)) c.costs=D.costs;
+  c.tpl=Object.assign({},DEF_TPL,c.tpl||{});
+  s.sent=s.sent&&typeof s.sent==="object"?s.sent:{};
+  s.did=Object.assign({},F.did,s.did||{}); s.tour=Object.assign({},F.tour,s.tour||{});
+  s.deals.forEach(x=>{
+    ["client","contact","phone","goods","supplier","product","lender","lref","notes","vuln"].forEach(k=>{if(x[k]==null)x[k]=""});
+    ["price","dep","term","rate","comm"].forEach(k=>{x[k]=+x[k]||0});
+    if(x.term<1)x.term=1;
+    if(!STAGES.includes(x.stage)) x.stage=STAGES[0];
+    if(!BTYPES.includes(x.btype)) x.btype="Not recorded";
+    if(!USES.includes(x.use)) x.use="Not checked yet";
+    if(!Array.isArray(x.docs)) x.docs=[];
+    if(!Array.isArray(x.log)||!x.log.length) x.log=[{at:new Date().toISOString(),t:"Deal opened"}];
+  });
+  s.complaints.forEach(c=>{if(c.closed&&!c.closedAt)c.closedAt=c.at});
+  const mx=(a,f)=>a.reduce((m,v)=>Math.max(m,f(v)),0);
+  s.seq=Object.assign({deal:Math.max(2614,mx(s.deals,x=>+String(x.id).split("/")[1]||0),mx(s.received,r=>+String(r.deal).split("/")[1]||0)),enq:Math.max(119,mx(s.enquiries,q=>+String(q.id).slice(2)||0))},s.seq||{});
+  return s;
+}
+let S=[KEY,...OLDKEYS].reduce((s,k)=>s||migrate(load(k)),null)||migrate(seed());
 function syncCfg(){LENDERS=S.cfg.lenders.map(l=>l.name);PRODUCTS=S.cfg.products;DOCS=S.cfg.docs;S.deals.forEach(x=>{while(x.docs.length<DOCS.length)x.docs.push(null);if(x.docs.length>DOCS.length)x.docs.length=DOCS.length;});
   const b=S.cfg.biz;document.getElementById("addr").innerHTML=esc(b.company)+" · "+esc(b.addr)+"<br>Authorised and regulated by the Financial Conduct Authority · FRN "+esc(b.frn);
   document.getElementById("foot").textContent=b.name+" is a trading style of "+b.company+", a credit broker, not a lender. Office system prepared for "+b.company+" by WDG Videography, Cheltenham.";}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lc=s=>{s=String(s||"");return /^[A-Z][a-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s};
 const fill=(t,v)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
 const office=()=>{const b=S.cfg.biz;return "\n\n"+b.greeting+"\n\n"+b.signoff+"\n"+b.name+"\n"+b.office+(b.mobile?" · "+b.mobile:"");};
 
@@ -273,6 +387,10 @@ const monthly=(a,rate,n)=>{const r=rate/100/12;return r? a*r/(1-Math.pow(1+r,-n)
 const adv=x=>x.price-x.dep;
 const done=x=>x.docs.filter(Boolean).length;
 const live=()=>S.deals.filter(x=>x.stage!=="Paid out");
+/* Agreements ending within three calendar months (or already ended and not yet dealt with). */
+const endingSoon=a=>{const t=new Date(today);t.setMonth(t.getMonth()+3);return new Date(a.ends)<t};
+/* Lenders in Settings, plus any still on old deals or payments after being removed or renamed. */
+const allLenders=()=>[...new Set([...LENDERS,...S.deals.map(x=>x.lender),...S.received.map(r=>r.lender)].filter(Boolean))];
 const missing=()=>live().map(x=>({x,m:DOCS.filter((n,i)=>!x.docs[i]&&i<3)})).filter(o=>o.m.length);
 const $=id=>document.getElementById(id);
 
@@ -282,14 +400,15 @@ function sheet(title,btn,head,rows,foot,note){
 }
 const title=(h,p,right)=>`<div class="ttl"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${right||""}</div>`;
 
-const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["set","Settings"],["save","What it saves"]];
-let route="today";
+const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["rep","Monthly report"],["set","Settings"],["save","What it saves"]];
+let route=(()=>{try{return localStorage.getItem(KEY+"-seen")?"today":"welcome"}catch(e){return "welcome"}})();
 function idx(){
   const n={enq:S.enquiries.length,comp:missing().length,inbox:S.emails.filter(m=>m.status==="suggest").length};
   $("idx").innerHTML=TABS.map(([k,l])=>`<button type="button" data-go="${k}" ${route===k?'aria-current="page"':""}>${l}${n[k]?` (${n[k]})`:""}</button>`).join("");
 }
-function go(r){route=r;render();window.scrollTo({top:0});}
+function go(r){route=r;$("view").classList.remove("still");render();window.scrollTo({top:0});}
 document.addEventListener("click",e=>{
+  if(e.target.closest("a[href]")) return;
   const g=e.target.closest("[data-go]"); if(g){closeDoc();go(g.dataset.go);return;}
   const o=e.target.closest("[data-deal]"); if(o){openDeal(o.dataset.deal);return;}
   const q=e.target.closest("[data-enq]"); if(q){openEnq(q.dataset.enq);return;}
@@ -305,25 +424,33 @@ document.addEventListener("click",e=>{
 function vToday(){
   const L=live(), m=new Date();
   const recM=S.received.filter(r=>{const t=new Date(r.at);return t.getMonth()===m.getMonth()&&t.getFullYear()===m.getFullYear()}).reduce((a,r)=>a+r.amt,0);
-  const ending=S.agreements.filter(a=>new Date(a.ends)-today<100*day);
+  const ending=S.agreements.filter(endingSoon);
   const tdy=S.diary.filter(x=>new Date(x.at).toDateString()===today.toDateString());
-  const summary=`<tr><td>Advances with lenders</td><td class="n">${L.length}</td><td class="n">${gbp0(L.reduce((a,x)=>a+adv(x),0))}</td></tr>
-   <tr><td>Commission due on those deals</td><td class="n"></td><td class="n">${gbp0(L.reduce((a,x)=>a+x.comm,0))}</td></tr>
+  const summary=`<tr><td>Live deals (amount of credit)</td><td class="n">${L.length}</td><td class="n">${gbp0(L.reduce((a,x)=>a+adv(x),0))}</td></tr>
+   <tr><td>Commission expected on those deals</td><td class="n"></td><td class="n">${gbp0(L.reduce((a,x)=>a+x.comm,0))}</td></tr>
    <tr><td>Commission received this month</td><td class="n"></td><td class="n pos">${gbp0(recM)}</td></tr>
    <tr><td>Enquiries awaiting a reply</td><td class="n">${S.enquiries.length}</td><td class="n">${gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))}</td></tr>
    <tr><td>Agreements ending within three months</td><td class="n">${ending.length}</td><td class="n"></td></tr>`;
+  const tel=p=>p?`<a class="btn o mini" href="tel:${esc(String(p).replace(/\s/g,""))}">Ring</a>`:"";
   const actions=[
-    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Ring about the enquiry (already acknowledged): ${esc(q.goods)}, about ${gbp0(q.amount)}</td><td>${ds(q.at)}</td></tr>`),
-    ...missing().map(o=>`<tr data-deal="${o.x.id}"><td class="u">${o.x.id}</td><td>${esc(o.x.client)}</td><td class="wrap"><span class="miss">Outstanding:</span> ${o.m.join("; ")}</td><td>Before submission</td></tr>`),
-    ...L.filter(x=>x.stage==="With lender").map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chase ${esc(x.lender)} for a decision (ref ${esc(x.lref||"to follow")})</td><td>Today</td></tr>`)
+    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Ring ${esc(first(q.name))} about the ${esc(lc(q.goods))}, about ${gbp0(q.amount)}. Already acknowledged.</td><td>${ds(q.at)}</td><td>${tel(q.phone)}</td></tr>`),
+    ...missing().map(o=>`<tr data-deal="${o.x.id}"><td class="u">${o.x.id}</td><td>${esc(o.x.client)}</td><td class="wrap"><span class="miss">Outstanding:</span> ${esc(o.m.join("; "))}</td><td>Before submission</td><td>${tel(o.x.phone)}</td></tr>`),
+    ...L.filter(x=>x.stage==="With lender").map(x=>S.sent["chase:"+x.id]
+      ?`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chased ${esc(x.lender)} on ${ds(S.sent["chase:"+x.id])}. Ring them if no answer by tomorrow (ref ${esc(x.lref||"to follow")})</td><td>Tomorrow</td><td></td></tr>`
+      :`<tr data-job="chase:${esc(x.id)}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chase ${esc(x.lender)} for a decision. The email is written: check it and send (ref ${esc(x.lref||"to follow")})</td><td>Today</td><td></td></tr>`)
   ].join("");
-  return title("Today",dl(today.toISOString()))+
-  sheet("Done for you since you last looked","",["Job","Customer","Status",""],`<tr><td class="wrap">Read ${S.emails.length} emails: filed ${S.emails.filter(m=>m.status!=="suggest").length}, ${S.emails.filter(m=>m.status==="suggest").length} need your OK</td><td>Your inbox</td><td>${S.emails.some(m=>m.status==="suggest")?`<span class="miss">Waiting for you</span>`:`<span class="done">All filed</span>`}</td><td><button class="btn" style="padding:3px 10px;font-size:12px" type="button" data-go="inbox">Open inbox</button></td></tr>`+jobs().map(j=>`<tr><td class="wrap">${j.what}</td><td>${esc(j.who)}</td><td>${j.sent?`<span class="done">${j.auto?"Sent automatically":"Sent"} ${ds(j.sent)}</span>`:`<span class="miss">Drafted, ready to send</span>`}</td><td><button class="btn ${j.sent?"o":""}" style="padding:3px 10px;font-size:12px" type="button" data-job="${j.key}">${j.sent?"View":"Review and send"}</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nothing waiting.</td></tr>`,"The system writes these from what's on file. You check the wording and press send. In the full system they go by email from your own address.")+
-  sheet("Position at "+ds(today.toISOString()),"",["Item","#Number","#Value"],summary)+
-  sheet("Action list","",["Ref","Customer","Action","Received / due"],actions||`<tr><td colspan="4" class="muted">Nothing outstanding.</td></tr>`,"Click a line to open the enquiry or the deal file.")+
-  `<div class="cols"><div>${sheet("Diary for today",`<button type="button" data-go="diary">Full week</button>`,["Time","Appointment","Notes"],tdy.map(e=>`<tr data-diary="${S.diary.indexOf(e)}"><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments.</td></tr>`)}</div>
-  <div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join(""),"Worth a call: these customers will be replacing kit.")}</div></div>`;
+  const J=jobs(), wait=J.filter(j=>!j.sent), sentJ=J.filter(j=>j.sent), ask=S.emails.filter(m=>m.status==="suggest").length, filed=S.emails.length-ask;
+  const jobRow=j=>`<tr><td class="wrap">${j.what}</td><td>${esc(j.who)}</td><td>${j.sent?`<span class="done">${j.auto?"Sent automatically":"Sent"} ${ds(j.sent)}</span>`:`<span class="miss">Written, ready to send</span>`}</td><td><button class="btn ${j.sent?"o":""} mini" type="button" data-job="${esc(j.key)}">${j.sent?"View":"Check and send"}</button></td></tr>`;
+  const waitRows=(ask?`<tr><td class="wrap">${ask} email${ask>1?"s":""} that change${ask>1?"":"s"} a deal or your money</td><td>Your inbox</td><td><span class="miss">Needs your OK</span></td><td><button class="btn mini" type="button" data-go="inbox">Open inbox</button></td></tr>`:"")+wait.map(jobRow).join("");
+  const doneLine=`Already done on its own: ${filed} email${filed===1?"":"s"} read and filed${sentJ.length?`, ${sentJ.length} letter${sentJ.length>1?"s":""} and acknowledgement${sentJ.length>1?"s":""} sent`:""}. ${sentJ.length?`<button type="button" class="linkb" id="showsent">${showSent?"Hide them":"Show them"}</button>`:""}`;
+  const diary=sheet("Your day",`<button type="button" data-go="diary">Full week</button>`,["Time","Appointment","Notes"],tdy.map(e=>`<tr data-diary="${S.diary.indexOf(e)}"><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments.</td></tr>`);
+  return phoneBar()+title("Today",dl(today.toISOString()))+
+  `<div class="cols"><div>${diary}</div><div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">None in the next three months.</td></tr>`,"Worth a call: these customers will be replacing kit.")}</div></div>`+
+  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="muted">Nothing waiting. Everything is sent and filed.</td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:""))+
+  sheet("Action list","",["Ref","Customer","Action","Received / due",""],actions||`<tr><td colspan="5" class="muted">Nothing outstanding.</td></tr>`,"Click a line to open it. Ring dials straight from your phone.")+
+  sheet("Position at "+ds(today.toISOString()),"",["Item","#Number","#Value"],summary);
 }
+let showSent=false;
 
 function vDiary(){
   const rows=[...Array(7)].map((_,i)=>{const dd=new Date(today.getTime()+i*day);const E=S.diary.filter(e=>new Date(e.at).toDateString()===dd.toDateString());
@@ -354,69 +481,101 @@ function vEnq(){
   sheet("Enquiries awaiting a reply","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">None waiting. New quote requests from the website arrive here.</td></tr>`)+webForm();
 }
 
-const PROFILES={"Monthly":12,"Quarterly":4,"Annually (after harvest)":1,"Seasonal: 10 a year, none in two quiet months":10};
+/* Payment months, counted from the start (payments in arrears). Seasonal skips July and August, before harvest money comes in. */
+const PROFILES={"Monthly":12,"Quarterly":4,"Annually (after harvest)":1,"Seasonal: 10 a year, none in July or August":10};
+function payMonths(profile,term){
+  const t=[...Array(term)].map((_,i)=>i+1), m0=today.getMonth();
+  const L=profile==="Quarterly"?t.filter(n=>n%3===0):profile.startsWith("Annually")?t.filter(n=>n%12===0):profile.startsWith("Seasonal")?t.filter(n=>{const c=(m0+n)%12;return c!==6&&c!==7}):t;
+  return L.length?L:[term];
+}
+/* Effective annual rate that makes the payments worth the amount of credit (no fees other than those entered). */
+function aprOf(a,flows){
+  if(a<=0||!flows.length) return 0;
+  const pv=i=>flows.reduce((s,[t,v])=>s+v*Math.pow(1+i,-t/12),0);
+  if(pv(0)<=a) return 0;
+  let lo=0,hi=5; for(let k=0;k<80;k++){const mid=(lo+hi)/2; if(pv(mid)>a) lo=mid; else hi=mid;}
+  return (lo+hi)/2*100;
+}
+const lease=p=>p==="Finance lease";
 const ROI={
- "Dairy cattle":{f:[["cows","Number of cows",40],["litres","Litres per cow a year",8500],["ppl","Milk price (pence per litre)",40],["cost","Feed, vet and other costs per cow a year (£)",2700]],y:v=>v.cows*v.litres*v.ppl/100-v.cows*v.cost,how:"Milk sold less feed, vet and other costs."},
- "Tractors & machinery":{f:[["contract","Contractor bill it replaces a year (£)",22000],["run","Running and repair costs a year (£)",6000]],y:v=>v.contract-v.run,how:"Contractor bill saved less running costs."},
- "Milking parlours & dairy equipment":{f:[["hrs","Hours saved a day",2],["rate","Labour cost per hour (£)",15],["xl","Extra litres sold a year",30000],["ppl","Milk price (pence per litre)",40]],y:v=>365*v.hrs*v.rate+v.xl*v.ppl/100,how:"Labour saved plus extra milk sold."},
- "Combines":{f:[["contract","Contract combining it replaces a year (£)",24000],["run","Running and repair costs a year (£)",7000]],y:v=>v.contract-v.run,how:"Contract combining saved less running costs."},
- "Renewable energy":{f:[["kwh","Units generated a year (kWh)",60000],["used","Share used on the farm (%)",70],["buy","Price you pay per unit (pence)",28],["exp","Export price per unit (pence)",15]],y:v=>v.kwh*(v.used/100)*v.buy/100+v.kwh*(1-v.used/100)*v.exp/100,how:"Electricity you don't buy, plus what you sell back."},
+ "Dairy cattle":{f:[["cows","Number of cows",40],["litres","Litres per cow a year",7800],["ppl","Milk price (pence per litre)",40],["cost","Extra feed, vet and other costs per cow a year (£)",2300]],y:v=>v.cows*v.litres*v.ppl/100-v.cows*v.cost,how:"Milk sold less extra costs. Calves and culls not counted."},
+ "Tractors & machinery":{f:[["contract","Contractor bill it replaces a year (£)",22000],["run","Fuel, running and repair costs a year (£)",8000]],y:v=>v.contract-v.run,how:"Contractor bill saved less running costs."},
+ "Milking parlours & dairy equipment":{f:[["hrs","Milking hours saved a day",2],["rate","Labour cost per hour (£)",17],["xl","Extra litres sold a year",30000],["ppl","Milk price (pence per litre)",40]],y:v=>365*v.hrs*v.rate+v.xl*v.ppl/100,how:"Labour saved plus extra milk sold."},
+ "Combines":{f:[["ha","Hectares combined a year",450],["chg","Contractor's charge per hectare (£)",125],["own","Your own running costs per hectare (£)",50]],y:v=>v.ha*(v.chg-v.own),how:"Contractor's charge saved, less your own fuel, repairs and labour."},
+ "Renewable energy":{f:[["kwh","Units generated a year (kWh)",55000],["used","Share used on the farm (%)",65],["buy","Price you pay per unit (pence)",25],["exp","Export price per unit (pence)",6]],y:v=>v.kwh*(v.used/100)*v.buy/100+v.kwh*(1-v.used/100)*v.exp/100,how:"Electricity you don't buy, plus what you sell back."},
  "Other":{f:[["inc","Extra income a year (£)",10000],["sav","Savings a year (£)",5000]],y:v=>v.inc+v.sav,how:"Extra income plus savings."}
 };
 const roiKey=c=>ROI[c]?c:(c==="Forestry equipment"||c==="Pickups, 4x4s & cars"||c==="Trailers & horse lorries"?"Tractors & machinery":"Other");
-let C={who:"Brook End Farm",contact:"Tom Hadley",cat:"Dairy cattle",goods:"40 in-calf heifers",product:"Hire purchase",price:76000,dep:10,term:48,rate:6.9,profile:"Monthly",balloon:0,v:{}};
+let C={who:"Brook End Farm",contact:"Tom Hadley",cat:"Dairy cattle",goods:"40 in-calf heifers",product:"Hire purchase",btype:"Partnership of 2 or 3",use:"Mainly business",price:76000,dep:10,term:48,rate:6.9,fees:0,profile:"Monthly",balloon:0,v:{}};
 function calcQ(){
-  const ppy=PROFILES[C.profile], n=Math.max(1,Math.round(C.term/12*ppy)), r=C.rate/100/ppy, dep=C.price*C.dep/100, a=C.price-dep, bal=C.price*C.balloon/100;
-  const p=r?(a-bal/Math.pow(1+r,n))*r/(1-Math.pow(1+r,-n)):(a-bal)/n;
-  const k=roiKey(C.cat), R=ROI[k], v={}; R.f.forEach(([id,,def])=>v[id]=(C.v[k]&&C.v[k][id]!=null)?C.v[k][id]:def);
-  const ben=R.y(v), yr=p*ppy;
-  return {ppy,n,dep,a,bal,p,total:dep+p*n+bal,charge:p*n+bal-a,k,R,v,ben,yr,net:ben-yr,cover:yr?ben/yr:0,pay:ben>0?C.price/ben:Infinity};
+  const term=Math.max(1,Math.round(+C.term||12)), price=Math.max(0,+C.price||0), rate=Math.max(0,+C.rate||0), fees=Math.max(0,+C.fees||0);
+  const T=payMonths(C.profile,term), n=T.length, ppy=n/(term/12), v=1/(1+rate/1200);
+  const dep=price*C.dep/100, a=price-dep, bal=Math.min(a,price*C.balloon/100);
+  const sv=T.reduce((s,t)=>s+Math.pow(v,t),0), p=Math.max(0,(a-bal*Math.pow(v,term))/sv);
+  const flows=T.map(t=>[t,p]); if(bal) flows.push([term,bal]); if(fees) flows.push([T[0],fees]);
+  const k=roiKey(C.cat), R=ROI[k], vv={}; R.f.forEach(([id,,def])=>vv[id]=(C.v[k]&&C.v[k][id]!=null)?C.v[k][id]:def);
+  const ben=R.y(vv), yr=p*ppy, credit=a;
+  const lc_=S.cfg.lenders.map(l=>+l.comm||0), cLo=Math.min(...lc_), cHi=Math.max(...lc_);
+  return {ppy,n,T,term,dep,a,bal,p,fees,total:dep+p*n+bal+fees,charge:p*n+bal+fees-a,apr:aprOf(a,flows),k,R,v:vv,ben,yr,net:ben-yr,cover:yr?ben/yr:0,pay:ben>0?price/ben:Infinity,
+    reg:regOf(C.btype,C.use,lease(C.product)?p*n+bal:credit),cLo,cHi,commLo:a*cLo/100,commHi:a*cHi/100,first:T[0],price};
 }
+const optl=(opts,cur)=>(opts.includes(cur)||cur==null||cur===""?opts:[cur,...opts]).map(o=>`<option ${o==cur?"selected":""}>${esc(o)}</option>`).join("");
 function vQuote(){
-  const q=calcQ();
-  const inp=(id,val,lab,why,kind)=>`<tr><td>${lab}</td><td class="inp n">${kind==="sel"?val:`<input data-q="${id}" value="${esc(val)}" ${kind==="t"?'style="text-align:left;width:12rem"':'inputmode="decimal"'}>`}</td><td class="why">${why||""}</td></tr>`;
-  const sel=(id,opts,cur)=>`<select data-q="${id}">${opts.map(o=>`<option ${o==cur?"selected":""}>${o}</option>`).join("")}</select>`;
+  const q=calcQ(), L=lease(C.product), pay=L?"rental":"payment", depL=L?"Initial rental":"Deposit";
+  const inp=(id,val,lab,why,kind)=>`<tr><td class="lab">${lab}</td><td class="inp n">${kind==="sel"?val:`<input data-q="${id}" value="${esc(val)}" ${kind==="t"?'style="text-align:left;width:12rem"':'inputmode="decimal"'}>`}</td><td class="why">${why||""}</td></tr>`;
+  const sel=(id,opts,cur)=>`<select data-q="${id}">${optl(opts,cur)}</select>`;
   const rows=`<tr class="sec"><td colspan="3">Customer and goods</td></tr>
   ${inp("who",C.who,"Customer","","t")}${inp("contact",C.contact,"Contact","","t")}
+  ${inp("btype",sel("btype",BTYPES,C.btype),"Customer is a","Decides whether the Consumer Credit Act applies.","sel")}
+  ${inp("use",sel("use",USES,C.use),"Business or private use","","sel")}
   ${inp("cat",sel("cat",CATS,C.cat),"What it's for","Picks the right return calculation below.","sel")}
   ${inp("goods",C.goods,"Description","","t")}
   <tr class="sec"><td colspan="3">Finance</td></tr>
-  ${inp("product",sel("product",PRODUCTS,C.product),"Product","","sel")}
+  ${inp("product",sel("product",PRODUCTS,C.product),"Product",L?"The customer hires it. The lender owns it.":"","sel")}
   ${inp("price",C.price,"Cash price (£)","Invoice or hammer price.")}
-  ${inp("dep",sel("dep",[0,10,15,20,30],C.dep),"Deposit (%)","Cash or part-exchange.","sel")}
+  ${inp("dep",sel("dep",[0,10,15,20,30],C.dep),depL+" (%)","Cash or part-exchange.","sel")}
   ${inp("term",sel("term",[12,24,36,48,60,72,84],C.term),"Term (months)","Dairy facilities usually 36 or 48.","sel")}
-  ${inp("profile",sel("profile",Object.keys(PROFILES),C.profile),"Payments","Match payments to when the money comes in.","sel")}
+  ${inp("profile",sel("profile",Object.keys(PROFILES),C.profile),"Payments","Match payments to when the money comes in. Paid at the end of each period.","sel")}
   ${inp("balloon",sel("balloon",[0,10,20,30,40],C.balloon),"Final balloon (% of price)","Lower payments, larger last payment.","sel")}
-  ${inp("rate",C.rate,"Rate (%)","Your estimate until the lender confirms.")}
+  ${inp("rate",C.rate,"Interest rate (% a year)","Your estimate until the lender confirms. An annual rate, not a flat rate.")}
+  ${inp("fees",C.fees,"Lender's fees (£)","Documentation and option-to-purchase fees, if any.")}
   <tr class="sec"><td colspan="3">Quotation</td></tr>
-  <tr><td>Deposit</td><td class="n">${gbp(q.dep)}</td><td></td></tr>
+  <tr><td>${depL}</td><td class="n">${gbp(q.dep)}</td><td></td></tr>
   <tr><td>Amount of credit</td><td class="n">${gbp(q.a)}</td><td></td></tr>
-  <tr class="tot"><td>Each payment</td><td class="n">${gbp(q.p)}</td><td class="why">${q.n} payments, ${C.profile.toLowerCase()}</td></tr>
-  ${q.bal?`<tr><td>Final balloon payment</td><td class="n">${gbp(q.bal)}</td><td class="why">With the last payment.</td></tr>`:""}
-  <tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td><td class="why">Deposit, payments and any balloon.</td></tr>
-  <tr><td>Total charge for credit</td><td class="n">${gbp(q.charge)}</td><td></td></tr>`;
+  <tr class="tot"><td>Each ${pay}</td><td class="n">${gbp(q.p)}</td><td class="why">${q.n} ${pay}s, ${esc(C.profile.toLowerCase())}. First due ${q.first>1?q.first+" months":"a month"} after the start.</td></tr>
+  ${q.bal?`<tr><td>Final balloon ${pay}</td><td class="n">${gbp(q.bal)}</td><td class="why">With the last ${pay}.</td></tr>`:""}
+  ${q.fees?`<tr><td>Lender's fees</td><td class="n">${gbp(q.fees)}</td><td></td></tr>`:""}
+  <tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td><td class="why">${depL}, ${pay}s${q.bal?", balloon":""}${q.fees?", fees":""}.</td></tr>
+  <tr><td>Total charge for credit</td><td class="n">${gbp(q.charge)}</td><td class="why">Interest${q.fees?" and fees":""}.</td></tr>
+  <tr><td>APR on these figures</td><td class="n">${q.apr.toFixed(1)}%</td><td class="why">The lender's own figure goes in its paperwork.</td></tr>
+  <tr><td>Consumer Credit Act</td><td class="n ${q.reg.ok?"":"miss"}">${esc(q.reg.s)}</td><td class="why">${esc(q.reg.why)}</td></tr>`;
   const r2=`<tr class="sec"><td colspan="3">The customer's own figures · ${esc(q.k)}</td></tr>
-  ${q.R.f.map(([id,lab])=>`<tr><td>${lab}</td><td class="inp n"><input data-roi="${id}" value="${q.v[id]}" inputmode="decimal"></td><td class="why"></td></tr>`).join("")}
+  ${q.R.f.map(([id,lab])=>`<tr><td class="lab">${lab}</td><td class="inp n"><input data-roi="${id}" value="${esc(q.v[id])}" inputmode="decimal"></td><td class="why"></td></tr>`).join("")}
   <tr class="sec"><td colspan="3">Return</td></tr>
-  <tr><td>What it brings in or saves a year</td><td class="n pos">${gbp0(q.ben)}</td><td class="why">${q.R.how}</td></tr>
-  <tr><td>Finance payments a year</td><td class="n">${gbp0(q.yr)}</td><td></td></tr>
-  <tr class="tot"><td>Better off each year, after payments</td><td class="n ${q.net<0?"neg":"pos"}">${gbp0(q.net)}</td><td class="why">${q.net>=0?"It pays for itself while it's being paid for.":"Payments are more than the return on these figures."}</td></tr>
-  <tr><td>Return for each £1 of payments</td><td class="n">${gbp(q.cover)}</td><td></td></tr>
+  <tr><td>What it brings in or saves a year</td><td class="n ${q.ben<0?"neg":"pos"}">${gbp0(q.ben)}</td><td class="why">${q.R.how}</td></tr>
+  <tr><td>Finance ${pay}s a year</td><td class="n">${gbp0(q.yr)}</td><td class="why">${q.bal?"Not counting the balloon.":""}</td></tr>
+  <tr class="tot"><td>Better off each year, after ${pay}s</td><td class="n ${q.net<0?"neg":"pos"}">${gbp0(q.net)}</td><td class="why">${q.net>=0?"It pays for itself while it's being paid for.":`${pay[0].toUpperCase()+pay.slice(1)}s are more than the return on these figures.`}</td></tr>
+  <tr><td>Return for each £1 of ${pay}s</td><td class="n">${gbp(q.cover)}</td><td></td></tr>
   <tr><td>Pays back its cash price in</td><td class="n">${isFinite(q.pay)?q.pay.toFixed(1)+" years":"n/a"}</td><td></td></tr>`;
   return title("Quote & return","Build the quote and show the customer what it earns them, for any kind of finance you arrange.",`<div class="btns"><button class="btn" type="button" id="qletter">Make the customer's quote</button><button class="btn o" type="button" id="q2d">Open as a deal</button></div>`)+
-  `<div class="cols"><div>${sheet("Finance quotation","",["","#£",""],rows,"Yellow cells change. Subject to status and the lender's decision.")}</div><div>${sheet("Return on investment","",["","#£",""],r2,"Ask the customer for these, or use typical figures for the farm.")}</div></div>`;
+  `<div class="cols"><div>${sheet("Finance quotation","",["","#£",""],rows,"Yellow cells change. Subject to status and the lender's decision.")}</div><div>${sheet("Return on investment","",["","#£",""],r2,"Ask the customer for these, or use typical figures for the farm. Before tax.")}</div></div>`;
 }
 function quoteLetter(){
-  const q=calcQ();
+  const q=calcQ(), b=S.cfg.biz, L=lease(C.product), pay=L?"rental":"payment", depL=L?"Initial rental":"Deposit";
+  const own=L?"With a finance lease you hire the goods. They stay the lender's property and you never own them.":C.product==="Hire purchase"?"With hire purchase the goods belong to the lender until every payment"+(q.fees?" and fee":"")+" has been made. Then they're yours.":"";
+  const reg=q.reg.s==="Regulated"?"This agreement would be regulated by the Consumer Credit Act. Before you sign, the lender will give you its pre-contract information, including the APR.":q.reg.s.startsWith("Exempt")?"As the finance is over £25,000 and mainly for your business, the agreement will ask you to sign a declaration saying so. If you sign it, the agreement is not regulated by the Consumer Credit Act and you lose some of its protections.":q.reg.s==="Not regulated"?"Finance for a limited company or a partnership of four or more is not regulated by the Consumer Credit Act.":"";
+  const comm=q.a>0?(q.cLo===q.cHi?`about ${gbp0(q.commLo)} on this quote (${q.cLo}% of the amount of credit)`:`between ${gbp0(q.commLo)} and ${gbp0(q.commHi)} on this quote (${q.cLo}% to ${q.cHi}% of the amount of credit, depending on the lender)`):"a percentage of the amount of credit";
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Quotation for ${esc(C.who)}</h2><div class="ref">Written by the system from your quote. Print it, or send it by email.</div></div>${closeBtn}</div>
-  <div class="letter"><div class="lt">Wadland Finance <small>A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS · 01242 890524</small></div>
+  <div class="letter"><div class="lt">${esc(b.name)} <small>${esc(b.company)} · ${esc(b.addr)} · ${esc(b.office)}</small></div>
   <p>${ds(today.toISOString())}</p><p>Dear ${esc(first(C.contact))},</p>
-  <p>${esc(fill(S.cfg.tpl.quoteIntro,{goods:C.goods.toLowerCase(),first:first(C.contact),customer:C.who}))}</p>
-  ${sheet("Your quotation","",null,`<tr><td style="width:55%">Product</td><td>${esc(C.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(C.price)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(q.dep)}</td></tr><tr><td>Amount of credit</td><td class="n">${gbp(q.a)}</td></tr><tr class="tot"><td>${q.n} payments, ${esc(C.profile.toLowerCase())}</td><td class="n">${gbp(q.p)} each</td></tr>${q.bal?`<tr><td>Final balloon payment</td><td class="n">${gbp(q.bal)}</td></tr>`:""}<tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td></tr>`)}
-  ${sheet("What it does for the farm","",null,`<tr><td style="width:55%">Brings in or saves a year</td><td class="n">${gbp0(q.ben)}</td></tr><tr><td>Finance payments a year</td><td class="n">${gbp0(q.yr)}</td></tr><tr class="tot"><td>Better off each year</td><td class="n">${gbp0(q.net)}</td></tr>`,"Worked out from the figures you gave me. Your actual results may differ.")}
-  <p>${esc(fill(S.cfg.tpl.quoteClose,{goods:C.goods.toLowerCase(),first:first(C.contact),customer:C.who}))}</p>
-  <p>${esc(S.cfg.biz.greeting)}</p><p>${esc(S.cfg.biz.signoff)}</p>
-  <p class="ref">Illustrative quotation, subject to status and the lender's approval. Wadland Finance is a trading style of A.J. Wadland Ltd, authorised and regulated by the Financial Conduct Authority (FRN 595373). We are a credit broker, not a lender, and may receive commission from the lender.</p></div>
+  <p>${esc(fill(S.cfg.tpl.quoteIntro,{goods:lc(C.goods),first:first(C.contact),customer:C.who}))}</p>
+  ${sheet("Your quotation","",null,`<tr><td style="width:55%">Product</td><td>${esc(C.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(q.price)}</td></tr><tr><td>${depL}</td><td class="n">${gbp(q.dep)}</td></tr><tr><td>Amount of credit</td><td class="n">${gbp(q.a)}</td></tr><tr class="tot"><td>${q.n} ${pay}s, ${esc(C.profile.toLowerCase())}</td><td class="n">${gbp(q.p)} each</td></tr>${q.bal?`<tr><td>Final balloon ${pay}</td><td class="n">${gbp(q.bal)}</td></tr>`:""}${q.fees?`<tr><td>Lender's fees</td><td class="n">${gbp(q.fees)}</td></tr>`:""}<tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td></tr><tr><td>Total charge for credit</td><td class="n">${gbp(q.charge)}</td></tr><tr><td>Interest rate (a year)</td><td class="n">${esc(C.rate)}%</td></tr><tr><td>APR</td><td class="n">${q.apr.toFixed(1)}%</td></tr>`)}
+  ${sheet("What it does for the farm","",null,`<tr><td style="width:55%">Brings in or saves a year</td><td class="n">${gbp0(q.ben)}</td></tr><tr><td>Finance ${pay}s a year</td><td class="n">${gbp0(q.yr)}</td></tr><tr class="tot"><td>Better off each year</td><td class="n">${gbp0(q.net)}</td></tr>`,"Worked out from the figures you gave me, before tax. Your actual results may differ.")}
+  <p>${esc(fill(S.cfg.tpl.quoteClose,{goods:lc(C.goods),first:first(C.contact),customer:C.who}))}</p>
+  <p>${esc(b.greeting)}</p><p>${esc(b.signoff)}</p>
+  <p class="ref">These figures are an illustration, not an offer. Finance is subject to status and the lender's approval, and the lender sets the final rate. ${esc(own)} ${esc(reg)}</p>
+  <p class="ref">How we are paid: we are a credit broker, not a lender. We work with a panel of lenders and don't cover the whole market. The lender pays us commission, ${comm}. Commission can differ between lenders. Ask and we'll tell you the exact amount before you sign.</p>
+  <p class="ref">${esc(b.name)} is a trading style of ${esc(b.company)}, authorised and regulated by the Financial Conduct Authority (FRN ${esc(b.frn)}).</p></div>
   <div class="btns" style="margin-top:14px"><button class="btn" type="button" id="qsend">Email it to ${esc(first(C.contact))}</button><button class="btn o" type="button" id="qprint">Print</button></div>`);
   $("qprint").onclick=()=>window.print();
   $("qsend").onclick=()=>{S.did.roi++;S.tour.quote=true;save();closeDoc();render();toast("Quotation emailed to "+C.contact+" (demonstration: nothing sent) and saved to the customer's record.")};
@@ -431,9 +590,16 @@ function vInbox(){
 }
 function applyMail(id){
   const m=S.emails.find(z=>z.id===id); if(!m||m.status!=="suggest") return;
-  const [k,ref]=m.act.split(":"), x=S.deals.find(z=>z.id===ref);
-  if(x&&k==="approve"){x.stage="Approved";x.notes=(x.notes?x.notes+" ":"")+"Lender's conditions: herd numbers confirmed on delivery; auction invoice before payout.";x.log.push({at:new Date().toISOString(),t:"Approved by "+x.lender+" (email filed)"});toast("WF/2611 marked approved and the conditions are on the file.");}
-  if(x&&k==="paid"){x.stage="Paid out";x.docs=x.docs.map(v=>v||new Date().toISOString());x.log.push({at:new Date().toISOString(),t:"Paid out. Remittance filed"});S.received.unshift({deal:x.id,client:x.client,lender:x.lender,amt:x.comm,at:new Date().toISOString()});S.did.commission++;toast("WF/2604 paid out. £1,790 is in Commission and Accounts.");}
+  const [k,ref]=String(m.act||"").split(":"), x=S.deals.find(z=>z.id===ref), now=new Date().toISOString();
+  if(!x){m.status="applied";m.did+=" (Deal "+ref+" is no longer on file, so the email was just filed.)";save();render();toast("Deal "+ref+" is no longer on file. The email has been filed.");return;}
+  const at=STAGES.indexOf(x.stage);
+  if(k==="approve"){
+    if(at<STAGES.indexOf("Approved")){x.stage="Approved";x.log.push({at:now,t:"Approved by "+x.lender+" (email filed)"});}
+    x.notes=(x.notes?x.notes+" ":"")+"Payout conditions: auction invoice; ear tag numbers once the heifers are on farm.";x.log.push({at:now,t:"Lender's payout conditions put on the file"});
+    toast(x.id+" approved and the conditions are on the file.");
+  }
+  if(k==="paid"){const added=markPaid(x);if(x.stage!=="Paid out"){x.stage="Paid out";x.log.push({at:now,t:"Paid out. Remittance filed"});}
+    toast(added?x.id+" paid out. "+gbp0(x.comm)+" is in Commission and Accounts.":x.id+" was already paid out and the commission is in the books. Remittance filed.");}
   m.status="applied";S.did.email++;S.tour.inbox=true;save();render();
 }
 function openMail(id){
@@ -458,16 +624,16 @@ function vCust(){
 function vComm(){
   const L=live(), due=L.reduce((a,x)=>a+x.comm,0), rec=S.received.reduce((a,r)=>a+r.amt,0);
   const r1=L.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${esc(x.lender)}</td><td>${x.stage}</td><td class="n">${gbp(adv(x))}</td><td class="n">${gbp(x.comm)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(L.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp(due)}</td></tr>`;
-  const r2=S.received.map((r,i)=>`<tr data-rec="${i}"><td>${ds(r.at)}</td><td>${r.deal}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n pos">${gbp(r.amt)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr>`;
-  const byL=LENDERS.map(l=>{const D=S.deals.filter(x=>x.lender===l);return D.length?`<tr><td>${l}</td><td class="n">${D.length}</td><td class="n">${gbp0(D.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp0(D.reduce((a,x)=>a+x.comm,0))}</td></tr>`:""}).join("");
+  const r2=S.received.map((r,i)=>`<tr data-rec="${i}"><td>${ds(r.at)}</td><td>${esc(r.deal)}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n pos">${gbp(r.amt)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr>`;
+  const byL=allLenders().map(l=>{const D=S.deals.filter(x=>x.lender===l);return D.length?`<tr><td>${esc(l)}</td><td class="n">${D.length}</td><td class="n">${gbp0(D.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp0(D.reduce((a,x)=>a+x.comm,0))}</td></tr>`:""}).join("");
   return title("Commission","What each lender owes, and what has been received.")+
-  sheet("A. Commission due",`<button type="button" id="csv">Download for the accountant</button>`,["Ref","Customer","Lender","Stage","#Advance","#Commission"],r1,"","Added when a deal is opened. Moves to B when the lender pays.")+
+  sheet("A. Commission expected",`<button type="button" id="csv">Download for the accountant</button>`,["Ref","Customer","Lender","Stage","#Advance","#Commission"],r1,"","Worked out from each lender's percentage in Settings when the deal is opened. It is only earned if the deal pays out, and moves to B when the lender pays.")+
   sheet("B. Commission received",`<button type="button" id="recadd">Add a payment</button>`,["Date","Ref","Customer","Lender","#Amount"],r2)+
   sheet("C. Business placed by lender","",["Lender","#Deals","#Advances","#Commission"],byL);
 }
 
 function vAcc(){
-  const rec=S.received.filter(r=>today-new Date(r.at)<31*day).reduce((a,r)=>a+r.amt,0);
+  const rec=S.received.filter(r=>{const g=today-new Date(r.at);return g>=-day&&g<30*day}).reduce((a,r)=>a+r.amt,0);
   const exp=live().filter(x=>x.stage==="Approved"||x.stage==="Documents signed").reduce((a,x)=>a+x.comm,0);
   const CO=S.cfg.costs, costs=CO.reduce((a,c)=>a+(+c.a||0),0), p=rec-costs;
   const rows=`<tr class="sec"><td colspan="3">Income</td></tr>
@@ -481,42 +647,55 @@ function vAcc(){
   return title("Accounts","In and out for the month, ready for the accountant.")+sheet("Profit and loss · last 30 days","",["","#£",""],rows,"Change any yellow cell, rename costs, add or remove them.");
 }
 
+const dueBy=at=>new Date(new Date(at).getTime()+56*day);
+const regX=x=>regOf(x.btype,x.use,x.product==="Finance lease"?monthly(adv(x),x.rate,x.term)*x.term:adv(x));
 function vComp(){
   const L=live();
-  const yes=(x,i)=>x.docs[i]?`<span class="done">${ds(x.docs[i])}</span>`:`<span class="miss">Missing</span>`;
-  const r1=L.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${yes(x,0)}</td><td>${yes(x,1)}</td><td>${yes(x,2)}</td><td>${esc(x.product)}</td></tr>`).join("");
-  const r2=S.complaints.map((c,i)=>`<tr data-cmp="${i}"><td>${ds(c.at)}</td><td>${esc(c.who)}</td><td class="wrap">${esc(c.what)}</td><td>${ds(new Date(new Date(c.at).getTime()+56*day).toISOString())}</td><td>${c.closed?"Resolved":`<button class="btn o" style="padding:2px 8px;font-size:12px" type="button" data-close="${i}">Mark resolved</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="muted">No complaints recorded.</td></tr>`;
-  const r3=S.deals.flatMap(x=>x.log.map(l=>({...l,id:x.id,c:x.client}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12).map(l=>`<tr><td>${ds(l.at)}</td><td>${l.id}</td><td>${esc(l.c)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join("");
+  const yes=(x,i)=>i>=DOCS.length?`<span class="muted">n/a</span>`:x.docs[i]?`<span class="done">${ds(x.docs[i])}</span>`:`<span class="miss">Missing</span>`;
+  const short=i=>DOCS[i]?esc(DOCS[i].replace(/ \(.*\)$/,"").replace(/,.*$/,"")):"Check "+(i+1);
+  const r1=L.map(x=>{const g=regX(x);return `<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${yes(x,0)}</td><td>${yes(x,1)}</td><td>${yes(x,2)}</td><td>${g.ok?esc(g.s):`<span class="miss">${esc(g.s)}</span>`}</td><td>${x.vuln?`<span class="miss">Noted</span>`:"None noted"}</td></tr>`}).join("")||`<tr><td colspan="7" class="muted">No live deals.</td></tr>`;
+  const r2=S.complaints.map((c,i)=>{const due=dueBy(c.at),late=!c.closed&&due<today;return `<tr data-cmp="${i}"><td>${ds(c.at)}</td><td>${esc(c.who)}</td><td class="wrap">${esc(c.what)}</td><td>${late?`<span class="miss">${ds(due.toISOString())}, overdue</span>`:ds(due.toISOString())}</td><td>${c.closed?`Final response sent ${ds(c.closedAt||c.at)}`:`<button class="btn o" style="padding:2px 8px;font-size:12px" type="button" data-close="${i}">Final response sent</button>`}</td></tr>`}).join("")||`<tr><td colspan="5" class="muted">No complaints recorded.</td></tr>`;
+  const r3=S.deals.flatMap(x=>x.log.map(l=>({...l,id:x.id,c:x.client}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,12).map(l=>`<tr><td>${ds(l.at)}</td><td>${esc(l.id)}</td><td>${esc(l.c)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join("");
   return title("Compliance","Kept as you go, so the file is ready if the FCA asks.")+
-  sheet("Pre-contract checks on live deals","",["Ref","Customer","ID verified","Disclosure issued","Demands and needs","Product"],r1,"A date shows when the check was done.")+
-  sheet("Complaints register",`<button type="button" id="addComp">Record a complaint</button>`,["Received","Customer","Nature of complaint","Final response due","Status"],r2,"Final response due eight weeks after receipt.")+
+  sheet("Pre-contract checks on live deals","",["Ref","Customer",short(0),short(1),short(2),"Consumer Credit Act","Vulnerability"],r1,"A date shows when the check was done. The Consumer Credit Act column comes from the customer type and use on the deal file.")+
+  sheet("Complaints register",`<button type="button" id="addComp">Record a complaint</button>`,["Received","Customer","Nature of complaint","Final response due","Status"],r2,"Acknowledge it straight away. Send a final response within eight weeks of receipt, telling the customer they can refer it to the Financial Ombudsman Service within six months. If it isn't settled by then, write to say why and give the same Ombudsman details.")+
   sheet("Audit log","",["Date","Ref","Customer","Entry"],r3);
 }
 
+/* Re-draw after a figure changes without losing your place: no fade-in, and the cursor stays in the box you moved to. */
+function rerender(){setTimeout(()=>{const a=document.activeElement;let sel=null;
+  if(a&&a.closest&&a.closest("#view")){const at=[...a.attributes].filter(x=>x.name.startsWith("data-")).map(x=>'['+x.name+'="'+CSS.escape(x.value)+'"]').join("");if(at)sel=a.tagName.toLowerCase()+at;}
+  $("view").classList.add("still");render();
+  if(sel){const n=document.querySelector("#view "+sel);if(n){n.focus({preventScroll:true});if(n.tagName==="INPUT"&&n.type!=="checkbox")n.select();}}},0);}
 function render(){
   syncCfg();
   idx();
-  $("view").innerHTML=({set:vSet,today:vToday,inbox:vInbox,diary:vDiary,deals:vDeals,enq:vEnq,quote:vQuote,cust:vCust,comm:vComm,acc:vAcc,comp:vComp,save:vSave})[route]();
+  $("view").innerHTML=({welcome:vWelcome,rep:vRep,set:vSet,today:vToday,inbox:vInbox,diary:vDiary,deals:vDeals,enq:vEnq,quote:vQuote,cust:vCust,comm:vComm,acc:vAcc,comp:vComp,save:vSave})[route]();
   guide();
+  stackTables();
+  if(route==="welcome"){try{localStorage.setItem(KEY+"-seen","1")}catch(e){}; $("wtour").onclick=()=>{route="today";render();STEPS.find(s=>!s.done()).show()}; $("wlook").onclick=()=>go("today");}
+  if(route==="today"&&$("pq")) bindPhone();
+  if(route==="today"&&$("showsent")) $("showsent").onclick=()=>{showSent=!showSent;$("view").classList.add("still");render();};
+  if(route==="rep"){$("rmon").onchange=e=>{RM=+e.target.value;render()};$("rprint").onclick=()=>window.print();}
   if(route==="save"&&!S.tour.saves){S.tour.saves=true;save();guide();}
-  if(route==="save") document.querySelectorAll("[data-m]").forEach(el=>el.onchange=e=>{M[e.target.dataset.m]=+e.target.value.replace(/[^\d.]/g,"")||0;render()});
+  if(route==="save") document.querySelectorAll("[data-m]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.m;M[k]=+e.target.value.replace(/[^\d.]/g,"")||0;if(k==="avgComm"||k==="kept")M.editedV=true;else M.edited=true;save();rerender()});
   if(route==="save") $("next").onclick=nextSteps;
   if(route==="deals") $("newDeal").onclick=()=>newDeal({});
   if(route==="enq") $("wf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
-    const n=Math.max(119,...S.enquiries.map(q=>+q.id.slice(2)||0),...S.deals.map(()=>0))+1;
-    S.enquiries.unshift({id:"E-"+n,name:f.name,farm:f.farm,phone:f.phone,goods:f.goods||f.cat,cat:f.cat,amount:+String(f.amount).replace(/[^\d.]/g,"")||0,at:new Date().toISOString(),src:"Website quote form"});
+    const n=nextEnq();
+    S.enquiries.unshift({id:"E-"+n,name:f.name.trim(),farm:f.farm.trim(),phone:f.phone,goods:f.goods||f.cat,cat:f.cat,amount:+String(f.amount).replace(/[^\d.]/g,"")||0,at:new Date().toISOString(),src:"Website quote form"});
     S.did.form++;S.tour.form=true;save();render();window.scrollTo({top:0,behavior:"smooth"});toast("Arrived in Enquiries, acknowledged by email and on today's list. Nobody typed a thing.");};
   if(route==="inbox") document.querySelectorAll("[data-apply]").forEach(b=>b.onclick=()=>applyMail(b.dataset.apply));
   if(route==="quote"){
-    document.querySelectorAll("[data-q]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.q,v=e.target.value;C[k]=["who","contact","goods","cat","product","profile"].includes(k)?v:(+String(v).replace(/[^\d.]/g,"")||0);render()});
-    document.querySelectorAll("[data-roi]").forEach(el=>el.onchange=e=>{const k=roiKey(C.cat);(C.v[k]=C.v[k]||{})[e.target.dataset.roi]=+String(e.target.value).replace(/[^\d.-]/g,"")||0;render()});
+    document.querySelectorAll("[data-q]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.q,v=e.target.value;C[k]=["who","contact","goods","cat","product","profile","btype","use"].includes(k)?v:(+String(v).replace(/[^\d.]/g,"")||0);rerender()});
+    document.querySelectorAll("[data-roi]").forEach(el=>el.onchange=e=>{const k=roiKey(C.cat);(C.v[k]=C.v[k]||{})[e.target.dataset.roi]=+String(e.target.value).replace(/[^\d.-]/g,"")||0;rerender()});
     $("qletter").onclick=quoteLetter;
-    $("q2d").onclick=()=>newDeal({client:C.who,contact:C.contact,goods:C.goods,price:C.price,dep:Math.round(C.price*C.dep/100),term:C.term,rate:C.rate,product:C.product,fromQuote:true});
+    $("q2d").onclick=()=>newDeal({client:C.who,contact:C.contact,goods:C.goods,price:C.price,dep:Math.round(C.price*C.dep/100),term:C.term,rate:C.rate,product:C.product,btype:C.btype,use:C.use,notes:(C.profile!=="Monthly"||C.balloon)?"Quoted "+C.profile.toLowerCase()+(C.balloon?" with a "+C.balloon+"% balloon":"")+". Put this on the proposal.":"",fromQuote:true});
   }
   if(route==="acc"){
     const CO=S.cfg.costs, num=v=>+String(v).replace(/[^\d.]/g,"")||0;
-    document.querySelectorAll("[data-cl]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.cl].l=e.target.value;save();render()});
-    document.querySelectorAll("[data-ca]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.ca].a=num(e.target.value);save();render()});
+    document.querySelectorAll("[data-cl]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.cl].l=e.target.value;save();rerender()});
+    document.querySelectorAll("[data-ca]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.ca].a=num(e.target.value);save();rerender()});
     document.querySelectorAll("[data-cdel]").forEach(el=>el.onclick=()=>{CO.splice(+el.dataset.cdel,1);save();render()});
     $("cadd").onclick=()=>{CO.push({l:"New cost",a:0});save();render()};
   }
@@ -525,61 +704,83 @@ function render(){
   if(route==="cust") $("agadd").onclick=()=>editAg(null);
   if(route==="comm") $("recadd").onclick=()=>editRec(-1);
   if(route==="comm") $("csv").onclick=csv;
-  if(route==="comp"){ $("addComp").onclick=addComplaint; document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{S.complaints[+b.dataset.close].closed=true;save();render();toast("Complaint marked as resolved")}); }
+  if(route==="comp"){ $("addComp").onclick=addComplaint; document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const c=S.complaints[+b.dataset.close];c.closed=true;c.closedAt=new Date().toISOString();save();render();toast("Final response recorded, dated today")}); }
 }
 
-function openDoc(html){$("paper").innerHTML=html;$("doc").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";$("doc").scrollTop=0;const c=$("paper").querySelector(".close");if(c){c.onclick=closeDoc;c.focus()}}
-function closeDoc(){$("doc").classList.remove("on");$("scrim").classList.remove("on");document.body.style.overflow=""}
+function openDoc(html,keep){clearTimeout(docT);const st=$("doc").scrollTop;$("paper").innerHTML=html;$("doc").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";const c=$("paper").querySelector(".close");if(c){c.onclick=closeDoc;c.focus({preventScroll:true})}
+  /* keep: re-drawing the same file (ticking a box, changing status) leaves you where you were on the page */
+  $("doc").scrollTop=keep?st:0;setTimeout(()=>{stackTables();if(keep)$("doc").scrollTop=st},0);}
+let docT;function closeDoc(){$("doc").classList.remove("on");$("scrim").classList.remove("on");document.body.style.overflow="";clearTimeout(docT);docT=setTimeout(()=>{if(!$("doc").classList.contains("on"))$("paper").innerHTML=""},400)}
 $("scrim").onclick=closeDoc; document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDoc()});
 const closeBtn=`<button class="close" type="button">Close</button>`;
 
-function openDeal(id){
+/* Record commission received once per deal, however the deal reaches Paid out. */
+function markPaid(x){
+  x.docs=x.docs.map(v=>v||new Date().toISOString());
+  if(S.received.some(r=>r.deal===x.id)) return false;
+  S.received.unshift({deal:x.id,client:x.client,lender:x.lender,amt:x.comm,at:new Date().toISOString()});S.did.commission++;return true;
+}
+function openDeal(id,keep){
   const x=S.deals.find(z=>z.id===id); if(!x) return;
-  const si=STAGES.indexOf(x.stage), a=adv(x), m=monthly(a,x.rate,x.term);
+  const si=STAGES.indexOf(x.stage), a=adv(x), term=Math.max(1,Math.round(x.term)||1), m=monthly(a,x.rate,term), L=lease(x.product), g=regX(x), fn=esc(first(x.contact)||"the customer");
   const due=n=>ds(new Date(today.getFullYear(),today.getMonth()+n,1).toISOString());
-  const sched=[1,2,3].map(n=>`<tr><td>${n}</td><td>${due(n)}</td><td class="n">${gbp(m)}</td></tr>`).join("")+`<tr><td class="muted">4 to ${x.term-1}</td><td class="muted">Monthly</td><td class="n muted">${gbp(m)} each</td></tr><tr><td>${x.term}</td><td>${due(x.term)}</td><td class="n">${gbp(m)}</td></tr><tr class="tot"><td colspan="2">Total of repayments</td><td class="n">${gbp(m*x.term)}</td></tr>`;
-  openDoc(`<div class="dtop"><div><h2 id="dtitle">Deal file ${x.id}</h2><div class="ref">${esc(x.client)} · ${esc(x.product)} · Status: <b>${x.stage}</b></div></div>${closeBtn}</div>
-  <div class="btns" style="margin-top:14px">${si<STAGES.length-1?`<button class="btn" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}<a class="btn o" href="tel:${esc(x.phone.replace(/\s/g,""))}">Telephone ${esc(x.contact)}</a>${x.stage==="Proposal received"?`<button class="btn o" type="button" data-job="prop:${x.id}">Prepare proposal for ${esc(x.lender)}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${x.id}">Ask ${esc(x.contact.split(" ")[0])} for missing paperwork</button>`:""}<button class="btn o" type="button" id="esign">Issue agreement for e-signature</button><button class="btn o" type="button" id="dedit">Edit details</button></div>
-  ${sheet("1. Customer","",null,`<tr><td style="width:40%">Business</td><td>${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)}</td></tr><tr><td>Telephone</td><td>${esc(x.phone)}</td></tr>`)}
-  ${sheet("2. Goods and supplier","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td>${esc(x.supplier)}</td></tr>`)}
-  ${sheet("3. Finance","",null,`<tr><td style="width:40%">Lender</td><td>${esc(x.lender)}${x.lref?` · ref ${esc(x.lref)}`:""}</td></tr><tr><td>Product</td><td>${esc(x.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(x.price)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(a)}</td></tr><tr><td>Term</td><td class="n">${x.term} months</td></tr><tr><td>Rate</td><td class="n">${x.rate}%</td></tr><tr><td>Commission payable to Wadland Finance</td><td class="n pos">${gbp(x.comm)}</td></tr>`)}
-  ${sheet("4. Repayment schedule","",["No.","Due","#Amount"],sched,"Dates are estimated until the lender confirms the start date.")}
-  ${sheet("5. Checklist","",["Done","Item","#Date"],DOCS.map((n,i)=>`<tr><td><input type="checkbox" data-i="${i}" ${x.docs[i]?"checked":""} aria-label="${n}"></td><td>${n}</td><td class="n">${x.docs[i]?ds(x.docs[i]):`<span class="miss">Outstanding</span>`}</td></tr>`).join(""),`${done(x)} of ${x.docs.length} complete.`)}
-  ${x.notes?sheet("6. Notes","",null,`<tr><td class="wrap">${esc(x.notes)}</td></tr>`):""}
-  ${sheet("7. File history","",["Date","Entry"],x.log.slice().reverse().map(l=>`<tr><td>${ds(l.at)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join(""))}`);
-  const b=$("adv"); if(b) b.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Status changed to "+x.stage});if(x.stage==="Paid out"){S.did.commission++;S.tour.paid=true;S.received.unshift({deal:x.id,client:x.client,lender:x.lender,amt:x.comm,at:new Date().toISOString()});x.docs=x.docs.map(v=>v||new Date().toISOString())}save();render();openDeal(id);toast(x.stage==="Paid out"?"Paid out. "+gbp0(x.comm)+" commission entered in Commission and Accounts for you.":"Status changed to "+x.stage)};
+  const row=n=>`<tr><td>${n}</td><td>${due(n)}</td><td class="n">${gbp(m)}</td></tr>`;
+  const sched=(term<=5?[...Array(term)].map((_,i)=>row(i+1)).join(""):[1,2,3].map(row).join("")+(term>5?`<tr><td class="muted">4 to ${term-1}</td><td class="muted">Monthly</td><td class="n muted">${gbp(m)} each</td></tr>`:row(4))+row(term))+`<tr class="tot"><td colspan="2">Total of ${L?"rentals":"repayments"}</td><td class="n">${gbp(m*term)}</td></tr>`;
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">Deal file ${esc(x.id)}</h2><div class="ref">${esc(x.client)} · ${esc(x.product)} · Status: <b>${esc(x.stage)}</b></div></div>${closeBtn}</div>
+  <p class="nextstep"><b>Next:</b> ${esc(nextStep(x))}</p>
+  <div class="btns acts" style="margin-top:10px">${x.phone?`<a class="btn o wide" href="tel:${esc(x.phone.replace(/[^\d+]/g,""))}">Ring ${esc(x.contact)} · ${esc(x.phone)}</a>`:""}${x.stage==="Proposal received"?`<button class="btn" type="button" data-job="prop:${esc(x.id)}">Prepare proposal for ${esc(x.lender)}</button>`:""}${si<STAGES.length-1?`<button class="btn ${x.stage==="Proposal received"?"o":""}" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${esc(x.id)}">Ask ${fn} for missing paperwork</button>`:""}<button class="btn o" type="button" id="dlink">Send ${fn} an upload link</button><button class="btn o" type="button" id="esign">Issue agreement for e-signature</button><button class="btn o" type="button" id="dedit">Edit details</button></div>
+  ${sheet("1. Customer","",null,`<tr><td style="width:40%">Business</td><td class="wrap">${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)}</td></tr><tr><td>Telephone</td><td>${esc(x.phone)}</td></tr><tr><td>Customer is a</td><td>${esc(x.btype)}</td></tr><tr><td>Business or private use</td><td>${esc(x.use)}</td></tr><tr><td>Consumer Credit Act</td><td class="wrap">${g.ok?esc(g.s):`<span class="miss">${esc(g.s)}</span>`}<br><span class="muted">${esc(g.why)}</span></td></tr><tr><td>Vulnerability or support needs</td><td class="wrap">${x.vuln?esc(x.vuln):`<span class="muted">None noted</span>`}</td></tr>`)}
+  ${sheet("2. Goods and supplier","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td class="wrap">${esc(x.supplier)}</td></tr>`)}
+  ${sheet("3. Finance","",null,`<tr><td style="width:40%">Lender</td><td>${esc(x.lender)}${x.lref?` · ref ${esc(x.lref)}`:""}</td></tr><tr><td>Product</td><td>${esc(x.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(x.price)}</td></tr><tr><td>${L?"Initial rental":"Deposit"}</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(a)}</td></tr><tr><td>Term</td><td class="n">${term} months</td></tr><tr><td>Interest rate (a year)</td><td class="n">${esc(x.rate)}%</td></tr><tr><td>Commission payable to ${esc(S.cfg.biz.name)}</td><td class="n pos">${gbp(x.comm)}</td></tr>`,"Commission is disclosed to the customer in the terms of business and on the quotation.")}
+  ${sheet("4. "+(L?"Rental":"Repayment")+" schedule","",["No.","Due","#Amount"],sched,"Monthly, in arrears. Dates are estimated until the lender confirms the start date.")}
+  ${sheet("5. Checklist","",["Done","Item","#Date"],DOCS.map((n,i)=>`<tr><td><input type="checkbox" data-i="${i}" ${x.docs[i]?"checked":""} aria-label="${esc(n)}"></td><td class="wrap">${esc(n)}</td><td class="n">${x.docs[i]?ds(x.docs[i]):`<span class="miss">Outstanding</span>`}</td></tr>`).join(""),`${done(x)} of ${x.docs.length} complete.`)}
+  ${sheet("6. Notes","",null,(x.notes?`<tr><td class="wrap nl">${esc(x.notes)}</td></tr>`:"")+`<tr><td class="wrap"><form id="nadd" class="noteadd"><label class="f" for="ntxt" style="margin-top:0">Add a note, say after a call or a farm visit. It's dated on the file.</label><textarea class="in" id="ntxt" rows="2" required></textarea><button class="btn o mini" style="margin-top:6px">Add note</button></form></td></tr>`)}
+  ${sheet("7. File history","",["Date","Entry"],x.log.slice().reverse().map(l=>`<tr><td>${ds(l.at)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join(""))}`,keep);
+  const b=$("adv"); if(b) b.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Status changed to "+x.stage});let added=false;if(x.stage==="Paid out"){S.tour.paid=true;added=markPaid(x)}save();render();openDeal(id,true);toast(x.stage==="Paid out"?(added?"Paid out. "+gbp0(x.comm)+" commission entered in Commission and Accounts for you.":"Paid out. The commission was already in the books."):"Status changed to "+x.stage)};
   $("dedit").onclick=()=>editDeal(x.id);
-  $("esign").onclick=()=>{x.log.push({at:new Date().toISOString(),t:"Agreement issued to "+x.contact+" for e-signature"});save();openDeal(id);toast("Agreement issued (demonstration: nothing was sent)")};
-  $("paper").querySelectorAll("input[data-i]").forEach(c=>c.onchange=e=>{const i=+e.target.dataset.i;x.docs[i]=e.target.checked?new Date().toISOString():null;x.log.push({at:new Date().toISOString(),t:DOCS[i]+(e.target.checked?": done":": un-ticked")});save();render();openDeal(id)});
+  $("nadd").onsubmit=e=>{e.preventDefault();const t=$("ntxt").value.trim();if(!t)return;x.notes=(x.notes?x.notes+"\n":"")+ds(new Date().toISOString())+": "+t;x.log.push({at:new Date().toISOString(),t:"Note added: "+t});save();render();openDeal(id,true);toast("Note added to "+x.id);};
+  $("dlink").onclick=()=>custPage(x.id);
+  $("esign").onclick=()=>{x.log.push({at:new Date().toISOString(),t:"Agreement issued to "+x.contact+" for e-signature"});save();openDeal(id,true);toast("Agreement issued (demonstration: nothing was sent)")};
+  $("paper").querySelectorAll("input[data-i]").forEach(c=>c.onchange=e=>{const i=+e.target.dataset.i;x.docs[i]=e.target.checked?new Date().toISOString():null;x.log.push({at:new Date().toISOString(),t:DOCS[i]+(e.target.checked?": done":": un-ticked")});save();render();openDeal(id,true)});
 }
 
 function openEnq(id){
   const q=S.enquiries.find(z=>z.id===id); if(!q) return;
-  openDoc(`<div class="dtop"><div><h2 id="dtitle">Enquiry ${q.id}</h2><div class="ref">${esc(q.farm)} · received ${ds(q.at)} · ${esc(q.src)}</div></div>${closeBtn}</div>
-  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td>${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>`)}
-  <p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(q.name.split(" ")[0])} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${q.id}">Read the reply</button></span></p>
-  <div class="btns" style="margin-top:16px"><button class="btn" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><button class="btn o" type="button" id="eedit">Edit</button><a class="btn o" href="tel:${esc(q.phone.replace(/\s/g,""))}">Telephone ${esc(q.phone)}</a></div>`);
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">Enquiry ${esc(q.id)}</h2><div class="ref">${esc(q.farm)} · received ${ds(q.at)} · ${esc(q.src)}</div></div>${closeBtn}</div>
+  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td class="wrap">${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>`)}
+  <p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(first(q.name))} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${esc(q.id)}">Read the reply</button></span></p>
+  <div class="btns acts" style="margin-top:16px">${q.phone?`<a class="btn o wide" href="tel:${esc(String(q.phone).replace(/[^\d+]/g,""))}">Ring ${esc(first(q.name))} · ${esc(q.phone)}</a>`:""}<button class="btn wide" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><button class="btn o" type="button" id="eedit">Edit</button></div>`);
   $("eedit").onclick=()=>editEnq(q.id);
   $("eq").onclick=()=>{Object.assign(C,{who:q.farm,contact:q.name,goods:q.goods,price:q.amount,cat:q.cat||guessCat(q.goods)});closeDoc();go("quote");};
-  $("conv").onclick=()=>{S.enquiries=S.enquiries.filter(z=>z.id!==id);save();render();newDeal({client:q.farm,contact:q.name,phone:q.phone,goods:q.goods,price:q.amount,dep:Math.round(q.amount*.1),fromEnq:true});};
+  $("conv").onclick=()=>newDeal({client:q.farm,contact:q.name,phone:q.phone,goods:q.goods,price:q.amount,dep:Math.round(q.amount*.1),fromEnq:id});
 }
 
+function nextStep(x){
+  const m=missingAll(x), g=regX(x), reg=g.ok?"":" Then "+g.s.replace(/^Check: /,"check ")+" (see Consumer Credit Act below).";
+  if(x.stage==="Proposal received") return (m.length?`Get the ${m.length} missing item${m.length>1?"s":""} ticked off in the checklist below, then send the proposal to ${x.lender}.`:`Everything is in. Send the proposal to ${x.lender}.`)+reg;
+  if(x.stage==="With lender") return `Waiting for ${x.lender}'s decision${S.sent["chase:"+x.id]?". Chased "+ds(S.sent["chase:"+x.id]):""}. A chaser is written for you if nothing comes back in two days.`;
+  if(x.stage==="Approved") return `Meet the lender's conditions, then issue the agreement to ${first(x.contact)||"the customer"} for e-signature.`+(g.s.startsWith("Exempt")?" It must include the business declaration.":"");
+  if(x.stage==="Documents signed") return `${x.lender} pays ${x.supplier} once the signed delivery note is in. Your commission of ${gbp0(x.comm)} follows.`;
+  return `Complete. ${gbp0(x.comm)} commission.`;
+}
 function newDeal(p){
+  const terms=[12,24,36,48,60,72,84], t0=p.term||48;
   openDoc(`<div class="dtop"><div><h2 id="dtitle">New deal</h2><div class="ref">A reference is given when you save.</div></div>${closeBtn}</div>
   <form id="nd">
     <label class="f">Business</label><input class="in" name="client" required value="${esc(p.client||"")}">
     <div class="two"><div><label class="f">Contact</label><input class="in" name="contact" required value="${esc(p.contact||"")}"></div><div><label class="f">Telephone</label><input class="in" name="phone" value="${esc(p.phone||"")}"></div></div>
+    <div class="two"><div><label class="f">Customer is a</label><select class="in" name="btype">${optl(BTYPES,p.btype||"Not recorded")}</select></div><div><label class="f">Business or private use</label><select class="in" name="use">${optl(USES,p.use||"Not checked yet")}</select></div></div>
     <label class="f">Goods</label><input class="in" name="goods" required value="${esc(p.goods||"")}" placeholder="e.g. 30 in-calf heifers">
     <label class="f">Supplier</label><input class="in" name="supplier" placeholder="Dealer, auction or private seller">
-    <div class="two"><div><label class="f">Cash price (£)</label><input class="in" name="price" inputmode="numeric" required value="${p.price||""}"></div><div><label class="f">Deposit (£)</label><input class="in" name="dep" inputmode="numeric" value="${p.dep||0}"></div></div>
-    <div class="two"><div><label class="f">Product</label><select class="in" name="product">${PRODUCTS.map(v=>`<option ${v===(p.product||"Hire purchase")?"selected":""}>${v}</option>`).join("")}</select></div><div><label class="f">Term (months)</label><select class="in" name="term">${[24,36,48,60].map(v=>`<option ${v===(p.term||48)?"selected":""}>${v}</option>`).join("")}</select></div></div>
-    <div class="two"><div><label class="f">Lender</label><select class="in" name="lender">${LENDERS.map(l=>`<option>${l}</option>`).join("")}</select></div><div><label class="f">Rate (%)</label><input class="in" name="rate" inputmode="decimal" value="${p.rate||7.5}"></div></div>
+    <div class="two"><div><label class="f">Cash price (£)</label><input class="in" name="price" inputmode="numeric" required value="${esc(p.price||"")}"></div><div><label class="f">Deposit (£)</label><input class="in" name="dep" inputmode="numeric" value="${esc(p.dep||0)}"></div></div>
+    <div class="two"><div><label class="f">Product</label><select class="in" name="product">${optl(PRODUCTS,p.product||PRODUCTS[0])}</select></div><div><label class="f">Term (months)</label><select class="in" name="term">${(terms.includes(t0)?terms:[t0,...terms]).map(v=>`<option ${v===t0?"selected":""}>${v}</option>`).join("")}</select></div></div>
+    <div class="two"><div><label class="f">Lender</label><select class="in" name="lender">${optl(LENDERS,LENDERS[0])}</select></div><div><label class="f">Interest rate (% a year)</label><input class="in" name="rate" inputmode="decimal" value="${esc(p.rate||7.5)}"></div></div>
     <div class="btns" style="margin-top:18px"><button class="btn">Save deal</button></div>
   </form>`);
   $("nd").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
-    const n=Math.max(2600,...S.deals.map(x=>+x.id.split("/")[1]||0))+1, num=v=>+String(v).replace(/[^\d.]/g,"")||0, price=num(f.price), dep=num(f.dep);
-    const x={id:"WF/"+n,client:f.client,contact:f.contact,phone:f.phone||"",goods:f.goods,supplier:f.supplier||"To be confirmed",product:f.product,price,dep,term:+f.term,lender:f.lender,lref:"",rate:num(f.rate),comm:Math.round(Math.max(0,price-dep)*((S.cfg.lenders.find(l=>l.name===f.lender)||{comm:2}).comm/100)),stage:"Proposal received",docs:DOCS.map(()=>null),notes:"",log:[{at:new Date().toISOString(),t:"Deal opened"}]};
-    if(p.fromEnq) S.tour.deal=true; if(p.fromQuote) S.did.quote++;
+    const n=S.seq.deal=Math.max(S.seq.deal||2614,...S.deals.map(x=>+String(x.id).split("/")[1]||0))+1, num=v=>+String(v).replace(/[^\d.]/g,"")||0, price=num(f.price), dep=Math.min(price,num(f.dep));
+    const x={id:"WF/"+n,client:f.client.trim(),contact:f.contact.trim(),phone:f.phone||"",goods:f.goods.trim(),supplier:f.supplier||"To be confirmed",product:f.product,btype:f.btype,use:f.use,vuln:"",price,dep,term:Math.max(1,+f.term||48),lender:f.lender||"",lref:"",rate:num(f.rate),comm:Math.round(Math.max(0,price-dep)*((S.cfg.lenders.find(l=>l.name===f.lender)||{comm:0}).comm/100)),stage:"Proposal received",docs:DOCS.map(()=>null),notes:p.notes||"",log:[{at:new Date().toISOString(),t:"Deal opened"}]};
+    if(p.fromEnq){S.tour.deal=true;S.enquiries=S.enquiries.filter(z=>z.id!==p.fromEnq);x.log[0].t="Deal opened from enquiry "+p.fromEnq;} if(p.fromQuote) S.did.quote++;
     S.deals.unshift(x);save();route="deals";render();openDeal(x.id);toast("Deal "+x.id+" saved"+(p.fromEnq?". Nothing was typed twice.":""));};
 }
 
@@ -590,29 +791,33 @@ function addComplaint(){
 }
 
 function csv(){
-  const cell=v=>{let c=String(v);if(/^[=+\-@]/.test(c))c="'"+c;return `"${c.replace(/"/g,'""')}"`};
-  const rows=[["Ref","Customer","Lender","Stage","Advance","Commission"],...S.deals.map(x=>[x.id,x.client,x.lender,x.stage,adv(x),x.comm])];
-  const el=document.createElement("a");el.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"}));el.download="Wadland commission (demonstration).csv";el.click();toast("Spreadsheet downloaded");
+  const cell=v=>{let c=String(v??"");if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(c))c="'"+c;return `"${c.replace(/"/g,'""')}"`};
+  const rows=[["Ref","Customer","Lender","Stage","Amount of credit","Commission","Commission received"],...S.deals.map(x=>[x.id,x.client,x.lender,x.stage,adv(x),x.comm,S.received.filter(r=>r.deal===x.id).reduce((a,r)=>a+r.amt,0)])];
+  const el=document.createElement("a");el.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));el.download="Wadland commission (demonstration).csv";el.click();toast("Spreadsheet downloaded");
 }
 
 /* ---------- jobs the system does for him ---------- */
-const first=n=>String(n).split(" ")[0];
+const first=n=>String(n??"").trim().split(/\s+/)[0];
+const nextEnq=()=>S.seq.enq=Math.max(S.seq.enq||119,...S.enquiries.map(q=>+String(q.id).slice(2)||0))+1;
+/* How each checklist item reads in a letter to the customer (old names kept for saved data). */
+const ASK={"Identity and address verified":"photo ID and a recent utility bill","Terms of business issued (broker status, panel and commission)":"a read of my terms of business (attached), which explain how I work and how I'm paid","Initial disclosure document issued":"a read of my terms of business (attached), which explain how I work and how I'm paid","Needs and circumstances recorded":"ten minutes on the phone so I can note what you need and check it's affordable","Demands and needs recorded":"ten minutes on the phone so I can note what you need and check it's affordable","Last two years' accounts received":"your last two years' accounts","Supplier's invoice received":"the supplier's invoice"};
+const NICE={"Identity and address verified":"Photo ID and a recent utility bill","Needs and circumstances recorded":"Your answers to a few quick questions","Demands and needs recorded":"Your answers to a few quick questions","Last two years' accounts received":"Last two years' accounts","Supplier's invoice received":"The supplier's invoice or quote"};
 function missingAll(x){return DOCS.filter((n,i)=>!x.docs[i]&&i<5);}
 function jobs(){
   const J=[];
   S.enquiries.forEach(q=>J.push({key:"reply:"+q.id,what:"Acknowledged the website enquiry ("+q.id+") and asked for the supplier's quote",who:q.farm,sent:S.sent["reply:"+q.id]||q.at,auto:true}));
   live().filter(x=>x.stage==="With lender").forEach(x=>J.push({key:"chase:"+x.id,what:"Chaser to "+esc(x.lender)+" for a decision on "+x.id,who:x.client,sent:S.sent["chase:"+x.id]}));
   live().filter(x=>(x.stage==="Proposal received"||x.stage==="With lender")&&missingAll(x).length).forEach(x=>J.push({key:"docs:"+x.id,what:"Request to the customer for "+missingAll(x).length+" missing item"+(missingAll(x).length>1?"s":"")+" on "+x.id,who:x.client,sent:S.sent["docs:"+x.id]}));
-  S.agreements.filter(a=>new Date(a.ends)-today<100*day).forEach(a=>J.push({key:"renew:"+a.id,what:"Letter about the "+esc(a.goods.toLowerCase())+" agreement ending "+ds(a.ends),who:a.client,sent:S.sent["renew:"+a.id]}));
+  S.agreements.filter(endingSoon).forEach(a=>J.push({key:"renew:"+a.id,what:"Letter about the "+esc(lc(a.goods))+" agreement ending "+ds(a.ends),who:a.client,sent:S.sent["renew:"+a.id]}));
   return J.sort((a,b)=>(!!a.sent)-(!!b.sent));
 }
 function letterFor(key){
   const [k,id]=key.split(":"), T=S.cfg.tpl;
-  if(k==="reply"){const q=S.enquiries.find(z=>z.id===id)||{name:"",farm:"",goods:""};return {kind:"reply",to:q.name+", "+q.farm,subj:"Your finance enquiry: "+q.goods,body:fill(T.reply,{first:first(q.name),goods:q.goods.toLowerCase(),customer:q.farm})+office()};}
-  if(k==="renew"){const a=S.agreements.find(z=>z.id===id);if(!a)return null;return {kind:"renewal",to:a.client,subj:"Your "+a.goods.toLowerCase()+" agreement ends on "+ds(a.ends),body:fill(T.renew,{customer:a.client.replace(/ \(.*\)/,""),lender:a.lender,goods:a.goods.toLowerCase(),ends:ds(a.ends)})+office()};}
+  if(k==="reply"){const q=S.enquiries.find(z=>z.id===id)||{name:"",farm:"",goods:""};return {kind:"reply",to:q.name+", "+q.farm,subj:"Your finance enquiry: "+q.goods,body:fill(T.reply,{first:first(q.name),goods:lc(q.goods),customer:q.farm})+office()};}
+  if(k==="renew"){const a=S.agreements.find(z=>z.id===id);if(!a)return null;return {kind:"renewal",to:a.client,subj:"Your "+lc(a.goods)+" agreement ends on "+ds(a.ends),body:fill(T.renew,{customer:a.client.replace(/ \(.*\)/,""),lender:a.lender,goods:lc(a.goods),ends:ds(a.ends)})+office()};}
   const x=S.deals.find(z=>z.id===id); if(!x) return null;
-  if(k==="chase") return {kind:"chase",to:x.lender+" (new business)",subj:"Proposal "+x.id+" · "+x.client+(x.lref?" · your ref "+x.lref:""),body:fill(T.chase,{sent:ds(x.log[1]?x.log[1].at:x.log[0].at),goods:x.goods,amount:gbp(adv(x)),term:x.term,notes:x.notes?"Note: "+x.notes:"",lender:x.lender,customer:x.client}).replace(/\n{3,}/g,"\n\n").trim()+office()};
-  if(k==="docs"){const m=missingAll(x);const list=m.map(n=>"- "+n.replace("Identity and address verified","photo ID and a recent utility bill").replace("Initial disclosure document issued","a quick read of the attached initial disclosure document").replace("Demands and needs recorded","ten minutes on the phone so I can note what you need").replace("Last two years' accounts received","your last two years' accounts").replace("Supplier's invoice received","the supplier's invoice")).join("\n");return {kind:"docs",to:x.contact+", "+x.client,subj:"Finance for the "+x.goods.toLowerCase()+": a few things I need",body:fill(T.docs,{first:first(x.contact),goods:x.goods.toLowerCase(),list,customer:x.client})+office()};}
+  if(k==="chase") return {kind:"chase",to:x.lender+" (new business)",subj:"Proposal "+x.id+" · "+x.client+(x.lref?" · your ref "+x.lref:""),body:fill(T.chase,{sent:ds((x.log.find(l=>/^Proposal (prepared and )?sent/.test(l.t))||x.log[x.log.length-1]).at),goods:x.goods,amount:gbp(adv(x)),term:x.term,notes:x.notes?"Note: "+x.notes:"",lender:x.lender,customer:x.client}).replace(/\n{3,}/g,"\n\n").trim()+office()};
+  if(k==="docs"){const m=missingAll(x);const list=m.map(n=>"- "+(ASK[n]||n)).join("\n");return {kind:"docs",to:x.contact+", "+x.client,subj:"Finance for the "+lc(x.goods)+": a few things I need",body:fill(T.docs,{first:first(x.contact),goods:lc(x.goods),list,customer:x.client})+office()};}
   if(k==="prop") return {kind:"proposal",x};
 }
 const MINKEY={reply:"reply",chase:"chase",docs:"docs",renewal:"renewal",proposal:"proposal"};
@@ -621,7 +826,7 @@ function openJob(key){
   if(L.kind==="proposal") return openProposal(L.x);
   const sent=S.sent[key]||(L.kind==="reply"?(S.enquiries.find(q=>"reply:"+q.id===key)||{}).at:null);
   openDoc(`<div class="dtop"><div><h2 id="dtitle">${L.kind==="reply"?"Acknowledgement":L.kind==="chase"?"Chaser to lender":L.kind==="docs"?"Paperwork request":"Renewal letter"}</h2><div class="ref">Written by the system from what's on file. ${sent?"":"Change anything you like, then send."}</div></div>${closeBtn}</div>
-  <div class="letter"><div class="lt">Wadland Finance <small>Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS</small></div>
+  <div class="letter"><div class="lt">${esc(S.cfg.biz.name)} <small>${esc(S.cfg.biz.addr)}</small></div>
   <dl><dt>To</dt><dd>${esc(L.to)}</dd><dt>Subject</dt><dd>${esc(L.subj)}</dd></dl>
   <textarea id="lbody" ${sent?"readonly":""} aria-label="Message">${esc(S.sent[key+":body"]||L.body)}</textarea></div>
   <div class="btns" style="margin-top:14px">${sent?`<span class="stamp">Sent ${ds(sent)}</span>`:`<button class="btn" type="button" id="lsend">Send</button><button class="btn o close2" type="button">Not now</button>`}</div>`);
@@ -633,14 +838,15 @@ function openJob(key){
     if(L.kind==="renewal") S.diary.push({at:d(7),time:"10:00",t:"Call "+L.to,s:"Follow up the renewal letter"}),save();};
 }
 function openProposal(x){
-  const done_=DOCS.map((n,i)=>x.docs[i]?n:null).filter(Boolean);
+  const done_=DOCS.map((n,i)=>x.docs[i]?n:null).filter(Boolean), g=regX(x), b=S.cfg.biz;
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Proposal to ${esc(x.lender)}</h2><div class="ref">Filled in from the deal file. Nothing to type.</div></div>${closeBtn}</div>
-  <div class="letter"><div class="lt">Finance proposal ${x.id} <small>Introducer: A.J. Wadland Ltd · FRN 595373</small></div>
-  ${sheet("Applicant","",null,`<tr><td style="width:40%">Business</td><td>${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)} · ${esc(x.phone)}</td></tr>`)}
+  <div class="letter"><div class="lt">Finance proposal ${esc(x.id)} <small>Introducer: ${esc(b.company)} · FRN ${esc(b.frn)}</small></div>
+  ${sheet("Applicant","",null,`<tr><td style="width:40%">Business</td><td>${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)} · ${esc(x.phone)}</td></tr><tr><td>Customer is a</td><td>${esc(x.btype)}</td></tr><tr><td>Use</td><td>${esc(x.use)}</td></tr><tr><td>Consumer Credit Act</td><td class="wrap">${g.ok?esc(g.s):`<span class="miss">${esc(g.s)}</span>`}</td></tr>`)}
   ${sheet("Goods","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td>${esc(x.supplier)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(x.price)}</td></tr>`)}
-  ${sheet("Finance requested","",null,`<tr><td style="width:40%">Product</td><td>${esc(x.product)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(adv(x))}</td></tr><tr><td>Term</td><td class="n">${x.term} months</td></tr>`)}
-  ${sheet("Enclosed","",null,done_.map(n=>`<tr><td>${n}</td></tr>`).join("")||`<tr><td class="muted">Nothing yet</td></tr>`)}
+  ${sheet("Finance requested","",null,`<tr><td style="width:40%">Product</td><td>${esc(x.product)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(adv(x))}</td></tr><tr><td>Term</td><td class="n">${x.term} months</td></tr><tr><td>Interest rate asked for (a year)</td><td class="n">${esc(x.rate)}%</td></tr>${x.notes?`<tr><td>Notes</td><td class="wrap">${esc(x.notes)}</td></tr>`:""}`)}
+  ${sheet("Enclosed","",null,done_.map(n=>`<tr><td class="wrap">${esc(n)}</td></tr>`).join("")||`<tr><td class="muted">Nothing yet</td></tr>`)}
   </div>
+  ${(()=>{const w=[...DOCS.filter((n,i)=>i<3&&!x.docs[i]),...(g.ok?[]:[g.s.replace(/^Check: /,"check ")])];return w.length?`<p style="margin:12px 0 0"><span class="miss">Before it goes:</span> ${esc(w.map(v=>v.charAt(0).toLowerCase()+v.slice(1)).join("; "))}.</p>`:""})()}
   <div class="btns" style="margin-top:14px"><button class="btn" type="button" id="psend">Send to ${esc(x.lender)}</button><button class="btn o close2" type="button">Not now</button></div>`);
   $("paper").querySelector(".close2").onclick=closeDoc;
   $("psend").onclick=()=>{x.stage="With lender";x.log.push({at:new Date().toISOString(),t:"Proposal sent to "+x.lender});S.did.proposal++;S.tour.proposal=true;save();render();openDeal(x.id);toast("Proposal sent to "+x.lender+". The system will draft a chaser if nothing comes back in two days.")};
@@ -648,10 +854,10 @@ function openProposal(x){
 
 /* ---------- editing ---------- */
 const num=v=>+String(v).replace(/[^\d.-]/g,"")||0;
-const isoDate=s=>s?new Date(s).toISOString().slice(0,10):"";
+const isoDate=s=>{const t=s?new Date(s):null;return t&&!isNaN(t)?t.toISOString().slice(0,10):""};
 function form(titleTxt,sub,fields,vals,onSave,onDel){
   const inp=f=>{const v=vals[f.k]??"";
-    if(f.type==="select") return `<select class="in" name="${f.k}">${f.opts.map(o=>`<option ${o==v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    if(f.type==="select") return `<select class="in" name="${f.k}">${optl(f.opts,v)}</select>`;
     if(f.type==="area") return `<textarea class="in" name="${f.k}" rows="3">${esc(v)}</textarea>`;
     return `<input class="in" name="${f.k}" type="${f.type||"text"}" ${f.type==="number"?'step="any"':""} value="${esc(v)}">`;};
   openDoc(`<div class="dtop"><div><h2 id="dtitle">${esc(titleTxt)}</h2><div class="ref">${esc(sub||"")}</div></div>${closeBtn}</div>
@@ -664,13 +870,17 @@ function form(titleTxt,sub,fields,vals,onSave,onDel){
 function editDeal(id){
   const x=S.deals.find(z=>z.id===id); if(!x) return;
   form("Edit deal "+x.id,"Change anything. The file history keeps a note of it.",[
-    {k:"client",l:"Business"},{k:"contact",l:"Contact",half:1},{k:"phone",l:"Telephone",half:1},{k:"goods",l:"Goods"},{k:"supplier",l:"Supplier"},
+    {k:"client",l:"Business"},{k:"contact",l:"Contact",half:1},{k:"phone",l:"Telephone",half:1},
+    {k:"btype",l:"Customer is a",type:"select",opts:BTYPES,half:1},{k:"use",l:"Business or private use",type:"select",opts:USES,half:1},
+    {k:"vuln",l:"Vulnerability or support needs (leave blank if none)",type:"area"},
+    {k:"goods",l:"Goods"},{k:"supplier",l:"Supplier"},
     {k:"product",l:"Product",type:"select",opts:PRODUCTS,half:1},{k:"lender",l:"Lender",type:"select",opts:LENDERS,half:1},
     {k:"price",l:"Cash price (£)",type:"number",half:1},{k:"dep",l:"Deposit (£)",type:"number",half:1},
-    {k:"term",l:"Term (months)",type:"number",half:1},{k:"rate",l:"Rate (%)",type:"number",half:1},
+    {k:"term",l:"Term (months)",type:"number",half:1},{k:"rate",l:"Interest rate (% a year)",type:"number",half:1},
     {k:"lref",l:"Lender's reference",half:1},{k:"comm",l:"Commission (£)",type:"number",half:1},
     {k:"stage",l:"Status",type:"select",opts:STAGES,half:1},{k:"notes",l:"Notes",type:"area"}],
-    x,f=>{Object.assign(x,f);x.log.push({at:new Date().toISOString(),t:"Details edited"});},
+    x,f=>{const was=x.stage;f.price=Math.max(0,f.price);f.dep=Math.min(f.price,Math.max(0,f.dep));f.term=Math.max(1,Math.round(f.term)||1);f.rate=Math.max(0,f.rate);f.comm=Math.max(0,f.comm);
+      Object.assign(x,f);x.log.push({at:new Date().toISOString(),t:"Details edited"+(was!==x.stage?". Status changed to "+x.stage:"")});if(x.stage==="Paid out"&&was!=="Paid out")markPaid(x);},
     ()=>{S.deals=S.deals.filter(z=>z!==x);});
 }
 function editEnq(id){
@@ -695,7 +905,7 @@ function editRec(i){
 }
 function editCmp(i){
   const c=S.complaints[i]; if(!c) return;
-  form("Edit complaint","",[{k:"who",l:"Customer"},{k:"what",l:"Nature of the complaint",type:"area"},{k:"at",l:"Received",type:"date"}],{...c,at:isoDate(c.at)},f=>Object.assign(c,f),()=>{S.complaints.splice(i,1)});
+  form("Edit complaint","Final response due eight weeks after it was received.",[{k:"who",l:"Customer"},{k:"what",l:"Nature of the complaint",type:"area"},{k:"at",l:"Received",type:"date",half:1},{k:"closedAt",l:"Final response sent on",type:"date",half:1}],{...c,at:isoDate(c.at),closedAt:isoDate(c.closedAt)},f=>{Object.assign(c,f);c.closed=!!c.closedAt;},()=>{S.complaints.splice(i,1)});
 }
 
 /* ---------- settings ---------- */
@@ -709,65 +919,210 @@ function vSet(){
   const r5=Object.keys(tl).map(k=>`<tr class="sec"><td>${tl[k]}</td></tr><tr><td><textarea class="tpl" data-tpl="${k}">${esc(T[k])}</textarea></td></tr>`).join("");
   return title("Settings","Everything here is yours to change. It's used across the whole system straight away.",`<button class="btn o" type="button" id="exp">Download all my data</button>`)+
   sheet("Business details","",["","Used on letterheads, letters and quotes"],r1)+
-  sheet("Lenders","",["Lender","Contact","#Commission (%)",""],r2,"Commission % fills in automatically on new deals. You can still change it on any deal.")+
+  sheet("Lenders","",["Lender","Contact","#Commission (%)",""],r2,"Commission % fills in automatically on new deals and on the customer's quote. You can still change it on any deal. Sample percentages, not the lenders' actual terms.")+
   `<div class="cols"><div>${sheet("Finance products","",null,list(S.cfg.products,"pr","a product"))}</div><div>${sheet("Paperwork checklist","",null,list(S.cfg.docs,"dc","an item"),"The first three are the pre-contract checks the Compliance page looks for.")}</div></div>`+
   `<section class="sh"><div class="sh-t"><span>Letter wording</span><button type="button" id="tplreset">Put back the original wording</button></div><div class="ph">These fill in on their own: <code>{first}</code> first name, <code>{customer}</code> business, <code>{goods}</code>, <code>{lender}</code>, <code>{ends}</code> end date, <code>{amount}</code>, <code>{term}</code>, <code>{sent}</code> date sent, <code>{list}</code> missing paperwork, <code>{notes}</code>. Your name and phone numbers are added at the bottom.</div><div class="sc"><table><tbody>${r5}</tbody></table></div></section>`;
 }
 function bindSettings(){
-  const C_=S.cfg, ok=()=>{save();render();toast("Saved")};
+  const C_=S.cfg, ok=()=>{save();rerender();toast("Saved")};
   if(!S.tour.settings){S.tour.settings=true;save();}
   document.querySelectorAll("[data-biz]").forEach(el=>el.onchange=e=>{C_.biz[e.target.dataset.biz]=e.target.value;ok()});
-  document.querySelectorAll("[data-ln]").forEach(el=>el.onchange=e=>{const l=C_.lenders[+e.target.dataset.ln],f=e.target.dataset.f,old=l.name;l[f]=f==="comm"?num(e.target.value):e.target.value;if(f==="name"){S.deals.forEach(x=>{if(x.lender===old)x.lender=l.name});S.agreements.forEach(a=>{if(a.lender===old)a.lender=l.name})}ok()});
-  document.querySelectorAll("[data-lndel]").forEach(el=>el.onclick=()=>{C_.lenders.splice(+el.dataset.lndel,1);ok()});
+  document.querySelectorAll("[data-ln]").forEach(el=>el.onchange=e=>{const l=C_.lenders[+e.target.dataset.ln],f=e.target.dataset.f,old=l.name,v=e.target.value.trim();
+    if(f==="comm"){l.comm=Math.min(100,Math.max(0,num(v)));return ok();}
+    if(f==="name"){if(!v){toast("A lender needs a name");return render();} if(C_.lenders.some(o=>o!==l&&o.name===v)){toast(v+" is already in the list");return render();}
+      l.name=v;[S.deals,S.agreements,S.received].forEach(A=>A.forEach(r=>{if(r.lender===old)r.lender=v}));return ok();}
+    l[f]=v;ok()});
+  document.querySelectorAll("[data-lndel]").forEach(el=>el.onclick=()=>{if(C_.lenders.length<2)return toast("Keep at least one lender");const l=C_.lenders[+el.dataset.lndel],n=S.deals.filter(x=>x.lender===l.name&&x.stage!=="Paid out").length;C_.lenders.splice(+el.dataset.lndel,1);ok();if(n)toast("Removed. "+n+" live deal"+(n>1?"s stay":" stays")+" with "+l.name+" until you change "+(n>1?"them":"it")+".")});
   $("lnadd").onclick=()=>{C_.lenders.push({name:"New lender",contact:"",comm:2});ok()};
   [["pr",C_.products,"New product"],["dc",C_.docs,"New paperwork item"]].forEach(([k,arr,def])=>{
-    document.querySelectorAll(`[data-${k}]`).forEach(el=>el.onchange=e=>{arr[+e.target.dataset[k]]=e.target.value;ok()});
-    document.querySelectorAll(`[data-${k}del]`).forEach(el=>el.onclick=()=>{const i=+el.dataset[k+"del"];arr.splice(i,1);if(k==="dc")S.deals.forEach(x=>x.docs.splice(i,1));ok()});
+    document.querySelectorAll(`[data-${k}]`).forEach(el=>el.onchange=e=>{const i=+e.target.dataset[k],v=e.target.value.trim(),old=arr[i];if(!v){toast("Give it a name, or press Remove");return render();}arr[i]=v;if(k==="pr")S.deals.forEach(x=>{if(x.product===old)x.product=v});ok()});
+    document.querySelectorAll(`[data-${k}del]`).forEach(el=>el.onclick=()=>{const i=+el.dataset[k+"del"];if(k==="pr"&&arr.length<2)return toast("Keep at least one product");arr.splice(i,1);if(k==="dc")S.deals.forEach(x=>x.docs.splice(i,1));ok()});
     $(k+"add").onclick=()=>{arr.push(def);ok()};
   });
   document.querySelectorAll("[data-tpl]").forEach(el=>el.onchange=e=>{C_.tpl[e.target.dataset.tpl]=e.target.value;save();toast("Letter wording saved")});
   $("tplreset").onclick=()=>{C_.tpl=Object.assign({},DEF_TPL);ok()};
-  $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="Wadland Finance data (demonstration).json";a.click();toast("Downloaded. Your data is always yours to take.")};
+  $("exp").onclick=exportData;
+}
+
+/* ---------- welcome note ---------- */
+function vWelcome(){
+  const filed=S.emails.filter(m=>m.status!=="suggest").length, ok=S.emails.length-filed;
+  const drafted=jobs().filter(j=>!j.sent).length, ending=S.agreements.filter(endingSoon).length;
+  return `<div class="welcome"><h1>Andrew,</h1>
+  <p>This is an office system built for Wadland Finance. Before you press anything, here's what it has already done in this example office today:</p>
+  ${sheet("Done before you sat down","",null,`<tr><td class="wrap">Emails read, matched to the right deal and filed (${ok} wait for your OK)</td><td class="n">${filed} of ${S.emails.length}</td></tr>
+  <tr><td class="wrap">Enquiries answered the minute they came in</td><td class="n">${S.enquiries.length}</td></tr>
+  <tr><td class="wrap">Letters and chasers written, ready for you to check and send</td><td class="n">${drafted}</td></tr>
+  <tr><td class="wrap">Agreements ending soon, spotted before the dealer calls</td><td class="n">${ending}</td></tr>`,"Sample farms and figures. Yours would use your own lenders, customers and wording.")}
+  <p style="margin-top:18px"><b>See it for yourself in about five minutes.</b> Press <b>Start the tour</b>: ${STEPS.length-1} short steps, each one a job it takes off your hands. Click anything you like. Nothing is real and nothing is sent, so you can't break it. At the end, put in your own figures to see the hours it gives you back.</p>
+  <div class="btns" style="margin:18px 0 18px"><button class="btn" type="button" id="wtour">Start the tour</button><button class="btn o" type="button" id="wlook">Look round on my own</button></div>
+  <p>It's built round how you work: farm visits, lenders, paperwork, commission and the FCA. And you can show a farmer what a deal costs and what it earns him, from your phone in his yard.</p>
+  <p style="margin:0 0 18px">If you'd sooner I talked you through it, ring me on <a href="tel:+447584065559">07584 065559</a>.</p>
+  <p class="sig">Will</p><p class="ref" style="margin-top:0">Will Davey Gilder · WDG Videography, Cheltenham · <a href="tel:+447584065559">07584 065559</a> · <a href="mailto:will@wdgvideography.com">will@wdgvideography.com</a></p></div>`;
+}
+$("rewel").onclick=()=>go("welcome");
+
+/* ---------- search everything ---------- */
+function hideRes(){$("sres").classList.remove("on")}
+$("q").addEventListener("input",e=>{
+  const raw=e.target.value.trim(), q=raw.toLowerCase(), qd=q.replace(/\s/g,"");
+  if(q.length<2){hideRes();return;}
+  const has=(...f)=>f.some(v=>{const t=String(v||"").toLowerCase();return t.includes(q)||(qd.length>3&&t.replace(/\s/g,"").includes(qd));});
+  const R=[];
+  S.deals.filter(x=>has(x.id,x.client,x.contact,x.phone,x.goods,x.lender,x.lref,x.supplier)).slice(0,8).forEach(x=>R.push(`<tr data-deal="${x.id}"><td>Deal</td><td class="u">${x.id}</td><td class="wrap">${esc(x.client)} · ${esc(x.goods)} · ${esc(x.lender)} · ${x.stage}</td></tr>`));
+  S.enquiries.filter(z=>has(z.id,z.name,z.farm,z.phone,z.goods)).forEach(z=>R.push(`<tr data-enq="${z.id}"><td>Enquiry</td><td class="u">${z.id}</td><td class="wrap">${esc(z.farm)} · ${esc(z.name)} · ${esc(z.goods)}</td></tr>`));
+  S.agreements.filter(a=>has(a.client,a.goods,a.lender)).forEach(a=>R.push(`<tr data-ag="${a.id}"><td>Agreement</td><td></td><td class="wrap">${esc(a.client)} · ${esc(a.goods)} · ends ${ds(a.ends)}</td></tr>`));
+  S.emails.filter(m=>has(m.from,m.subj,m.body,m.att)).forEach(m=>R.push(`<tr data-mail="${m.id}"><td>Email</td><td>${ds(m.at)}</td><td class="wrap">${esc(m.from)} · ${esc(m.subj)}</td></tr>`));
+  S.diary.filter(x=>has(x.t,x.s)).forEach(x=>R.push(`<tr data-diary="${S.diary.indexOf(x)}"><td>Diary</td><td>${ds(x.at)}</td><td class="wrap">${esc(x.time)} · ${esc(x.t)}</td></tr>`));
+  S.cfg.lenders.filter(l=>has(l.name,l.contact)).forEach(l=>R.push(`<tr data-go="set"><td>Lender</td><td></td><td class="wrap">${esc(l.name)} · ${l.comm}% commission</td></tr>`));
+  $("sres").innerHTML=sheet(R.length?R.length+" found":"Nothing found","",null,R.join("")||`<tr><td class="muted">Nothing matches "${esc(raw)}". Try part of a name, a reference or a phone number.</td></tr>`);
+  $("sres").classList.add("on");
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))hideRes();else if(e.target.closest("tr"))setTimeout(()=>{hideRes();$("q").value=""},0);},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideRes();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();$("q").focus();}});
+
+/* ---------- monthly report ---------- */
+let RM=0;
+function vRep(){
+  const now=new Date(today), months=[...Array(6)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-i,1));
+  const m0=months[RM], m1=new Date(m0.getFullYear(),m0.getMonth()+1,1), inM=s=>{const t=new Date(s);return t>=m0&&t<m1};
+  const label=t=>t.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  const opened=S.deals.filter(x=>inM(x.log[0].at)), rec=S.received.filter(r=>inM(r.at)), enq=S.enquiries.filter(q=>inM(q.at));
+  const part=RM===0, dim=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate(), frac=part?today.getDate()/dim:1;
+  const recT=rec.reduce((a,r)=>a+r.amt,0), costs=S.cfg.costs.reduce((a,c)=>a+(+c.a||0),0)*frac;
+  const sum=`<tr><td>Enquiries received</td><td class="n">${enq.length+opened.length}</td><td class="why">Including those already turned into deals.</td></tr>
+  <tr><td>Deals opened</td><td class="n">${opened.length}</td><td class="why">${gbp0(opened.reduce((a,x)=>a+adv(x),0))} of credit asked for.</td></tr>
+  <tr><td>Deals paid out</td><td class="n">${rec.length}</td><td></td></tr>
+  <tr class="tot"><td>Commission received</td><td class="n pos">${gbp(recT)}</td><td></td></tr>${part?`<tr><td>Commission still to come on live deals</td><td class="n">${gbp(live().reduce((a,x)=>a+x.comm,0))}</td><td class="why">Lands as each deal pays out.</td></tr>`:""}
+  <tr><td>Running costs${part?" so far":""}</td><td class="n">${gbp(costs)}</td><td class="why">From Accounts${part?", for the days gone so far":""}.</td></tr>
+  <tr class="tot"><td>Profit${part?" so far this month":" for the month"}</td><td class="n ${recT-costs<0?"neg":"pos"}">${gbp(recT-costs)}</td><td></td></tr>`;
+  const byL=allLenders().map(l=>{const R=rec.filter(r=>r.lender===l),O=opened.filter(x=>x.lender===l);return (R.length||O.length)?`<tr><td>${esc(l)}</td><td class="n">${O.length}</td><td class="n">${R.length}</td><td class="n">${gbp(R.reduce((a,r)=>a+r.amt,0))}</td></tr>`:""}).join("")||`<tr><td colspan="4" class="muted">Nothing this month.</td></tr>`;
+  const year=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-6+i,1));
+  const yv=year.map(t=>{const e=new Date(t.getFullYear(),t.getMonth()+1,1);return S.received.filter(r=>{const d_=new Date(r.at);return d_>=t&&d_<e}).reduce((a,r)=>a+r.amt,0)});
+  const mx=Math.max(1,...yv);
+  const yrows=year.map((t,i)=>`<tr><td>${t.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</td><td class="n">${yv[i]?gbp0(yv[i]):"–"}</td><td style="width:50%"><div style="height:10px;background:var(--claret);width:${yv[i]/mx*100}%"></div></td></tr>`).join("")+`<tr class="tot"><td>Last seven months</td><td class="n">${gbp0(yv.reduce((a,v)=>a+v,0))}</td><td></td></tr>`;
+  return title("Monthly report","Ready for you, your accountant or the bank. Pick a month and print it.",`<div class="btns"><select class="in" id="rmon" style="width:auto">${months.map((t,i)=>`<option value="${i}" ${i===RM?"selected":""}>${label(t)}</option>`).join("")}</select><button class="btn" type="button" id="rprint">Print</button></div>`)+
+  sheet("Summary · "+label(m0)+(part?" to date":""),"",["","#Figure",""],sum)+
+  sheet("By lender · "+label(m0),"",["Lender","#Deals opened","#Paid out","#Commission"],byL)+
+  sheet("Commission received by month","",["Month","#Received",""],yrows,"Sample figures in the demonstration. Your real report fills itself in from your deals.");
+}
+
+/* ---------- customer upload page ---------- */
+function custPage(id){
+  const x=S.deals.find(z=>z.id===id); if(!x) return;
+  const si=STAGES.indexOf(x.stage);
+  const asks=DOCS.map((n,i)=>({n,i})).filter(o=>o.i!==1&&o.i<5);
+  const nice=n=>NICE[n]||n;
+  const code=x.id.replace("/","")+"-"+(x.contact.length*7%97);
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">What ${esc(first(x.contact))} sees</h2><div class="ref">A private link just for this deal, sent by text or email. Example link: wadlandfinance.co.uk/u/${esc(code)}</div></div>${closeBtn}</div>
+  <div class="cust-page"><div class="ch"><b>${esc(S.cfg.biz.name)}</b><div class="ref">Your finance for the ${esc(lc(x.goods))}</div></div>
+  <div class="cb"><p style="margin:0 0 4px">Hello ${esc(first(x.contact))},</p><p style="margin:0 0 10px" class="ref">Here's where your finance is up to:</p>
+  <div class="track">${STAGES.map((s,i)=>`<i class="${i<=si?"on":""}"></i>`).join("")}</div><div class="ref"><b>${x.stage}</b></div>
+  <p style="margin:14px 0 4px"><b>Things I need from you</b></p>
+  ${asks.map(o=>`<div class="row2"><span>${esc(nice(o.n))}${x.docs[o.i]?`<br><span class="done" style="font-size:12px">Received ${ds(x.docs[o.i])}</span>`:""}</span>${x.docs[o.i]?`<span class="done">Done</span>`:`<span class="btn o up mini">Take a photo<input type="file" accept="image/*,application/pdf" data-up="${o.i}"></span>`}</div>`).join("")}
+  <p class="ref" style="margin-top:14px">Questions? Ring ${esc(S.cfg.biz.signoff.split(" ")[0])} on ${esc(S.cfg.biz.mobile||S.cfg.biz.office)}.</p></div></div>
+  <p class="ref" style="text-align:center;margin-top:10px">Try it: press Take a photo and pick any file. It's kept on this device only.</p>`);
+  $("paper").querySelectorAll("[data-up]").forEach(el=>el.onchange=e=>{const i=+e.target.dataset.up,f=e.target.files[0];if(!f)return;
+    x.docs[i]=new Date().toISOString();x.log.push({at:new Date().toISOString(),t:"Customer uploaded "+f.name+" ("+DOCS[i]+")"});S.tour.upload=true;S.did.docs++;save();render();custPage(id);toast("Filed on "+x.id+" and ticked off. You didn't lift a finger.");});
+}
+
+/* ---------- phone ---------- */
+function phoneBar(){
+  return `<div class="phonebar"><button class="btn" type="button" id="pq">Quick quote</button><button class="btn" type="button" id="pe">New enquiry</button><button class="btn o" type="button" id="pr">Ring someone</button><button class="btn o" type="button" data-go="diary">My diary</button></div>`;
+}
+function bindPhone(){
+  $("pq").onclick=()=>{const P={price:60000,dep:10,term:48,rate:7.5};
+    /* figures update as he types: no need to tap out of the box first */
+    openDoc(`<div class="dtop"><div><h2 id="dtitle">Quick quote</h2><div class="ref">For the farmer in front of you. The figure changes as you type.</div></div>${closeBtn}</div>
+    <label class="f" for="xp">Price (£)</label><input class="in" id="xp" inputmode="numeric" value="${P.price}">
+    <div class="two"><div><label class="f" for="xd">Deposit</label><select class="in" id="xd">${[0,10,20,30].map(v=>`<option value="${v}" ${v===P.dep?"selected":""}>${v}%</option>`).join("")}</select></div><div><label class="f" for="xt">Months</label><select class="in" id="xt">${[24,36,48,60,72].map(v=>`<option ${v===P.term?"selected":""}>${v}</option>`).join("")}</select></div></div>
+    <label class="f" for="xr">Interest rate (% a year)</label><input class="in" id="xr" inputmode="decimal" value="${P.rate}">
+    <div class="sh" style="margin-top:16px"><div class="sh-t"><span>Each month</span></div><div id="xm" style="padding:14px;font-family:var(--serif);font-size:34px;color:var(--claret)"></div><div class="sh-f" id="xf"></div></div>
+    <div class="btns acts" style="margin-top:14px"><button class="btn" type="button" id="xfull">Full quote and return</button><button class="btn o" type="button" id="xenq">Save as an enquiry</button></div>`);
+    const draw=()=>{P.price=Math.max(0,num($("xp").value));P.dep=+$("xd").value;P.term=+$("xt").value;P.rate=Math.max(0,num($("xr").value));const a=P.price*(1-P.dep/100),m=monthly(a,P.rate,P.term);
+      $("xm").textContent=gbp(m);$("xf").textContent=gbp(a)+" borrowed over "+P.term+" months at about "+P.rate+"% a year. Illustration only, subject to status and the lender.";};
+    ["xp","xr"].forEach(k=>$(k).oninput=draw);["xd","xt"].forEach(k=>$(k).onchange=draw);draw();
+    $("xfull").onclick=()=>{Object.assign(C,{price:P.price,dep:[0,10,15,20,30].includes(P.dep)?P.dep:10,term:P.term,rate:P.rate});closeDoc();go("quote");};
+    $("xenq").onclick=()=>newEnq({amount:P.price});};
+  $("pe").onclick=()=>newEnq({});
+  $("pr").onclick=()=>{const people=[...S.deals.filter(x=>x.stage!=="Paid out").map(x=>[x.contact,x.client,x.phone]),...S.enquiries.map(q=>[q.name,q.farm,q.phone])];
+    openDoc(`<div class="dtop"><div><h2 id="dtitle">Ring someone</h2><div class="ref">Everyone with a live deal or enquiry.</div></div>${closeBtn}</div>`+sheet("Contacts","",null,people.map(p=>`<tr><td>${esc(p[0])}<br><span class="muted">${esc(p[1])}</span></td><td class="n"><a class="btn o mini" href="tel:${esc(String(p[2]).replace(/\s/g,""))}">${esc(p[2])}</a></td></tr>`).join("")));};
+}
+function newEnq(v){form("New enquiry","Taken on the phone or in the yard. It goes on your action list.",[{k:"name",l:"Name",half:1},{k:"farm",l:"Farm or business",half:1},{k:"phone",l:"Telephone",type:"tel",half:1},{k:"amount",l:"Roughly how much (£)",type:"number",half:1},{k:"goods",l:"What they're buying"}],v,f=>{const n=nextEnq(),nm=(f.name||"").trim();S.enquiries.unshift({id:"E-"+n,...f,name:nm||"Not given",farm:(f.farm||"").trim()||nm||"Not given",goods:(f.goods||"").trim()||"To be confirmed",amount:Math.max(0,f.amount),at:new Date().toISOString(),src:"Taken on a farm visit"});});}
+function stackTables(){
+  document.querySelectorAll("#view table, #paper table").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());if(h.length<3)return;
+    /* a sheet whose first column has no heading is a list of items with figures: keep each item on one line on a phone */
+    if(h[0]===""){t.classList.add("kv");return;}
+    t.classList.add("stack");
+    t.querySelectorAll("tbody tr").forEach(tr=>{let c=0;[...tr.children].forEach(td=>{td.setAttribute("data-l",td.colSpan>1?"":(h[c]||""));c+=td.colSpan||1;
+      /* keep mixed cell content (a label, a line break, a note) together as one block next to its heading */
+      if(td.childNodes.length>1&&!td.querySelector(":scope>.cv")){const s=document.createElement("span");s.className="cv";while(td.firstChild)s.appendChild(td.firstChild);td.appendChild(s);}});});});
 }
 
 /* ---------- the tour ---------- */
 const STEPS=[
- {t:"Open the system",d:"Done. This is Andrew's office on one screen.",done:()=>true},
+ {t:"Open the system",d:"Done. Your whole office on one screen.",done:()=>true},
  {t:"A farmer fills in the form on your website",d:"Fill it in as a farmer would. It lands in your enquiries and gets a reply, with nobody typing anything.",done:()=>S.tour.form,show:()=>{go("enq");setTimeout(()=>{const f=$("wf");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},150)}},
  {t:"Your emails, read for you",d:"The lender's approval, the customer's accounts, the payout: all read and filed. Approve the ones that change a deal.",done:()=>S.tour.inbox,show:()=>go("inbox")},
  {t:"Build the quote and show what it earns them",d:"Any kind of finance, paid monthly, seasonally or after harvest, with the return on investment worked out. Then send the customer a proper quote.",done:()=>S.tour.quote,show:()=>{go("quote")}},
  {t:"Turn an enquiry into a deal in one click",d:"Everything from the enquiry is filled in for you.",done:()=>S.tour.deal,show:()=>{go("enq");if(S.enquiries[0])openEnq(S.enquiries[0].id)}},
- {t:"Send the proposal to the lender",d:"The proposal fills itself in from the deal file. Check it and send.",done:()=>S.tour.proposal,show:()=>{const x=S.deals.find(z=>z.stage==="Proposal received");go("deals");if(x)openProposal(x)}},
+ {t:"Send the proposal to the lender",d:"The proposal fills itself in from the deal file. Check it and send.",done:()=>S.tour.proposal,show:()=>{const x=S.deals.find(z=>z.stage==="Proposal received");go("deals");if(x)openProposal(x);else toast("Open a new deal first, then send its proposal.")}},
+ {t:"The farmer sends his paperwork from his phone",d:"Send him a link. He takes photos of his ID, accounts and invoice, they file themselves, and he can see how far his finance has got.",done:()=>!!S.tour.upload,show:()=>{const x=S.deals.find(z=>z.stage!=="Paid out"&&z.docs.slice(0,5).some(v=>!v))||S.deals[0];go("deals");if(x)custPage(x.id);else toast("Open a new deal first.")}},
  {t:"Chase the missing paperwork",d:"The system knows what's missing and writes to the customer for it.",done:()=>S.tour.docs,show:()=>{const j=jobs().find(j=>j.key.startsWith("docs:")&&!j.sent);go("today");if(j)openJob(j.key)}},
  {t:"Win the next deal first",d:"Agreements coming to an end are spotted for you, and the letter is written.",done:()=>S.tour.renewal,show:()=>{const j=jobs().find(j=>j.key.startsWith("renew:")&&!j.sent);go("today");if(j)openJob(j.key)}},
  {t:"Make it yours",d:"Change anything: your lenders and commission rates, products, paperwork list, letter wording and business details. Every record can be edited or deleted too.",done:()=>!!S.tour.settings,show:()=>go("set")},
  {t:"See what it saves you",d:"Put in your own figures and see the hours it gives you back.",done:()=>S.tour.saves,show:()=>go("save")}
 ];
-let glistOpen=false;
+let glistOpen=false, prevDone=null, justDone="";
 function guide(){
-  const n=STEPS.filter(s=>s.done()).length, nx=STEPS.find(s=>!s.done());
-  $("guide").innerHTML=`<div class="guide-h"><b>${nx?"See what this does for you":"That's the tour"}</b><span>${n} of ${STEPS.length} done · <button type="button" class="linkb" id="gl">${glistOpen?"Hide steps":"All steps"}</button></span></div><div class="gbar"><i style="width:${n/STEPS.length*100}%"></i></div>
-  <div class="guide-b">${nx?`<p><b>Next: ${nx.t}.</b><small>${nx.d}</small></p><button class="btn" type="button" id="gshow">Show me</button>`:`<p><b>Everything you've just done took a few clicks.</b><small>Will sets it up with your own lenders, customers and website, then shows you round it.</small></p><button class="btn" type="button" id="gnext">What happens next</button>`}</div>
+  if(route==="welcome"){$("guide").innerHTML="";$("guide").style.display="none";return;} $("guide").style.display="";
+  const flags=STEPS.map(s=>!!s.done()), n=flags.filter(Boolean).length, nx=STEPS.find(s=>!s.done()), left=STEPS.length-n;
+  if(prevDone){const k=flags.findIndex((f,i)=>f&&!prevDone[i]); if(k>=0) justDone=STEPS[k].t;}
+  prevDone=flags;
+  const togo=left===1?"Last one":left+" to go";
+  $("guide").innerHTML=`<div class="guide-h"><b>${nx?"See what this does for you":"That's the tour"}</b><span>${n} of ${STEPS.length} done${nx?" · "+togo:""} · <button type="button" class="linkb" id="gl">${glistOpen?"Hide steps":"All steps"}</button></span></div><div class="gbar"><i style="width:${n/STEPS.length*100}%"></i></div>
+  <div class="guide-b">${nx?`<p>${justDone?`<small style="margin:0 0 3px;color:var(--pos)">Done: ${esc(justDone)}.</small>`:""}<b>Next: ${nx.t}.</b><small>${nx.d}</small></p><button class="btn" type="button" id="gshow">Show me</button>`:`<p><b>${yours()}, about ${hoursYear()} hours a year back.</b><small>In this demo it did or wrote ${plural(jobsDone(),"job")} for you. Will sets up the real one with your own lenders, customers and website. Ring him on <a href="tel:+447584065559">07584 065559</a>.</small></p><button class="btn" type="button" id="gnext">What happens next</button>`}</div>
   <div class="glist ${glistOpen?"on":""}">${STEPS.map((s,i)=>`<div>${s.done()?`<span class="ok">Done</span>`:`<span class="muted">${i+1}.</span>`} ${s.t}</div>`).join("")}</div>`;
   $("gl").onclick=()=>{glistOpen=!glistOpen;guide()};
   if(nx) $("gshow").onclick=()=>nx.show(); else $("gnext").onclick=nextSteps;
 }
 
 /* ---------- what it saves (his own figures) ---------- */
-let M={email:3,form:5,roi:30,emailMonth:80,reply:5,chase:10,docs:10,renewal:15,proposal:30,commission:10,quote:10,enqMonth:10,dealsMonth:6,renewMonth:3};
+const DEF_M=()=>({email:3,form:5,roi:30,emailMonth:80,reply:5,chase:10,docs:10,renewal:15,proposal:30,commission:10,quote:10,enqMonth:10,dealsMonth:6,renewMonth:3,kept:1,avgComm:avgComm()});
+function avgComm(){const D=S.deals.filter(x=>x.comm>0);return D.length?Math.round(D.reduce((a,x)=>a+x.comm,0)/D.length):0;}
+if(!S.mins||typeof S.mins!=="object") S.mins=DEF_M();
+let M=Object.assign(DEF_M(),S.mins); S.mins=M;
+const LAB={email:"Read an email, file it and update the deal",form:"Type a website enquiry into your records",roi:"Work out a quote and return, and write it up for the customer",reply:"Acknowledge an enquiry",quote:"Work out a quote and set up the file",proposal:"Fill in a lender's proposal",docs:"Chase a customer for paperwork",chase:"Chase a lender for a decision",commission:"Record commission in the books",renewal:"Write to a customer whose agreement is ending"};
+const PER={email:"emailMonth",form:"enqMonth",roi:"enqMonth",reply:"enqMonth",quote:"dealsMonth",proposal:"dealsMonth",docs:"dealsMonth",chase:"dealsMonth",commission:"dealsMonth",renewal:"renewMonth"};
+const minsMonth=()=>Object.keys(LAB).reduce((a,k)=>a+M[k]*M[PER[k]],0);
+const hoursYear=()=>Math.round(minsMonth()/60*12);
+const jobsDone=()=>Object.keys(LAB).reduce((a,k)=>a+(S.did[k]||0),0);
+const minsDone=()=>Object.keys(LAB).reduce((a,k)=>a+(S.did[k]||0)*M[k],0);
+const yours=()=>M.edited?"On your figures":"On the starting figures";
+const plural=(n,w,ws)=>n+" "+(n===1?w:(ws||w+"s"));
 function vSave(){
-  const lab={email:"Read an email, file it and update the deal",form:"Type a website enquiry into your records",roi:"Work out a quote and return, and write it up for the customer",reply:"Acknowledge an enquiry",quote:"Work out a quote and set up the file",proposal:"Fill in a lender's proposal",docs:"Chase a customer for paperwork",chase:"Chase a lender for a decision",commission:"Record commission in the books",renewal:"Write to a customer whose agreement is ending"};
-  const per={email:"emailMonth",form:"enqMonth",roi:"enqMonth",reply:"enqMonth",quote:"dealsMonth",proposal:"dealsMonth",docs:"dealsMonth",chase:"dealsMonth",commission:"dealsMonth",renewal:"renewMonth"};
-  const mins=Object.keys(lab).reduce((a,k)=>a+M[k]*M[per[k]],0);
+  const mins=minsMonth(), hy=hoursYear(), days=Math.round(hy/8);
+  const sub=t=>`<br><span class="muted" style="font-size:12px;font-weight:400">${t}</span>`;
+  const top=`<tr class="tot"><td class="wrap">Time back each year${sub(`About ${plural(days,"working day")}. ${M.edited?"Worked out from your figures.":"Change the yellow cells below to make it yours."}`)}</td><td class="n">${hy} hours</td></tr>
+  <tr><td class="wrap">Jobs done or written for you in this demo so far${sub(`About ${plural(Math.round(minsDone()),"minute")} of work, at the minutes below.`)}</td><td class="n">${jobsDone()}</td></tr>`;
   const rows=`<tr class="sec"><td colspan="4">How busy you are (your figures)</td></tr>
   <tr><td>Enquiries a month</td><td class="inp n"><input data-m="enqMonth" value="${M.enqMonth}" inputmode="numeric"></td><td></td><td class="why">Website and phone.</td></tr>
   <tr><td>Deals a month</td><td class="inp n"><input data-m="dealsMonth" value="${M.dealsMonth}" inputmode="numeric"></td><td></td><td class="why">Deals that go to a lender.</td></tr>
   <tr><td>Business emails a month</td><td class="inp n"><input data-m="emailMonth" value="${M.emailMonth}" inputmode="numeric"></td><td></td><td class="why">From lenders, customers and dealers.</td></tr>
   <tr><td>Agreements ending a month</td><td class="inp n"><input data-m="renewMonth" value="${M.renewMonth}" inputmode="numeric"></td><td></td><td class="why">Customers due to replace kit.</td></tr>
   <tr class="sec"><td colspan="4">Jobs the system does or prepares for you</td></tr>
-  ${Object.keys(lab).map(k=>`<tr><td>${lab[k]}</td><td class="inp n"><input data-m="${k}" value="${M[k]}" inputmode="numeric" aria-label="Minutes: ${lab[k]}"></td><td class="n">${S.did[k]||0}</td><td class="why">Minutes it takes you now, by hand.</td></tr>`).join("")}
+  ${Object.keys(LAB).map(k=>`<tr><td>${LAB[k]}</td><td class="inp n"><input data-m="${k}" value="${M[k]}" inputmode="numeric" aria-label="Minutes: ${LAB[k]}"></td><td class="n">${S.did[k]||0}</td><td class="why">Minutes it takes you now, by hand.</td></tr>`).join("")}
   <tr class="tot"><td>Time back each month</td><td class="n">${(mins/60).toFixed(1)} hours</td><td></td><td class="why">Your jobs a month × your minutes.</td></tr>
-  <tr class="tot"><td>Time back each year</td><td class="n">${Math.round(mins/60*12)} hours</td><td></td><td class="why">About ${Math.round(mins/60*12/8)} working days.</td></tr>`;
+  <tr class="tot"><td>Time back each year</td><td class="n">${hy} hours</td><td></td><td class="why">About ${plural(days,"working day")}.</td></tr>`;
+  const kept=M.kept*M.avgComm;
+  const asNow=`<tr class="sec"><td colspan="3">A year of carrying on as now</td></tr>
+  <tr><td>Hours on these jobs, by hand</td><td class="n neg">${hy}</td><td class="why">Your jobs a month × your minutes, for twelve months.</td></tr>
+  <tr><td>Enquiries that wait until you can get to them</td><td class="n">${M.enqMonth*12}</td><td class="why">With the system, each one gets a reply the minute it comes in.</td></tr>
+  <tr><td>Agreements ending with no letter unless you remember</td><td class="n">${M.renewMonth*12}</td><td class="why">Each is a customer about to replace kit, and the dealer has finance of his own to offer.</td></tr>
+  <tr class="sec"><td colspan="3">What keeping a customer is worth</td></tr>
+  <tr><td>Your average commission per deal (£)</td><td class="inp n"><input data-m="avgComm" value="${M.avgComm}" inputmode="numeric"></td><td class="why">Starts at the average of the sample deals here. Put in your own.</td></tr>
+  <tr><td>Renewals a year it helps you keep (your guess)</td><td class="inp n"><input data-m="kept" value="${M.kept}" inputmode="numeric"></td><td class="why">Only you can judge this. Try one.</td></tr>
+  <tr class="tot"><td>Commission kept a year</td><td class="n pos">${gbp0(kept)}</td><td class="why">${M.kept} × ${gbp0(M.avgComm)}, from the two yellow cells.</td></tr>`;
   const why=`<tr><td class="wrap">Every enquiry gets an answer straight away, even when you're at a sale or on a farm.</td></tr>
   <tr><td class="wrap">Website forms and emails go straight into the system, so nothing is typed twice and nothing is lost in an inbox.</td></tr>
   <tr><td class="wrap">Customers see what the kit earns them, not just what it costs, and get it in writing the same day.</td></tr>
@@ -777,24 +1132,55 @@ function vSave(){
   <tr><td class="wrap">If the FCA asks, every check, letter and complaint is dated on the file.</td></tr>
   <tr><td class="wrap">It works the way you do: your lenders, your products, your paperwork and your own wording, all changed in Settings.</td></tr>`;
   return title("What it saves","Put in your own figures. Yellow cells change, and the totals follow.")+
-  sheet("Time back","",["","#Minutes or number","#Done in this demo",""],rows,"These are your estimates, not ours. Change any yellow cell.")+
+  sheet(yours(),"",null,top)+
+  sheet("Time back","",["","#Minutes or number","#Done in this demo",""],rows,"The starting minutes are Will's guesses. Change any yellow cell to your own: they're kept on this device.")+
+  sheet("If nothing changes","",["","#Figure",""],asNow,"Worked out only from the yellow cells. Nothing here is a promise of results.")+
   sheet("What it does for the business","",null,why)+
-  `<div class="btns" style="margin-top:18px"><button class="btn" type="button" id="next">What happens next</button></div>`;
+  `<div class="btns" style="margin-top:18px"><button class="btn" type="button" id="next">What happens next</button><a class="btn o" href="tel:+447584065559">Ring Will: 07584 065559</a></div>`;
 }
 
+function changesMade(){
+  const D=DEF_CFG(), c=S.cfg, J=JSON.stringify, out=[];
+  if(J(c.biz)!==J(D.biz)) out.push("Your business details");
+  if(J(c.lenders)!==J(D.lenders)) out.push("Your lenders and commission rates");
+  if(J(c.products)!==J(D.products)) out.push("Your finance products");
+  if(J(c.docs)!==J(D.docs)) out.push("Your paperwork checklist");
+  if(Object.keys(D.tpl).some(k=>c.tpl[k]!==D.tpl[k])) out.push("Your letter wording");
+  if(J(c.costs)!==J(D.costs)) out.push("Your running costs");
+  if(M.edited||M.editedV) out.push("Your own figures on What it saves");
+  return out;
+}
+function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="Wadland Finance data (demonstration).json";a.click();toast("Downloaded. Your data is always yours to take.")}
 function nextSteps(){
-  openDoc(`<div class="dtop"><div><h2 id="dtitle">What happens next</h2><div class="ref">From Will at WDG Videography, who built this demonstration.</div></div>${closeBtn}</div>
+  const hy=hoursYear(), n=STEPS.filter(s=>s.done()).length, jd=jobsDone(), ch=changesMade(), b=S.cfg.biz;
+  const ringMe=b.mobile||b.office;
+  const mail=(subj,body)=>"mailto:will@wdgvideography.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  const said=`I've been through the Wadland Finance demo. ${yours()} it would give me back about ${hy} hours a year.`;
+  const callMe=mail("Wadland Finance: please ring me","Hi Will,\n\n"+said+"\n\nPlease ring me on "+ringMe+". Best time to call: \n\n"+b.signoff);
+  const emailWill=mail("Wadland Finance office system","Hi Will,\n\n"+said+"\n\n"+(ch.length?"I've changed: "+ch.map(lc).join(", ")+".\n\n":"")+"\n\n"+b.signoff);
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">What happens next</h2><div class="ref">From Will at WDG Videography, who built this for you.</div></div>${closeBtn}</div>
+  <div class="letter"><div class="lt">Andrew, <small>${ds(today.toISOString())}</small></div>
+  <p style="margin-top:0">Thank you for taking the time to look round.</p>
+  <p>${yours()}, it gives you back about <b>${hy} hours a year</b>, roughly ${plural(Math.round(hy/8),"working day")}.${jd?` In this demo it has already done or written ${plural(jd,"job")} for you, about ${plural(Math.round(minsDone()),"minute")} of work.`:""}</p>
+  <p>There's no price on this page because it depends on what you want it to do. We'd work that out together, and talking it through commits you to nothing.</p>
+  <p class="sig" style="margin-bottom:0">Will</p><p class="ref" style="margin-top:0">07584 065559 · will@wdgvideography.com</p></div>
+  ${sheet("Talk to Will","",null,`<tr><td class="wrap" style="width:55%">Quickest: ask him to ring you. Your email is written for you, with your number (${esc(ringMe)}) in it.</td><td><a class="btn" id="ncall" href="${esc(callMe)}">Ask Will to ring me</a></td></tr>
+  <tr><td class="wrap">Ring him now.</td><td><a class="btn o" href="tel:+447584065559">07584 065559</a></td></tr>
+  <tr><td class="wrap">Or email him at will@wdgvideography.com, with your figures already in it.</td><td><a class="btn o" href="${esc(emailWill)}">Email Will</a></td></tr>`)}
   ${sheet("Setting it up for Wadland Finance","",["Step","What Will does","What you do"],`
+  <tr><td><span class="done">Done</span></td><td class="wrap">Builds a working example round how a farm finance broker works.</td><td class="wrap">See it working. ${n>=STEPS.length?"You've been through every step.":`You've done ${n} of ${STEPS.length} steps.`}</td></tr>
   <tr><td>1</td><td class="wrap">Sits down with you for an hour to go through how you work now.</td><td class="wrap">Tell him what takes up your time.</td></tr>
   <tr><td>2</td><td class="wrap">Sets it up with your own lenders, products, paperwork and letter wording.</td><td class="wrap">Send him your current forms.</td></tr>
   <tr><td>3</td><td class="wrap">Brings your existing customers and agreements across, so end dates are there from day one.</td><td class="wrap">Nothing. Will does it.</td></tr>
   <tr><td>4</td><td class="wrap">Connects the quote form on your new website and your email, so enquiries, lender replies and paperwork arrive here on their own.</td><td class="wrap">Say yes to the email connection.</td></tr>
   <tr><td>5</td><td class="wrap">Shows you round it on your own deals, and stays on hand while you settle in.</td><td class="wrap">Use it.</td></tr>`)}
-  <div class="btns" style="margin-top:18px"><a class="btn" href="tel:+447584065559">Ring Will: 07584 065559</a><a class="btn o" href="mailto:will@wdgvideography.com?subject=Wadland%20Finance%20office%20system">Email will@wdgvideography.com</a></div>`);
+  ${ch.length?sheet("Your version so far",`<button type="button" id="nexp">Download it</button>`,null,ch.map(c=>`<tr><td>${esc(c)}</td></tr>`).join(""),"Kept on this device. Download it and send it with your email, and Will can start from there."):""}
+`);
+  const e=$("nexp"); if(e) e.onclick=exportData;
 }
 
 let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
-$("reset").onclick=()=>{S=seed();save();route="today";closeDoc();render();toast("Demonstration restarted")};
+$("reset").onclick=()=>{S=migrate(seed());M=DEF_M();S.mins=M;save();route="today";closeDoc();render();toast("Demonstration restarted")};
 render();
 })();
 </script>
