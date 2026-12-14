@@ -82,6 +82,9 @@ a{color:var(--claret);text-underline-offset:2px;text-decoration-thickness:1px}
 .ttl h1{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.015em}
 .ttl p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;max-width:40rem}
 .ref{font-size:12px;color:var(--ink2)}
+h1,h2,.sh-t>span,.guide-b p>b{text-wrap:balance}
+p,.guide-b small,td.why{text-wrap:pretty}
+td .btn{min-height:32px}
 
 /* ---------- statement summary: the figures that matter, set large ---------- */
 .stmt{margin:22px 0 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
@@ -251,7 +254,7 @@ tr[data-diary],tr[data-ag],tr[data-rec],tr[data-cmp]{cursor:pointer}
 tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:hover>td{background:var(--hover)}
 
 /* welcome: a letter from Will on headed paper */
-.welcome{background:var(--sheet);border:1px solid var(--rule);max-width:47rem;margin:10px auto 0;padding:44px 56px 40px;font-family:var(--serif);font-size:17px;line-height:1.62;position:relative}
+.welcome{background:var(--sheet);border:1px solid var(--rule);max-width:54rem;margin:10px auto 0;padding:44px 56px 40px;font-family:var(--serif);font-size:17px;line-height:1.62;position:relative}
 .welcome::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-top:1px solid var(--claret);border-bottom:1px solid var(--claret)}
 .welcome .wk{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:26px}
 .welcome h1{font-size:34px;color:var(--claret);margin-bottom:14px;font-weight:600}
@@ -415,6 +418,102 @@ tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:
   .paper .acts>.btn:not(.o)+.btn.o:not(.wide){margin-top:6px}
 }
 @media print{.srch,.guide,.note,.idx,.tabbar,.slugw{display:none!important}}
+
+/* ---------- photographs: printed plates with a hairline and an italic caption ---------- */
+.plate{margin:0;min-width:0}
+.plate .pf{position:relative;overflow:hidden;background:#ebe3d3;border:1px solid var(--rule2);outline:1px solid #fff;outline-offset:-4px}
+.plate img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.plate img.lit{opacity:1;transform:none}
+.plate figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:7px;font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--ink2);line-height:1.35}
+.plate figcaption span+span{font-style:normal;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;padding-top:1px}
+.plate.noimg{display:none!important}
+/* welcome frontispiece and Andrew's portrait */
+.welcome .front{margin:-44px -56px 0;position:relative}
+.welcome::before{z-index:2}
+.welcome .front .pf{border:0;border-bottom:1px solid var(--rule2);outline:0;aspect-ratio:1800/680}
+.welcome .front figcaption{padding:0 56px;margin-top:9px}
+.welcome .front+.wk{margin-top:22px}
+.welcome .portrait{float:right;width:25%;margin:4px 0 14px 26px}
+.welcome .portrait .pf{aspect-ratio:4/5}
+.welcome .wpair{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;clear:both;align-items:start}
+.welcome>p{max-width:41rem}
+.welcome .wpair>.sh{margin:22px 0 0}
+.welcome .stmt,.welcome input{font-family:var(--sans)}
+/* Today: a plate in the title row */
+.ttl .tplate{width:min(280px,30%);align-self:flex-end}
+.ttl .tplate .pf{aspect-ratio:280/78}
+.ttl .tplate figcaption{justify-content:flex-end}
+/* quote: the kit beside the figures */
+.qhead{display:grid;grid-template-columns:162px minmax(0,1fr);gap:0 24px;align-items:end;margin-top:22px}
+.qhead .qsq figcaption{display:none}
+.qhead>.stmt{margin-top:0}
+.qhead .qsq .pf{aspect-ratio:1}
+.qhead .qwide{display:none}
+.qhead.noplate{display:block}
+.letter .lplate{margin:0 0 18px}
+.letter .lplate .pf{aspect-ratio:1600/420}
+/* deal file: the goods, as a strip across their sheet */
+.gstrip{padding:12px 14px 12px;border-bottom:1px solid var(--grid)}
+.gstrip .pf{aspect-ratio:760/150}
+/* report cover */
+.cover{margin-top:22px}
+.cover .pf{aspect-ratio:1216/190}
+/* customer upload page header */
+.cust-page .cplate .pf{aspect-ratio:16/7;border:0;outline:0;border-bottom:1px solid var(--claret)}
+.cust-page .cplate figcaption{display:none}
+/* quote form on his website: pick the kit by picture, as on the real site */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:16px 0 4px;border:0;padding:0;min-width:0}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.tiles legend{font-size:12px;color:var(--ink2);margin:14px 0 6px;padding:0}
+.tile{position:relative;display:block;cursor:pointer;background:#fff;border:1px solid var(--rule);transition:border-color .2s,box-shadow .2s}
+.tile input{position:absolute;opacity:0;width:1px;height:1px}
+.tile .pf{aspect-ratio:4/3;border:0;outline:0;border-bottom:1px solid var(--grid)}
+.tile .plate figcaption{display:none}
+.tiles:has(.noimg) .tx{display:none}
+.tiles:has(.noimg) .tile .tn{padding:12px 10px}
+.tile .tn{display:block;padding:8px 10px 9px;font-size:12.5px;line-height:1.3;color:var(--ink)}
+.tile .tx{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--band);border-bottom:1px solid var(--grid);font-family:var(--serif);font-style:italic;color:var(--claret-dk);font-size:14px;text-align:center;padding:8px}
+.tile:hover{border-color:var(--rule2)}
+.tile:has(input:checked){border-color:var(--claret);box-shadow:inset 0 0 0 1px var(--claret)}
+.tile:has(input:checked) .tn{color:var(--claret);font-weight:600}
+.tile:has(input:focus-visible){outline:2px solid var(--claret);outline-offset:2px}
+/* warmer empty states */
+td.empty{padding:18px 14px!important;white-space:normal}
+.emp{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2)}
+.emp .plate{width:64px;flex:none}
+.emp .plate .pf{aspect-ratio:1}
+.emp .plate figcaption{display:none}
+/* a hairline sweeps under the letterhead as the page turns */
+.sweep{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--claret);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none;z-index:2}
+.sweep.go{animation:sweep .8s var(--ease)}
+@keyframes sweep{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@media (max-width:900px){
+  .ttl .tplate{display:none}
+}
+@media (max-width:720px){
+  .welcome .front{margin:-26px -20px 0}
+  .welcome .front .pf{aspect-ratio:16/8.5}
+  .welcome .front figcaption{padding:0 20px}
+  .welcome .portrait{width:36%;margin:6px 0 10px 14px}
+  .welcome .wpair{display:block}
+  .qhead{display:block}
+  .qhead .qsq{display:none}
+  .qhead .qwide{display:block;margin-bottom:14px}
+  .qhead .qwide .pf{aspect-ratio:16/3.8}
+  .qhead .qwide figcaption{display:none}
+  .gstrip{padding:10px 12px}
+  .gstrip .pf{aspect-ratio:16/4.5}
+  .cover .pf{aspect-ratio:16/4.6}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tile .tn{font-size:11.5px;padding:6px 7px 7px}
+  .tile .tx{font-size:12px}
+  .letter .lplate .pf{aspect-ratio:16/6}
+  .tstrip{display:block!important;margin:0 0 12px}
+  .tstrip .pf{aspect-ratio:16/3}
+  .tstrip figcaption{display:none}
+}
+.tstrip{display:none}
+@media print{.plate img{opacity:1!important;transform:none!important}.sweep{display:none}}
 </style>
 </head>
 <body>
@@ -425,6 +524,7 @@ tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:
     <nav class="idx" id="idx" aria-label="Sections"></nav>
     <div class="srch"><input id="q" type="search" placeholder="Search farms, deals, lenders, phone numbers…" autocomplete="off" aria-label="Search everything"><div class="sres" id="sres"></div></div>
   </div>
+  <i class="sweep" id="sweep" aria-hidden="true"></i>
 </header>
 <div class="idx-scrim" id="idxs"></div>
 <nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
@@ -635,7 +735,7 @@ function idx(){
 function idxOff(){document.body.classList.remove("idx-on");const m=$("more");if(m)m.setAttribute("aria-expanded","false");}
 $("tabbar").addEventListener("click",e=>{if(e.target.closest("#more")){const on=document.body.classList.toggle("idx-on");e.target.closest("#more").setAttribute("aria-expanded",String(on));}});
 $("idxs").onclick=idxOff;
-function go(r){idxOff();route=r;$("view").classList.remove("still");render();window.scrollTo({top:0});}
+function go(r){idxOff();if(r!==route){const w=$("sweep");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");}route=r;$("view").classList.remove("still");render();window.scrollTo({top:0});}
 document.addEventListener("click",e=>{
   if(e.target.closest("a[href]")) return;
   const g=e.target.closest("[data-go]"); if(g){closeDoc();go(g.dataset.go);return;}
@@ -679,9 +779,9 @@ function vToday(){
     fig("Received this month",gbp0(recM),"Commission from lenders","pos")+
     fig("Enquiries waiting for your call",String(S.enquiries.length),gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))+" asked for")+
     fig("Agreements ending",String(ending.length),"Within three months: worth a call"),5);
-  return title("Today","","",dl(today.toISOString()))+phoneBar()+pos+
-  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="muted">Nothing waiting. Everything is sent and filed.</td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:"")).replace('<section class="sh">','<section class="sh lead">')+
-  sheet("Action list","",["Ref","Customer","Action","Received / due",""],actions||`<tr><td colspan="5" class="muted">Nothing outstanding.</td></tr>`,"Click a line to open it. Ring dials straight from your phone.")+
+  return title("Today","",plate("cow-and-calf","Holstein cow and calf.","tplate",340,118,"A Holstein cow and her calf"),dl(today.toISOString()))+plate("cow-and-calf","","tstrip",390,84,"A Holstein cow and her calf")+phoneBar()+pos+
+  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="empty"><div class="emp">${plate("sq-cattle","","",64,64,"")}<span>Nothing waiting. Everything is sent and filed.</span></div></td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:"")).replace('<section class="sh">','<section class="sh lead">')+
+  sheet("Action list","",["Ref","Customer","Action","Received / due",""],actions||`<tr><td colspan="5" class="empty"><div class="emp">${plate("cow-and-calf","","",64,64,"")}<span>Nothing outstanding.</span></div></td></tr>`,"Click a line to open it. Ring dials straight from your phone.")+
   `<div class="cols"><div>${diary}</div><div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">None in the next three months.</td></tr>`,"Worth a call: these customers will be replacing kit.")}</div></div>`;
 }
 let showSent=false, FRESH=null;
@@ -702,18 +802,33 @@ function vDeals(){
 }
 
 const CATS=["Dairy cattle","Tractors & machinery","Milking parlours & dairy equipment","Combines","Forestry equipment","Pickups, 4x4s & cars","Trailers & horse lorries","Renewable energy","Other"];
+/* ---------- photographs from Andrew's own website, set as printed plates ----------
+   Hotlinked. If one can't load, its plate is hidden (no broken image, no grey box), and it stays hidden on re-draws. */
+const IMG="https://wadland-finance.vercel.app/assets/img/";
+const PHOTO={"Dairy cattle":["banner-cattle","sq-cattle"],"Tractors & machinery":["banner-tractor","sq-tractor"],"Milking parlours & dairy equipment":["banner-parlour","sq-dairy"],"Combines":["banner-combine","sq-combine"],"Forestry equipment":["banner-forestry","sq-forestry"],"Pickups, 4x4s & cars":["banner-pickup","sq-pickup"],"Trailers & horse lorries":["banner-trailer","sq-trailer"]};
+const IMGOK=new Set(), IMGBAD=new Set();
+window.wfImg=(el,ok)=>{const u=el.getAttribute("src");if(ok){IMGOK.add(u);el.classList.add("lit");}else{IMGBAD.add(u);const f=el.closest("figure");if(f)f.classList.add("noimg");}};
+/* plate(file, caption, class, width, height, alt, right-hand caption) */
+function plate(file,cap,cls,w,h,alt,tag){
+  const u=IMG+file+".webp";
+  return `<figure class="plate ${cls||""}${IMGBAD.has(u)?" noimg":""}"><div class="pf"><img src="${u}" alt="${esc(alt||cap||"")}" width="${w}" height="${h}" loading="lazy" decoding="async"${IMGOK.has(u)?' class="lit"':""} onload="wfImg(this,1)" onerror="wfImg(this,0)"></div>${cap||tag?`<figcaption><span>${esc(cap||"")}</span>${tag?`<span>${esc(tag)}</span>`:""}</figcaption>`:""}</figure>`;
+}
+/* Which of the website's photographs suits the goods on a deal (for the picture only; the quote's own category is unchanged). */
+function photoCat(g){g=String(g||"").toLowerCase();return /parlour|milking|robot|bulk tank/.test(g)?"Milking parlours & dairy equipment":/cow|heifer|cattle|calves|bull|dairy stock/.test(g)?"Dairy cattle":/combine/.test(g)?"Combines":/forwarder|harvester head|forestry|timber|chipper/.test(g)?"Forestry equipment":/pickup|pick-up|4x4|land rover|\bcar\b|van/.test(g)?"Pickups, 4x4s & cars":/horsebox|horse lorry|trailer|lorry/.test(g)?"Trailers & horse lorries":/tractor|telehandler|tanker|mixer|loader|drill|sprayer|baler|mower/.test(g)?"Tractors & machinery":"";}
+const catPlate=(cat,wide,cls,w,h,tag)=>PHOTO[cat]?plate(PHOTO[cat][wide?0:1],cat,cls,w,h,cat,tag):"";
 function webForm(){
-  return `<div class="web"><div class="web-bar"><i></i><i></i><i></i><span>Your website · Get a quote</span></div><div class="web-in">
+  return `<div class="web"><div class="web-bar"><span>Your website · Get a quote</span></div><div class="web-in">
   <h3>Get a finance quote</h3><p class="s">This is the quote form on your new website. Fill it in as a farmer would, and watch where it goes.</p>
   <form id="wf">
   <div class="two"><div><label class="f">Your name</label><input class="in" name="name" required value="Sam Turner"></div><div><label class="f">Farm or business</label><input class="in" name="farm" required value="Lower Hill Farm"></div></div>
-  <div class="two"><div><label class="f">Telephone</label><input class="in" name="phone" value="07700 900550"></div><div><label class="f">What are you financing?</label><select class="in" name="cat">${CATS.map(c=>`<option ${c==="Tractors & machinery"?"selected":""}>${c}</option>`).join("")}</select></div></div>
-  <div class="two"><div><label class="f">Tell us what it is</label><input class="in" name="goods" value="Used 150hp tractor"></div><div><label class="f">Roughly how much? (£)</label><input class="in" name="amount" inputmode="numeric" value="58000"></div></div>
+  <div class="two"><div><label class="f">Telephone</label><input class="in" name="phone" value="07700 900550"></div><div><label class="f">Roughly how much? (£)</label><input class="in" name="amount" inputmode="numeric" value="58000"></div></div>
+  <fieldset class="tiles"><legend>What are you financing?</legend>${CATS.map(c=>`<label class="tile"><input type="radio" name="cat" value="${esc(c)}" ${c==="Tractors & machinery"?"checked":""}>${PHOTO[c]?plate(PHOTO[c][1],"","",400,300,""):`<span class="tx">${c==="Renewable energy"?"Solar, wind and batteries":"Anything else"}</span>`}<span class="tn">${esc(c)}</span></label>`).join("")}</fieldset>
+  <label class="f">Tell us what it is</label><input class="in" name="goods" value="Used 150hp tractor">
   <div class="btns" style="margin-top:14px"><button class="btn">Send my enquiry</button></div></form></div></div>`;
 }
 function vEnq(){
   return title("Enquiries","Quote requests from your website, your emails and calls to the office, all in one list.")+
-  sheet("Enquiries waiting for your call","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">None waiting. New quote requests from the website arrive here.</td></tr>`)+webForm();
+  sheet("Enquiries waiting for your call","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty"><div class="emp">${plate("sq-tractor","","",64,64,"")}<span>None waiting. New quote requests from the website arrive here.</span></div></td></tr>`)+webForm();
 }
 
 /* Payment months, counted from the start (payments in arrears). Seasonal skips July and August, before harvest money comes in. */
@@ -792,12 +907,13 @@ function vQuote(){
   <tr class="tot"><td>Better off each year, after ${pay}s</td><td class="n ${q.net<0?"neg":"pos"}">${gbp0(q.net)}</td><td class="why">${q.net>=0?"It pays for itself while it's being paid for.":`${pay[0].toUpperCase()+pay.slice(1)}s are more than the return on these figures.`}</td></tr>
   <tr><td>Return for each £1 of ${pay}s</td><td class="n">${gbp(q.cover)}</td><td></td></tr>
   <tr><td>Pays back its cash price in</td><td class="n">${isFinite(q.pay)?q.pay.toFixed(1)+" years":"n/a"}</td><td></td></tr>`;
-  const band=stmt("Quotation for "+esc(C.who),esc(C.product)+" · "+q.term+" months",
+  const band=stmt("Quotation for "+esc(C.who),(PHOTO[C.cat]?esc(C.cat)+" · ":"")+esc(C.product)+" · "+q.term+" months",
     fig("Each "+pay,gbp(q.p),q.n+" "+pay+"s, "+esc(C.profile.toLowerCase()),"cl",1)+
     fig("Amount of credit",gbp0(q.a),depL+" "+gbp0(q.dep))+
     fig("Total amount payable",gbp0(q.total),"APR "+q.apr.toFixed(1)+"%")+
     fig("Better off each year",gbp0(q.net),"After "+pay+"s",q.net<0?"neg":"pos"),4);
-  return title("Quote & return","Build the quote and show the customer what it earns them, for any kind of finance you arrange.",`<div class="btns"><button class="btn" type="button" id="qletter">Make the customer's quote</button><button class="btn o" type="button" id="q2d">Open as a deal</button></div>`)+band+
+  const qp=PHOTO[C.cat]?`<div class="qhead">${catPlate(C.cat,0,"qsq",200,200)}${catPlate(C.cat,1,"qwide",390,127)}${band}</div>`:band;
+  return title("Quote & return","Build the quote and show the customer what it earns them, for any kind of finance you arrange.",`<div class="btns"><button class="btn" type="button" id="qletter">Make the customer's quote</button><button class="btn o" type="button" id="q2d">Open as a deal</button></div>`)+qp+
   `<div class="cols"><div>${sheet("Finance quotation","",["","#£",""],rows,"Yellow cells change. Subject to status and the lender's decision.")}</div><div>${sheet("Return on investment","",["","#£",""],r2,"Ask the customer for these, or use typical figures for the farm. Before tax.")}</div></div>`;
 }
 function quoteLetter(){
@@ -807,7 +923,7 @@ function quoteLetter(){
   const comm=q.a>0?(q.cLo===q.cHi?`about ${gbp0(q.commLo)} on this quote (${q.cLo}% of the amount of credit)`:`between ${gbp0(q.commLo)} and ${gbp0(q.commHi)} on this quote (${q.cLo}% to ${q.cHi}% of the amount of credit, depending on the lender)`):"a percentage of the amount of credit";
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Quotation for ${esc(C.who)}</h2><div class="ref">Written by the system from your quote. Print it, or send it by email.</div></div>${closeBtn}</div>
   <div class="letter"><div class="lt">${esc(b.name)} <small>${esc(b.company)} · ${esc(b.addr)} · ${esc(b.office)}</small></div>
-  <p>${ds(today.toISOString())}</p><p>Dear ${esc(first(C.contact))},</p>
+  ${catPlate(C.cat,1,"lplate",1600,420,"For "+C.who)}<p>${ds(today.toISOString())}</p><p>Dear ${esc(first(C.contact))},</p>
   <p>${esc(fill(S.cfg.tpl.quoteIntro,{goods:lc(C.goods),first:first(C.contact),customer:C.who}))}</p>
   ${sheet("Your quotation","",null,`<tr><td style="width:55%">Product</td><td>${esc(C.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(q.price)}</td></tr><tr><td>${depL}</td><td class="n">${gbp(q.dep)}</td></tr><tr><td>Amount of credit</td><td class="n">${gbp(q.a)}</td></tr><tr class="tot"><td>${q.n} ${pay}s, ${esc(C.profile.toLowerCase())}</td><td class="n">${gbp(q.p)} each</td></tr>${q.bal?`<tr><td>Final balloon ${pay}</td><td class="n">${gbp(q.bal)}</td></tr>`:""}${q.fees?`<tr><td>Lender's fees</td><td class="n">${gbp(q.fees)}</td></tr>`:""}<tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td></tr><tr><td>Total charge for credit</td><td class="n">${gbp(q.charge)}</td></tr><tr><td>Interest rate (a year)</td><td class="n">${esc(C.rate)}%</td></tr><tr><td>APR</td><td class="n">${q.apr.toFixed(1)}%</td></tr>`)}
   ${sheet("What it does for the farm","",null,`<tr><td style="width:55%">Brings in or saves a year</td><td class="n">${gbp0(q.ben)}</td></tr><tr><td>Finance ${pay}s a year</td><td class="n">${gbp0(q.yr)}</td></tr><tr class="tot"><td>Better off each year</td><td class="n">${gbp0(q.net)}</td></tr>`,"Worked out from the figures you gave me, before tax. Your actual results may differ.")}
@@ -975,7 +1091,7 @@ function openDeal(id,keep){
   <p class="nextstep"><b>Next:</b> ${esc(nextStep(x))}</p>
   <div class="btns acts" style="margin-top:10px">${x.phone?`<a class="btn o wide" href="tel:${esc(x.phone.replace(/[^\d+]/g,""))}">Ring ${esc(x.contact)} · ${esc(x.phone)}</a>`:""}${x.stage==="Proposal received"?`<button class="btn" type="button" data-job="prop:${esc(x.id)}">Prepare proposal for ${esc(x.lender)}</button>`:""}${si<STAGES.length-1?`<button class="btn ${x.stage==="Proposal received"?"o":""}" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${esc(x.id)}">Ask ${fn} for missing paperwork</button>`:""}<button class="btn o" type="button" id="dlink">Send ${fn} an upload link</button><button class="btn o" type="button" id="esign">Issue agreement for e-signature</button><button class="btn o" type="button" id="dedit">Edit details</button></div>
   ${sheet("1. Customer","",null,`<tr><td style="width:40%">Business</td><td class="wrap">${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)}</td></tr><tr><td>Telephone</td><td>${esc(x.phone)}</td></tr><tr><td>Customer is a</td><td>${esc(x.btype)}</td></tr><tr><td>Business or private use</td><td>${esc(x.use)}</td></tr><tr><td>Consumer Credit Act</td><td class="wrap">${g.ok?esc(g.s):`<span class="miss">${esc(g.s)}</span>`}<br><span class="muted">${esc(g.why)}</span></td></tr><tr><td>Vulnerability or support needs</td><td class="wrap">${x.vuln?esc(x.vuln):`<span class="muted">None noted</span>`}</td></tr>`)}
-  ${sheet("2. Goods and supplier","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td class="wrap">${esc(x.supplier)}</td></tr>`)}
+  ${(()=>{const sh=sheet("2. Goods and supplier","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td class="wrap">${esc(x.supplier)}</td></tr>`),pl=catPlate(photoCat(x.goods),1,"gstrip",760,150);return pl?sh.replace('<div class="sc">',pl+'<div class="sc">'):sh;})()}
   ${sheet("3. Finance","",null,`<tr><td style="width:40%">Lender</td><td>${esc(x.lender)}${x.lref?` · ref ${esc(x.lref)}`:""}</td></tr><tr><td>Product</td><td>${esc(x.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(x.price)}</td></tr><tr><td>${L?"Initial rental":"Deposit"}</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(a)}</td></tr><tr><td>Term</td><td class="n">${term} months</td></tr><tr><td>Interest rate (a year)</td><td class="n">${esc(x.rate)}%</td></tr><tr><td>Commission payable to ${esc(S.cfg.biz.name)}</td><td class="n pos">${gbp(x.comm)}</td></tr>`,"Commission is disclosed to the customer in the terms of business and on the quotation.")}
   ${sheet("4. "+(L?"Rental":"Repayment")+" schedule","",["No.","Due","#Amount"],sched,"Monthly, in arrears. Dates are estimated until the lender confirms the start date.")}
   ${sheet("5. Checklist","",["Done","Item","#Date"],DOCS.map((n,i)=>`<tr><td><input type="checkbox" data-i="${i}" ${x.docs[i]?"checked":""} aria-label="${esc(n)}"></td><td class="wrap">${esc(n)}</td><td class="n">${x.docs[i]?ds(x.docs[i]):`<span class="miss">Outstanding</span>`}</td></tr>`).join(""),`${done(x)} of ${x.docs.length} complete.`)}
@@ -1194,14 +1310,14 @@ function vWelcome(){
   const filed=S.emails.filter(m=>m.status!=="suggest").length, ok=S.emails.length-filed;
   const drafted=jobs().filter(j=>!j.sent).length, ending=S.agreements.filter(endingSoon).length;
   const w=(k,lab,why)=>`<tr><td class="wrap">${lab}${why?`<br><span class="muted" style="font-size:12px">${why}</span>`:""}</td><td class="inp n"><input data-w="${k}" value="${esc(M[k])}" inputmode="numeric" aria-label="${esc(lab)}"></td></tr>`;
-  return `<div class="welcome"><div class="wk"><span>${esc(S.cfg.biz.name)} · Office system</span><span>${ds(today.toISOString())}</span></div><h1>Andrew,</h1>
+  return `<div class="welcome">${plate("dairy-herd-morning","Dairy herd, early morning.","front",1800,680,"A dairy herd in a field in the early morning")}<div class="wk"><span>${esc(S.cfg.biz.name)} · Office system</span><span>${dl(today.toISOString())}</span></div>${plate("andrew-wadland","Andrew Wadland.","portrait",400,500,"Andrew Wadland on the phone beside his pickup")}<h1>Andrew,</h1>
   <p>This is an office system for Wadland Finance. While you're out on farms, it answers enquiries, reads your email, writes the letters and keeps the FCA file. Here's what it has already done this morning in this example office:</p>
-  ${sheet("Done before you sat down","",null,`<tr><td class="wrap">Emails read, matched to the right deal and filed (${ok} wait for your OK)</td><td class="n">${filed} of ${S.emails.length}</td></tr>
+  <div class="wpair">${sheet("Done before you sat down","",null,`<tr><td class="wrap">Emails read, matched to the right deal and filed (${ok} wait for your OK)</td><td class="n">${filed} of ${S.emails.length}</td></tr>
   <tr><td class="wrap">Enquiries answered the minute they came in</td><td class="n">${S.enquiries.length}</td></tr>
   <tr><td class="wrap">Letters and chasers written, ready for you to check and send</td><td class="n">${drafted}</td></tr>
   <tr><td class="wrap">Agreements ending soon, spotted before the dealer calls</td><td class="n">${ending}</td></tr>`,"Sample farms and figures. Yours would use your own lenders, customers and wording.")}
   ${sheet("Your figures","",null,w("enqMonth","Enquiries you get in a month","Website, phone and email.")+w("dealsMonth","Deals you send to a lender in a month","")+w("dealSize","A typical amount of credit on a deal (£)","Used for your quick quotes and your commission figures."),
-   `<span id="wnote">${welcomeNote()}</span>`)}
+   `<span id="wnote">${welcomeNote()}</span>`)}</div>
   ${stmt("On these figures","",fig("Time it gives you back each year",hoursYear()+" hours","","cl",1).replace("data-count>",'id="whrs">')+fig("In working days of eight hours",String(Math.round(hoursYear()/8)),"").replace("data-count>",'id="wdays">'),2)}
   <p style="margin-top:18px"><b>Then see it work: ${STEPS.length-1} short steps, about five minutes.</b> Each step is a job it takes off your hands, and you press the button yourself. Nothing is real and nothing is sent, so you can't break it.</p>
   <div class="btns" style="margin:18px 0 18px"><button class="btn" type="button" id="wtour">Start the tour</button><button class="btn o" type="button" id="wlook">Look round on my own</button></div>
@@ -1260,6 +1376,7 @@ function vRep(){
   const mx=Math.max(1,...yv);
   const yrows=year.map((t,i)=>`<tr><td>${t.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</td><td class="n">${yv[i]?gbp0(yv[i]):"–"}</td><td style="width:50%;vertical-align:middle"><div class="bar" style="width:${yv[i]/mx*100}%;animation-delay:${i*.05}s"></div></td></tr>`).join("")+`<tr class="tot"><td>Last seven months</td><td class="n">${gbp0(yv.reduce((a,v)=>a+v,0))}</td><td></td></tr>`;
   return title("Monthly report","Ready for you, your accountant or the bank. Pick a month and print it.",`<div class="btns"><select class="in" id="rmon" style="width:auto">${months.map((t,i)=>`<option value="${i}" ${i===RM?"selected":""}>${label(t)}</option>`).join("")}</select><button class="btn" type="button" id="rprint">Print</button></div>`)+
+  (()=>{const ks=Object.keys(PHOTO),k=ks[(m0.getMonth()+ks.length)%ks.length];return catPlate(k,1,"cover",1216,190);})()+
   stmt(label(m0)+(part?" to date":""),"Wadland Finance · monthly report",fig("Commission received",gbp(recT),plural(rec.length,"deal")+" paid out","pos",1)+fig("Profit"+(part?" so far":""),gbp(recT-costs),"After running costs",recT-costs<0?"neg":"")+fig("Deals opened",String(opened.length),gbp0(opened.reduce((a,x)=>a+adv(x),0))+" of credit")+fig("Enquiries received",String(enq.length+opened.length),"Including those now deals"),4)+
   sheet("Summary · "+label(m0)+(part?" to date":""),"",["","#Figure",""],sum)+
   sheet("By lender · "+label(m0),"",["Lender","#Deals opened","#Paid out","#Commission"],byL)+
@@ -1274,7 +1391,7 @@ function custPage(id,justUp){
   const nice=n=>NICE[n]||n;
   const code=x.id.replace("/","")+"-"+(x.contact.length*7%97);
   openDoc(`<div class="dtop"><div><h2 id="dtitle">What ${esc(first(x.contact))} sees</h2><div class="ref">A private link just for this deal, sent by text or email. Example link: wadlandfinance.co.uk/u/${esc(code)}</div></div>${closeBtn}</div>
-  <div class="cust-page"><div class="ch"><b>${esc(S.cfg.biz.name)}</b><div class="ref">Your finance for the ${esc(lc(x.goods))}</div></div>
+  <div class="cust-page">${catPlate(photoCat(x.goods),1,"cplate",400,175)}<div class="ch"><b>${esc(S.cfg.biz.name)}</b><div class="ref">Your finance for the ${esc(lc(x.goods))}</div></div>
   <div class="cb"><p style="margin:0 0 4px">Hello ${esc(first(x.contact))},</p><p style="margin:0 0 10px" class="ref">Here's where your finance is up to:</p>
   <div class="track">${STAGES.map((s,i)=>`<i class="${i<=si?"on":""}"></i>`).join("")}</div><div class="ref"><b>${x.stage}</b></div>
   <p style="margin:14px 0 4px"><b>Things I need from you</b></p>
