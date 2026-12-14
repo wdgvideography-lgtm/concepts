@@ -257,7 +257,7 @@ function vToday(){
    <tr><td>Enquiries awaiting a reply</td><td class="n">${S.enquiries.length}</td><td class="n">${gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))}</td></tr>
    <tr><td>Agreements ending within three months</td><td class="n">${ending.length}</td><td class="n"></td></tr>`;
   const actions=[
-    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Reply to enquiry: ${esc(q.goods)}, about ${gbp0(q.amount)}</td><td>${ds(q.at)}</td></tr>`),
+    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Ring about the enquiry (already acknowledged): ${esc(q.goods)}, about ${gbp0(q.amount)}</td><td>${ds(q.at)}</td></tr>`),
     ...missing().map(o=>`<tr data-deal="${o.x.id}"><td class="u">${o.x.id}</td><td>${esc(o.x.client)}</td><td class="wrap"><span class="miss">Outstanding:</span> ${o.m.join("; ")}</td><td>Before submission</td></tr>`),
     ...L.filter(x=>x.stage==="With lender").map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chase ${esc(x.lender)} for a decision (ref ${esc(x.lref||"to follow")})</td><td>Today</td></tr>`)
   ].join("");
