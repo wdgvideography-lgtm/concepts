@@ -8,231 +8,431 @@
 <title>Wadland Finance · Office system (demonstration)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Wadland office system: paperwork and spreadsheets, not app cards.
-   Cream paper like Andrew's website, white ruled sheets with a claret header row
-   (same sheet rules as Will's Mise / BM financial screens), no icons or badges. */
+/* Wadland office system: set like lender paperwork, not an app.
+   Cream paper like Andrew's website, white ruled sheets with a claret header row,
+   serif figures, fine rules and double-ruled totals. No icons, badges, gradients or cards. */
 :root{
-  --claret:#803537; --claret-dk:#5f2427; --paper:#f4efe4; --sheet:#fff; --ink:#1f1b19; --ink2:#5b524d;
-  --rule:#ddd3c3; --grid:#e7e0d4; --band:#efe5d9; --band-ink:#5f2427; --zebra:#fbf8f3; --hover:#f6ede4;
-  --input:#fffbe6; --input-bd:#e2d49a; --input-ink:#1d4ed8; --pos:#166534; --neg:#b91c1c;
-  --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",Arial,sans-serif;
+  --claret:#803537; --claret-dk:#5f2427; --claret-lt:#f4e9e6;
+  --paper:#f4efe4; --paper2:#ede6d8; --sheet:#fffefb; --ink:#1f1b19; --ink2:#5d544e; --ink3:#8a7f76;
+  --rule:#d8cdbb; --rule2:#c9bba5; --grid:#ebe4d8; --band:#f3ece1; --band-ink:#5f2427; --zebra:#fbf8f2; --hover:#f7efe6;
+  --input:#fffbe6; --input-bd:#e2d49a; --input-ink:#1d4ed8; --pos:#2e6a3e; --neg:#a3271f;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,Gelasio,Cambria,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --w:76rem; --ease:cubic-bezier(.2,.75,.2,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
-a{color:var(--claret)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.005em;font-optical-sizing:auto}
+a{color:var(--claret);text-underline-offset:2px;text-decoration-thickness:1px}
+::selection{background:#ecd9d3}
+:focus-visible{outline:2px solid var(--claret);outline-offset:2px}
+.sc-l{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:500}
 
-.lh{background:var(--sheet);border-bottom:3px double var(--claret)}
-.lh-in{max-width:76rem;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.logo img{height:46px;width:auto;display:block}
-.logo .wm{font-family:var(--serif);font-size:26px;color:var(--claret);font-weight:600;line-height:1}
-.logo .wm small{display:block;font-family:var(--sans);font-size:11px;color:var(--ink2);letter-spacing:.04em;margin-top:5px;font-weight:400}
-.addr{font-size:11.5px;color:var(--ink2);text-align:right;line-height:1.5}
-.idx{max-width:76rem;margin:14px auto 0;padding:0 20px;display:flex;overflow-x:auto;scrollbar-width:none}
-.idx button{flex:none;border:0;border-bottom:3px solid transparent;background:none;padding:9px 13px 8px;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap;margin-bottom:-3px}
+/* ---------- slug line: the demonstration notice, set small above the letterhead ---------- */
+.note{max-width:var(--w);margin:0 auto;padding:7px 20px;font-size:11.5px;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;letter-spacing:.01em}
+.note b{font-weight:600;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;margin-right:6px}
+.note button,.note a{border:0;background:none;color:var(--claret);text-decoration:underline;text-decoration-color:#c9a9a6;cursor:pointer;padding:0;font-size:11.5px}
+.note .sep{color:var(--rule2);margin:0 6px}
+.slugw{background:var(--paper2);border-bottom:1px solid var(--rule)}
+
+/* ---------- letterhead and index ---------- */
+.lh{background:var(--sheet);border-bottom:1px solid var(--rule);position:relative}
+.lh::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:3px;border-top:1px solid var(--claret);border-bottom:1px solid var(--claret);pointer-events:none}
+.lh-in{max-width:var(--w);margin:0 auto;padding:18px 20px 0;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo books books" "pri pri srch";align-items:end;column-gap:24px}
+.logo{grid-area:logo;align-self:center}
+.logo img{height:44px;width:auto;display:block}
+.logo .wm{font-family:var(--serif);font-size:25px;color:var(--claret);font-weight:600;line-height:1;letter-spacing:-.01em}
+.logo .wm small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-top:6px;font-weight:500}
+.idx{display:contents}
+.idx .g1{grid-area:pri;display:flex;gap:2px;margin-top:16px;margin-left:-11px;overflow-x:auto;scrollbar-width:none}
+.idx .g2{grid-area:books;justify-self:end;align-self:center;display:flex;align-items:baseline;gap:0;flex-wrap:wrap;justify-content:flex-end}
+.idx .gl{display:none}
+.idx .g2 .gl{display:inline;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-right:8px;font-weight:500}
+.idx button{flex:none;border:0;background:none;cursor:pointer;white-space:nowrap;color:var(--ink2);position:relative}
+.idx .g1 button{font-size:14.5px;font-weight:500;padding:10px 11px 13px}
+.idx .g1 button::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;background:var(--claret);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.idx .g1 button[aria-current=page]::after{transform:none}
+.idx .g2 .gl.o3{display:none}
+.idx .g2 button{font-size:12.5px;padding:4px 9px;border-left:1px solid var(--grid)}
+.idx .g2 .gl+button{border-left:0}
+.idx .g2 button.gap{margin-left:10px;border-left:1px solid var(--rule2)}
 .idx button:hover{color:var(--ink)}
-.idx button[aria-current=page]{color:var(--claret);border-bottom-color:var(--claret);font-weight:600}
+.idx button[aria-current=page]{color:var(--claret)}
+.idx .g2 button[aria-current=page]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.idx .ct{font-size:11px;font-weight:600;color:var(--claret);margin-left:5px;font-variant-numeric:tabular-nums;vertical-align:1px}
+.tabbar{display:none}
 
-.page{max-width:76rem;margin:0 auto;padding:22px 20px 60px}
-.note{font-size:12.5px;color:var(--ink2);border:1px dashed #c9b9a3;background:#fbf6ec;padding:8px 12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.note button{border:0;background:none;color:var(--claret);text-decoration:underline;cursor:pointer;padding:0;font-size:12.5px}
-.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:6px;border-bottom:1px solid var(--rule);padding-bottom:10px}
-.ttl h1{font-size:24px}
-.ttl p{margin:3px 0 0;color:var(--ink2);font-size:13px}
+.srch{grid-area:srch;position:relative;padding-bottom:9px;width:20rem}
+.srch input{width:100%;padding:7px 10px 7px 10px;border:0;border-bottom:1px solid var(--rule2);border-radius:0;background:transparent;font-size:13.5px}
+.srch input::placeholder{color:var(--ink3)}
+.srch input:focus{outline:0;border-bottom-color:var(--claret)}
+.sres{position:absolute;right:0;width:min(38rem,calc(100vw - 40px));top:calc(100% + 6px);background:var(--sheet);border:1px solid var(--rule2);box-shadow:0 14px 34px rgba(40,28,24,.14);z-index:30;display:none;max-height:60vh;overflow:auto}
+.sres.on{display:block;animation:lay .25s var(--ease)}
+.sres .sh{margin:0;border:0}
+
+/* ---------- page ---------- */
+.page{max-width:var(--w);margin:0 auto;padding:22px 20px 64px}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;margin:16px 0 4px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.ttl .kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--claret);font-weight:600;margin-bottom:6px}
+.ttl h1{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.015em}
+.ttl p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;max-width:40rem}
 .ref{font-size:12px;color:var(--ink2)}
 
-.sh{background:var(--sheet);border:1px solid #cfc3b0;margin-top:18px;font-variant-numeric:tabular-nums}
-.sh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--band);color:var(--band-ink);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-bottom:1px solid #d9c9b6}
-.sh-t button{text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;background:#fff;border:1px solid #cdb9a3;border-radius:2px;padding:3px 9px;cursor:pointer;color:var(--ink)}
-.sh-n,.sh-f{font-size:12px;color:var(--ink2);padding:6px 10px;background:#fcfaf6}
-.sh-n{border-bottom:1px solid var(--grid)}.sh-f{border-top:1px solid var(--grid)}
+/* ---------- statement summary: the figures that matter, set large ---------- */
+.stmt{margin:22px 0 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.ttl+.stmt,.ttl+.phonebar+.stmt{border-top:0;margin-top:0}
+.stmt-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--rule)}
+.stmt-h span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.stmt-g{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr))}
+.fig{padding:14px 18px 16px;border-left:1px solid var(--grid);min-width:0}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .l{font-size:12px;color:var(--ink2);line-height:1.3}
+.fig .v{display:block;font-family:var(--serif);font-size:32px;line-height:1.1;margin-top:8px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.fig .v.cl{color:var(--claret)}
+.fig .v.pos{color:var(--pos)}
+.fig .v.neg{color:var(--neg)}
+.fig .s{display:block;font-size:12px;color:var(--ink3);margin-top:4px}
+.fig.hero .v{font-size:44px}
+button.fig{background:none;border:0;border-left:1px solid var(--grid);text-align:left;cursor:pointer;font:inherit;color:inherit}
+button.fig:first-child{border-left:0}
+button.fig:hover .v{color:var(--claret)}
+
+/* ---------- sheets ---------- */
+.sh{background:var(--sheet);border:1px solid var(--rule);margin-top:22px;font-variant-numeric:tabular-nums lining-nums}
+.sh-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;padding:12px 14px 11px;border-bottom:1px solid var(--rule)}
+.sh-t>span{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.sh-t>button{font-size:12.5px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--claret);text-decoration:underline;text-decoration-color:#d2b3ae;text-underline-offset:3px}
+.sh-t>button:hover{text-decoration-color:var(--claret)}
+.sh.lead{border-top:2px solid var(--claret)}
+.sh.lead .sh-t>span{font-size:19px}
+.sh-n,.sh-f{font-size:12.5px;color:var(--ink2);padding:8px 14px;line-height:1.5}
+.sh-n{border-bottom:1px solid var(--grid);max-width:none}
+.sh-f{border-top:1px solid var(--grid);background:#fcfaf5}
 .sc{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:7px 10px;text-align:left;white-space:nowrap;border:1px solid var(--grid);vertical-align:top}
-thead th{background:var(--claret-dk);color:#fff;font-weight:500;font-size:12px;border-color:#4d1d20}
-td.n,th.n{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;white-space:nowrap;border:1px solid var(--grid);vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}
+tbody tr:last-child>td{border-bottom:0}
+thead th{background:var(--claret-dk);color:#fff;font-weight:500;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-color:#4d1d20;padding-top:8px;padding-bottom:8px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums lining-nums}
 tbody tr:nth-child(even)>td{background:var(--zebra)}
 tr[data-deal],tr[data-enq]{cursor:pointer}
+tbody tr>td{transition:background-color .15s}
 tr[data-deal]:hover>td,tr[data-enq]:hover>td{background:var(--hover)}
-tr.sec>td{background:var(--band)!important;color:var(--band-ink);font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
-tr.tot>td{background:#f3ebe1!important;font-weight:600;border-top:2px solid var(--claret-dk)}
-td.why{color:var(--ink2);font-style:italic;font-size:12px;white-space:normal;min-width:14rem}
+tr.sec>td{background:var(--band)!important;color:var(--band-ink);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:7px;padding-bottom:7px}
+tr.tot>td{background:transparent!important;font-weight:600;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+tr.tot+tr.tot>td{border-top:0}
+tr.tot td.n{font-family:var(--serif);font-size:15.5px}
+td.why{color:var(--ink2);font-style:italic;font-size:12.5px;white-space:normal;min-width:11rem;font-family:var(--serif)}
 td.wrap{white-space:normal;min-width:12rem}
 td.nl{white-space:pre-line}
 .noteadd textarea{min-height:3.2rem}
 td.inp{background:var(--input)!important}
 td.lab{white-space:normal;min-width:8rem}
 td.inp select{width:11rem}
-td input,td select{background:var(--input);color:var(--input-ink);border:1px solid var(--input-bd);border-radius:2px;padding:2px 5px;font:inherit;text-align:right;width:8.5rem}
+td input,td select{background:var(--input);color:var(--input-ink);border:1px solid var(--input-bd);border-radius:2px;padding:3px 6px;font:inherit;text-align:right;width:8.5rem;font-variant-numeric:tabular-nums}
 td input:focus,td select:focus{outline:2px solid var(--input-ink);outline-offset:0}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
-.miss{color:var(--neg);font-weight:600}
+.miss{color:var(--neg);font-weight:500}
+.ask{color:var(--claret);font-weight:600}
+.rdy{color:var(--ink);font-weight:500}
 .done{color:var(--pos)}
 .muted{color:var(--ink2)}
-.u{text-decoration:underline;text-underline-offset:2px}
-td input[type=checkbox]{width:17px;height:17px;accent-color:var(--claret-dk);vertical-align:-3px}
+.u{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule2);font-variant-numeric:tabular-nums}
+tr:hover .u{text-decoration-color:var(--claret);color:var(--claret)}
+td input[type=checkbox]{width:18px;height:18px;accent-color:var(--claret-dk);vertical-align:-3px}
 
-.cols{display:grid;gap:0 18px}
+.cols{display:grid;gap:0 22px}
 .cols>div{min-width:0}
-.btn{display:inline-block;border:1px solid var(--claret);background:var(--claret);color:#fff;font-weight:500;font-size:13.5px;padding:8px 14px;border-radius:2px;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{background:var(--claret-dk)}
-.btn.o{background:#fff;color:var(--claret)}
-.btn.o:hover{background:var(--hover)}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
 
-.scrim{position:fixed;inset:0;background:rgba(40,28,24,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
-.scrim.on{opacity:1;pointer-events:auto}
-.doc{position:fixed;inset:0;overflow:auto;z-index:41;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.doc.on{transform:none}
-.paper{background:#fff;max-width:820px;margin:0 auto;min-height:100%;padding:22px 20px 40px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px double var(--claret);padding-bottom:12px;margin-bottom:4px}
-.dtop h2{font-size:20px}
-.dtop .ref{margin-top:3px}
-.nextstep{margin:12px 0 0;padding:8px 10px;background:#fcfaf6;border:1px solid var(--grid);border-left:3px solid var(--claret);font-size:13.5px}
-.close{border:1px solid var(--rule);background:#fff;padding:6px 12px;cursor:pointer;font-size:13px;border-radius:2px;flex:none}
-.paper .sh{border-color:var(--rule)}
-label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
-.in{width:100%;padding:8px 10px;border:1px solid #cbbfae;border-radius:2px;background:#fff}
-.in:focus{outline:2px solid var(--claret);outline-offset:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:9px 16px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none;border-radius:2px;max-width:90vw}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.guide{background:#fff;border:1px solid #cfc3b0;border-left:4px solid var(--claret);margin-bottom:18px}
-.guide-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--grid)}
-.guide-h b{font-family:var(--serif);font-size:16px;font-weight:600}
-.guide-h span{font-size:12px;color:var(--ink2)}
-.gbar{height:4px;background:var(--grid)}.gbar i{display:block;height:100%;background:var(--claret);transition:width .5s}
-.guide-b{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.guide-b p{margin:0;max-width:52rem}
-.guide-b small{display:block;color:var(--ink2);margin-top:2px}
-.glist{display:none;border-top:1px solid var(--grid);padding:6px 12px 10px;font-size:13px}
-.glist.on{display:block}
-.glist div{padding:3px 0}
-.glist .ok{color:var(--pos)}
-.linkb{border:0;background:none;color:var(--claret);text-decoration:underline;cursor:pointer;padding:0;font-size:12.5px}
-.letter{border:1px solid var(--rule);margin-top:16px;padding:18px}
-.letter .lt{font-family:var(--serif);color:var(--claret);font-size:18px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.letter .lt small{font-family:var(--sans);font-size:11px;color:var(--ink2)}
-.letter dl{display:grid;grid-template-columns:5.5rem 1fr;gap:4px 10px;margin:0 0 10px;font-size:13px}
-.letter dt{color:var(--ink2)}.letter dd{margin:0}
-.letter textarea{width:100%;min-height:15rem;border:1px solid var(--input-bd);background:var(--input);padding:10px;font:inherit;line-height:1.55;border-radius:2px}
-.stamp{display:inline-block;border:2px solid var(--pos);color:var(--pos);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;transform:rotate(-2deg)}
-.web{border:1px solid #cfc3b0;background:#fff;margin-top:18px}
-.web-bar{background:#2b2522;color:#d9cfc4;font-size:11.5px;padding:6px 10px;display:flex;gap:6px;align-items:center}
-.web-bar i{width:8px;height:8px;border-radius:50%;background:#6b615c;display:inline-block}
-.web-bar span{margin-left:8px;background:#3d3532;padding:2px 10px;border-radius:2px}
-.web-in{padding:16px 18px;border-top:4px solid var(--claret)}
-.web-in h3{font-size:19px;color:var(--claret)}
-.web-in p.s{margin:4px 0 6px;color:var(--ink2);font-size:13px}
-.mail-unread td:first-child{border-left:3px solid var(--claret)}
-.email{border:1px solid var(--rule);padding:14px 16px;margin-top:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.55}
-.att{display:inline-block;border:1px solid var(--rule);background:#fcfaf6;padding:4px 10px;font-size:12px;margin-top:8px}
-@media print{body>*:not(.doc){display:none!important}.doc{position:static!important;transform:none!important;width:auto!important}.paper{box-shadow:none!important;padding:0!important}.paper .btns,.close,.noprint{display:none!important}}
-.mini{padding:2px 9px!important;font-size:12px!important}
+/* ---------- buttons: one primary per area, quiet secondaries ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--claret);background:var(--claret);color:#fff;font-weight:500;font-size:14px;letter-spacing:.01em;padding:8px 18px;border-radius:2px;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--claret-dk);border-color:var(--claret-dk)}
+.btn:active{transform:translateY(1px)}
+.btn.o{background:var(--sheet);color:var(--ink);border-color:var(--rule2)}
+.btn.o:hover{border-color:var(--claret);color:var(--claret);background:var(--sheet)}
+table .btn:not(#ncall){background:var(--sheet);color:var(--claret);border-color:#d9c6b5}
+table .btn:not(#ncall):hover{border-color:var(--claret);background:var(--claret-lt)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mini{padding:3px 11px!important;font-size:12.5px!important;min-height:28px}
 .del2{background:var(--neg)!important;border-color:var(--neg)!important;color:#fff!important}
+.linkb{border:0;background:none;color:var(--claret);text-decoration:underline;text-decoration-color:#d2b3ae;text-underline-offset:3px;cursor:pointer;padding:0;font-size:inherit}
+
+/* ---------- tour strip ---------- */
+.guide{margin:0 0 4px;border-bottom:1px solid var(--rule);position:relative}
+.guide:empty{display:none}
+.guide-h{display:none}
+.gbar{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:transparent}
+.gbar i{display:block;height:2px;margin-top:-.5px;background:var(--claret);transition:width .8s var(--ease)}
+.guide-b{display:flex;justify-content:space-between;align-items:center;gap:10px 22px;padding:12px 0 13px}
+.guide-b p{margin:0;max-width:56rem;font-size:14px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline}
+.guide-b .gk{grid-row:1/3;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:500;white-space:nowrap}
+.guide-b .gk b{font-family:var(--serif);font-size:17px;letter-spacing:0;color:var(--claret);text-transform:none;margin-right:2px}
+.guide-b p>b{font-family:var(--serif);font-weight:600;font-size:16px}
+.guide-b small{display:block;color:var(--ink2);margin-top:2px;font-size:12.5px;grid-column:2}
+.guide-b small.jd{color:var(--pos);grid-column:2;margin:0 0 2px;font-size:12px}
+.guide-r{display:flex;align-items:center;gap:16px;flex:none}
+.guide-r .linkb{font-size:12.5px}
+.guide-b .btn{min-height:36px;padding:6px 16px;font-size:13.5px}
+.glist{display:none;border-top:1px solid var(--grid);padding:10px 0 14px;font-size:13px;columns:2;column-gap:36px}
+.glist.on{display:block}
+.glist div{padding:3px 0;break-inside:avoid}
+.glist .ok{color:var(--pos);display:inline-block;width:3.2rem}
+.glist .muted{display:inline-block;width:3.2rem;font-variant-numeric:tabular-nums}
+
+/* ---------- document drawer (deal file, letters) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(40,28,24,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.doc{position:fixed;inset:0;overflow:auto;z-index:41;transform:translateY(100%);transition:transform .45s var(--ease);overscroll-behavior:contain}
+.doc.on{transform:none}
+.paper{background:var(--sheet);max-width:820px;margin:0 auto;min-height:100%;padding:22px 20px 44px}
+.dtop{padding-top:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:6px;position:relative;border-bottom:1px solid var(--claret)}
+.dtop::after{content:"";position:absolute;left:0;right:0;bottom:-4px;border-bottom:1px solid var(--claret)}
+.dtop::before{content:attr(data-k);position:absolute;top:0;left:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--claret);font-weight:600}
+.dtop h2{font-size:27px;line-height:1.15;letter-spacing:-.01em}
+.dtop .ref{margin-top:6px;font-size:13px}
+.stages{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;margin:16px 0 0;padding:0;font-size:12px;color:var(--ink3)}
+.stages li{display:flex;align-items:center}
+.stages li+li::before{content:"";width:22px;height:1px;background:var(--rule2);margin:0 8px}
+.stages li.dn{color:var(--ink2)}
+.stages li.dn+li::before,.stages li.now::before{background:var(--claret)}
+.stages li.now{color:var(--claret);font-weight:600;border-bottom:1px solid var(--claret)}
+.nextstep{margin:16px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--claret);font-family:var(--serif);font-size:16px;line-height:1.5}
+.nextstep b{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--claret);margin-right:6px}
+.close{border:1px solid var(--rule2);background:var(--sheet);padding:7px 14px;cursor:pointer;font-size:13px;border-radius:2px;flex:none;min-height:36px;transition:border-color .15s,color .15s}
+.close:hover{border-color:var(--claret);color:var(--claret)}
+.paper .sh{border-color:var(--rule)}
+.acts{margin-top:16px!important}
+.paper .acts .btn.o:not(.wide){border-color:transparent;background:none;color:var(--claret);padding:6px 8px;min-height:34px;text-decoration:underline;text-decoration-color:#d2b3ae;text-underline-offset:3px;font-size:13.5px}
+.paper .acts .btn.o:not(.wide):hover{text-decoration-color:var(--claret)}
+label.f{display:block;font-size:12px;color:var(--ink2);margin:14px 0 5px;letter-spacing:.01em}
+.in{width:100%;padding:9px 11px;border:1px solid var(--rule2);border-radius:2px;background:#fff;min-height:40px}
+.in:focus{outline:2px solid var(--claret);outline-offset:0;border-color:var(--claret)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:var(--ink);color:#fbf6ee;padding:11px 18px;font-size:13.5px;opacity:0;transition:opacity .3s,transform .4s var(--ease);z-index:60;pointer-events:none;border-radius:2px;max-width:min(92vw,36rem);border-left:3px solid var(--claret)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* letters and stationery */
+.letter{border:1px solid var(--rule);margin-top:18px;padding:26px 28px;background:#fff;font-family:var(--serif);font-size:15.5px;line-height:1.6}
+.letter p{margin:0 0 12px}
+.letter .lt{font-family:var(--serif);color:var(--claret);font-size:20px;font-weight:600;border-bottom:1px solid var(--claret);padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.letter .lt small{font-family:var(--sans);font-size:11px;color:var(--ink2);font-weight:400;letter-spacing:.01em}
+.letter .sh,.letter dl,.letter textarea{font-family:var(--sans);font-size:13.5px}
+.letter .ref{font-family:var(--sans);font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.letter dl{display:grid;grid-template-columns:5.5rem 1fr;gap:5px 12px;margin:0 0 14px}
+.letter dt{color:var(--ink2);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}.letter dd{margin:0}
+.letter textarea{width:100%;min-height:16rem;border:1px solid var(--input-bd);background:var(--input);padding:12px 14px;font-family:var(--serif);font-size:15px;line-height:1.6;border-radius:2px}
+.letter textarea[readonly]{background:#fff;border-color:var(--grid)}
+.stamp{display:inline-block;border:1.5px solid var(--pos);color:var(--pos);font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;transform:rotate(-2deg);outline:1px solid var(--pos);outline-offset:2px}
+.web{border:1px solid var(--rule);background:var(--sheet);margin-top:26px}
+.web-bar{background:#2b2522;color:#d9cfc4;font-size:11.5px;padding:7px 12px;display:flex;gap:6px;align-items:center;letter-spacing:.02em}
+.web-bar i{display:none}
+.web-bar span{background:#3d3532;padding:2px 12px;border-radius:2px}
+.web-in{padding:22px 24px 24px;border-top:3px solid var(--claret)}
+.web-in h3{font-size:22px;color:var(--claret)}
+.web-in p.s{margin:6px 0 8px;color:var(--ink2);font-size:13.5px}
+.mail-unread td:first-child{box-shadow:inset 3px 0 0 var(--claret)}
+.email{border:1px solid var(--rule);padding:20px 22px;margin-top:18px;white-space:pre-wrap;font-family:var(--serif);font-size:15.5px;line-height:1.6;background:#fff}
+.att{display:inline-block;border-top:1px solid var(--rule);padding:6px 0 0;font-family:var(--sans);font-size:12px;color:var(--ink2);margin-top:10px}
+/* the line that has just changed fades from a highlighter yellow, so he sees where his action landed */
+@keyframes fresh{from{background:#fff1a8}}
+tr.fresh>td,.row2.fresh{animation:fresh 2.8s ease-out}
+@media print{body>*:not(.doc){display:none!important}.doc{position:static!important;transform:none!important;width:auto!important}.paper{box-shadow:none!important;padding:0!important}.paper .btns,.close,.noprint{display:none!important}}
 td input.t,td select.t{text-align:left;width:100%;min-width:9rem}
-td textarea.tpl{width:100%;min-height:9rem;border:1px solid var(--input-bd);background:var(--input);color:var(--ink);font:inherit;padding:8px;line-height:1.5;border-radius:2px}
-.ph{font-size:12px;color:var(--ink2);padding:8px 10px;background:#fcfaf6;border-bottom:1px solid var(--grid)}
-.ph code{background:#f3ebe1;padding:1px 5px;border-radius:2px;font-size:11.5px}
+td textarea.tpl{width:100%;min-height:9rem;border:1px solid var(--input-bd);background:var(--input);color:var(--ink);font-family:var(--serif);font-size:14.5px;padding:10px 12px;line-height:1.55;border-radius:2px}
+.ph{font-size:12.5px;color:var(--ink2);padding:9px 14px;background:#fcfaf5;border-bottom:1px solid var(--grid);line-height:1.8}
+.ph code{background:var(--band);padding:1px 5px;border-radius:2px;font-size:11.5px;color:var(--claret-dk)}
 tr[data-diary],tr[data-ag],tr[data-rec],tr[data-cmp]{cursor:pointer}
 tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:hover>td{background:var(--hover)}
-.srch{max-width:76rem;margin:10px auto 0;padding:0 20px;position:relative}
-.srch input{width:100%;max-width:26rem;padding:7px 10px;border:1px solid #cbbfae;border-radius:2px;background:#fff;font-size:13.5px}
-.srch input:focus{outline:2px solid var(--claret);outline-offset:0}
-.sres{position:absolute;left:20px;right:20px;max-width:40rem;top:40px;background:#fff;border:1px solid #cfc3b0;box-shadow:0 10px 30px rgba(40,28,24,.18);z-index:30;display:none;max-height:60vh;overflow:auto}
-.sres.on{display:block}
-.sres .sh{margin:0;border:0}
-.welcome{background:#fff;border:1px solid #cfc3b0;max-width:46rem;margin:6px auto 0;padding:30px 34px;font-size:15px;line-height:1.6}
-.welcome h1{font-size:26px;color:var(--claret);margin-bottom:14px}
-.welcome ol{padding-left:20px}.welcome li{margin:4px 0}
-.welcome .sig{font-family:var(--serif);font-size:18px;margin-top:4px}
+
+/* welcome: a letter from Will on headed paper */
+.welcome{background:var(--sheet);border:1px solid var(--rule);max-width:47rem;margin:10px auto 0;padding:44px 56px 40px;font-family:var(--serif);font-size:17px;line-height:1.62;position:relative}
+.welcome::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-top:1px solid var(--claret);border-bottom:1px solid var(--claret)}
+.welcome .wk{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:26px}
+.welcome h1{font-size:34px;color:var(--claret);margin-bottom:14px;font-weight:600}
+.welcome p{margin:0 0 14px}
+.welcome .sh{font-family:var(--sans);font-size:14px;margin:22px 0}
+.welcome .sh td.n{font-family:var(--serif);font-size:18px;font-weight:600;vertical-align:middle}
+.welcome .btns{margin:26px 0!important}
+.welcome .btn{font-family:var(--sans);min-height:46px;padding:10px 22px;font-size:15px}
+.welcome .sig{font-family:var(--serif);font-size:28px;font-style:italic;margin:18px 0 2px;color:var(--ink)}
+.welcome .ref{font-family:var(--sans)}
 .phonebar{display:none}
-.cust-page{max-width:420px;margin:16px auto 0;border:10px solid #2b2522;border-radius:28px;overflow:hidden;background:var(--paper)}
-.cust-page .ch{background:#fff;border-bottom:3px double var(--claret);padding:14px 16px}
-.cust-page .ch b{font-family:var(--serif);color:var(--claret);font-size:19px}
-.cust-page .cb{padding:14px 16px}
-.cust-page .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--grid);padding:10px 0}
+.cust-page{max-width:400px;margin:20px auto 0;border:1px solid var(--rule2);outline:9px solid #2b2522;border-radius:2px;overflow:hidden;background:var(--paper)}
+.cust-page .ch{background:#fff;border-bottom:1px solid var(--claret);box-shadow:0 3px 0 #fff,0 4px 0 var(--claret);padding:16px 18px}
+.cust-page .ch b{font-family:var(--serif);color:var(--claret);font-size:20px}
+.cust-page .cb{padding:16px 18px}
+.cust-page .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--grid);padding:11px 0}
 .cust-page .row2:last-child{border-bottom:0}
 .up{position:relative;overflow:hidden}
 .up input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.track{display:flex;gap:3px;margin:8px 0 4px}.track i{flex:1;height:5px;background:var(--grid)}.track i.on{background:var(--claret)}
+.track{display:flex;gap:3px;margin:10px 0 6px}.track i{flex:1;height:3px;background:var(--grid)}.track i.on{background:var(--claret)}
+.foot{margin-top:40px;border-top:1px solid var(--rule);padding-top:14px;font-size:11.5px;color:var(--ink2);display:grid;gap:4px;line-height:1.6}
+.foot .addr{color:var(--ink2)}
+.bar{height:7px;background:var(--claret);margin-top:6px;transform-origin:left;animation:grow .9s var(--ease) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* ---------- motion: the page settles; respects reduced motion ---------- */
+@keyframes lay{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#view>*{animation:lay .55s var(--ease) backwards}
+#view.still>*{animation:none}
+#view>*:nth-child(2){animation-delay:.05s}#view>*:nth-child(3){animation-delay:.1s}#view>*:nth-child(4){animation-delay:.15s}#view>*:nth-child(n+5){animation-delay:.2s}
+.logo{animation:lay .6s var(--ease) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (min-width:900px){
+  .cols{grid-template-columns:1fr 1fr}
+  .doc{left:auto;width:min(880px,100vw);transform:translateX(100%)}
+  .doc.on{transform:none}
+  .paper{padding:40px 52px 60px;max-width:none;box-shadow:-1px 0 0 var(--rule2),-18px 0 40px rgba(40,28,24,.10)}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1080px){
+  .lh-in{grid-template-columns:auto 1fr;grid-template-areas:"logo srch" "pri pri" "books books"}
+  .srch{justify-self:end;align-self:center;padding-bottom:0}
+  .idx .g2{justify-self:start;margin:2px 0 10px -9px}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:720px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .note{padding:6px 16px;font-size:11px}
+  .note .long{display:none}
+  .lh-in{padding:12px 16px 12px;grid-template-columns:1fr;grid-template-areas:"logo" "srch";row-gap:10px}
+  .logo img{height:34px}
+  .logo .wm{font-size:22px}
+  .srch{width:100%;justify-self:stretch}
+  .srch input{background:var(--paper);border:1px solid var(--grid);padding:9px 12px;font-size:14.5px;border-radius:2px}
+  .srch input:focus{border-color:var(--claret)}
+  .sres{left:0;right:0;width:auto}
+  /* the index becomes a contents sheet above the bottom bar */
+  .idx{display:block;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:36;background:var(--sheet);border-top:1px solid var(--rule2);max-height:76vh;overflow:auto;padding:6px 0 10px;transform:translateY(105%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 -14px 30px rgba(40,28,24,.12);counter-reset:sec}
+  body.idx-on .idx{transform:none;visibility:visible;transition:transform .4s var(--ease)}
+  .idx .g1,.idx .g2{display:block;margin:0;overflow:visible;width:100%;max-width:none}
+  .idx .gl,.idx .g2 .gl{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--claret);font-weight:600;padding:14px 20px 6px;margin:0}
+  .idx .g1 button,.idx .g2 button{display:flex;width:100%;align-items:baseline;gap:14px;font-size:17px;font-family:var(--serif);font-weight:500;color:var(--ink);padding:12px 20px;border:0;border-top:1px solid var(--grid);margin:0;text-decoration:none!important;min-height:48px;counter-increment:sec}
+  .idx button::before{content:counter(sec,decimal-leading-zero);font-family:var(--sans);font-size:11px;color:var(--ink3);width:1.4rem;font-variant-numeric:tabular-nums}
+  .idx .g1 button::after{display:none}
+  .idx .g2 .gl.o3{display:block}
+  .idx button[aria-current=page]{color:var(--claret)}
+  .idx .ct{margin-left:auto;font-family:var(--sans);font-size:13px}
+  .idx-scrim{position:fixed;inset:0;background:rgba(40,28,24,.3);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.idx-on .idx-scrim{opacity:1;pointer-events:auto}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:37;background:var(--sheet);border-top:1px solid var(--rule2);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;background:none;height:58px;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;position:relative;padding:0 2px;white-space:nowrap}
+  .tabbar button::before{content:"";position:absolute;left:22%;right:22%;top:-1px;height:2px;background:var(--claret);transform:scaleX(0);transition:transform .3s var(--ease)}
+  .tabbar button[aria-current=page]{color:var(--claret);font-weight:600}
+  .tabbar button[aria-current=page]::before{transform:none}
+  .tabbar .ct{font-size:11px;color:var(--claret);font-weight:600;margin-left:4px}
+  .tabbar #more{color:var(--ink)}
+  body.idx-on .tabbar #more{color:var(--claret)}
+  .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+
+  .page{padding:16px 16px 40px}
+  .ttl{margin-top:8px;padding-bottom:12px}
+  .ttl h1{font-size:30px}
+  .ttl p{font-size:14px}
+  .ttl>.btn,.ttl>.btns{width:100%}
+  .ttl>.btns .btn,.ttl>.btn{flex:1}
+  .guide-b{padding:10px 0 11px;align-items:flex-start}
+  .guide-b p{display:block;font-size:13.5px}
+  .guide-b .gk{display:block;margin-bottom:3px}
+  .guide-b p>b{font-size:15px;line-height:1.3;display:block}
+  .guide-b small{display:none}
+  .guide-b small.jd{display:block}
+  .guide-r{flex-direction:column-reverse;align-items:flex-end;gap:8px}
+  .glist{columns:1}
+  .stmt-g{grid-template-columns:1fr 1fr}
+  .fig{padding:12px 12px 14px;border-left:1px solid var(--grid);border-top:1px solid var(--grid)}
+  .fig:nth-child(odd){border-left:0;padding-left:0}
+  .fig:nth-child(-n+2){border-top:0}
+  .fig .v{font-size:25px}
+  .fig.hero{grid-column:1/-1;border-left:0;padding-left:0;border-bottom:0}
+  .fig.hero .v{font-size:38px}
+  .fig.hero~.fig:nth-child(odd){border-left:1px solid var(--grid);padding-left:12px}
+  .fig.hero~.fig:nth-child(even){border-left:0;padding-left:0}
+  .fig.hero~.fig{border-top:1px solid var(--grid)}
+  .stmt-g>.fig:last-child:nth-child(odd):not(.hero){grid-column:auto}
+  .sh{margin-top:18px}
+  .sh-t{padding:11px 12px 10px}
+  .sh-t>span{font-size:16px}
+  .btn{min-height:46px}
+  .mini{min-height:36px;padding:6px 12px!important;font-size:13px!important}
+  .welcome{padding:26px 20px 24px;font-size:16px;margin-top:0}
+  .welcome h1{font-size:30px}
+  .welcome .btns .btn{flex:1 1 100%}
+  .paper{padding:18px 16px 40px}
+  .dtop h2{font-size:23px}
+  .letter{padding:18px 16px;font-size:15px}
+  .web-in{padding:18px 16px}
+  .phonebar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+  .phonebar .btn{min-height:50px;font-size:14.5px}
+  .phonebar .btn.o{background:var(--sheet)}
+  .foot{margin-top:28px}
+}
 @media (max-width:640px){
+  table{font-size:14px}
   table.stack thead{display:none}
   table.stack tr{display:block;border-bottom:1px solid var(--rule)}
+  table.stack tbody tr:nth-child(even)>td{background:transparent}
   table.stack tr.sec,table.stack tr.tot{border-bottom:0}
-  table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal;padding:5px 10px;text-align:right}
-  table.stack td:first-child{padding-top:9px}
-  table.stack td:last-child{padding-bottom:9px}
-  table.stack td::before{content:attr(data-l);color:var(--ink2);font-size:12px;text-align:left;flex:none;max-width:45%}
+  table.stack td{display:flex;justify-content:space-between;gap:14px;border:0;white-space:normal;padding:4px 12px;text-align:right}
+  table.stack td:first-child{padding-top:11px}
+  table.stack td:last-child{padding-bottom:11px}
+  table.stack td::before{content:attr(data-l);color:var(--ink3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;flex:none;max-width:45%;padding-top:2px}
   table.stack td[data-l=""]::before{content:none}
   table.stack tr.sec td,table.stack tr.tot td{justify-content:flex-start}
+  table.stack tr.sec td{padding:8px 12px}
   table.stack td.wrap,table.stack td.why{min-width:0}
+  table.stack td.u,table.stack td:first-child .u{font-weight:600}
   table:not(.stack) td{white-space:normal;overflow-wrap:anywhere}
   table:not(.stack) td.wrap,table:not(.stack) td.why{min-width:0}
   table:not(.stack) td.n{white-space:nowrap}
   table.stack td:empty{display:none}
   table.stack td .cv{flex:1;min-width:0;text-align:right}
+  table.stack td .btn{min-height:38px}
   /* label | figure sheets (quote, accounts, report, savings): one line per item, the note underneath */
   table.kv thead{display:none}
   table.kv tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-bottom:1px solid var(--grid)}
-  table.kv td{border:0;white-space:normal;padding:7px 10px}
+  table.kv td{border:0;white-space:normal;padding:8px 12px}
   table.kv td[colspan]{grid-column:1/-1}
-  table.kv td.why{grid-column:1/-1;min-width:0;padding:0 10px 7px}
+  table.kv td.why{grid-column:1/-1;min-width:0;padding:0 12px 8px}
   table.kv td.why:empty,table.kv td:empty{display:none}
   table.kv td input{width:7.5rem}
+  table.kv tr.tot{border-bottom:3px double var(--ink);border-top:1px solid var(--ink)}
+  table.kv tr.tot>td{border:0}
   td{white-space:normal}
-  .acts{display:grid;grid-template-columns:1fr 1fr}
-  .acts .btn{padding:10px 6px;font-size:13px}
-  .acts .btn.wide{grid-column:1/-1}
-  .note{padding:6px 10px;font-size:12px}
-  .idx{flex-wrap:wrap;overflow:visible;padding:0 14px;margin-top:10px}
-  .idx button{padding:6px 8px 5px;font-size:13px}
-  .note .long{display:none}
-  .phonebar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-  .phonebar .btn{padding:12px 8px;font-size:14px}
-  .welcome{padding:20px 18px;font-size:14.5px}
+  .acts{display:flex!important;flex-direction:column;gap:8px!important}
+  .acts .btn{width:100%;font-size:14.5px}
+  .paper .acts .btn.o:not(.wide){justify-content:flex-start;text-align:left;border:0;border-top:1px solid var(--grid);border-radius:0;min-height:48px;padding:12px 2px;text-decoration:none;font-size:15px;margin-top:-8px}
+  .paper .acts .btn:first-child.o:not(.wide){border-top:0}
+  .paper .acts>.btn:not(.o)+.btn.o:not(.wide){margin-top:6px}
 }
-@media print{.srch,.guide,.note,.idx{display:none!important}}
-.foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:11.5px;color:var(--ink2)}
-
-@keyframes lay{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#view>*{animation:lay .45s cubic-bezier(.2,.8,.2,1) backwards}
-#view.still>*{animation:none}
-#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}#view>*:nth-child(n+4){animation-delay:.12s}
-.lh{animation:lay .6s cubic-bezier(.2,.8,.2,1) both}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-@media (min-width:900px){
-  .cols{grid-template-columns:1fr 1fr}
-  .doc{left:auto;width:min(860px,100vw);transform:translateX(100%)}
-  .doc.on{transform:none}
-  .paper{padding:34px 40px 50px;max-width:none;box-shadow:none}
-}
-@media (max-width:640px){
-  .addr{text-align:left;font-size:11px}
-  .ttl h1{font-size:21px}
-}
+@media print{.srch,.guide,.note,.idx,.tabbar,.slugw{display:none!important}}
 </style>
 </head>
 <body>
+<div class="slugw"><div class="note" role="note"><span><b>Demonstration copy</b>Nothing is really sent.<span class="long"> Customers, lenders' decisions and figures are samples, and changes stay on this device.</span></span><span>Questions? <a href="tel:+447584065559">Ring Will, 07584 065559</a><span class="sep">|</span><button type="button" id="rewel">Will's note</button><span class="sep">|</span><button type="button" id="reset">Start again</button></span></div></div>
 <header class="lh">
   <div class="lh-in">
     <div class="logo"><img src="https://wadland-finance.vercel.app/assets/img/logo.png" alt="Wadland Finance" onerror="this.outerHTML='<div class=&quot;wm&quot;>Wadland Finance<small>Your rural finance specialist</small></div>'"></div>
-    <div class="addr" id="addr">A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS<br>Authorised and regulated by the Financial Conduct Authority · FRN 595373</div>
+    <nav class="idx" id="idx" aria-label="Sections"></nav>
+    <div class="srch"><input id="q" type="search" placeholder="Search farms, deals, lenders, phone numbers…" autocomplete="off" aria-label="Search everything"><div class="sres" id="sres"></div></div>
   </div>
-  <nav class="idx" id="idx" aria-label="Sections"></nav>
 </header>
-<div class="srch"><input id="q" type="search" placeholder="Search farms, deals, lenders, phone numbers…" autocomplete="off" aria-label="Search everything"><div class="sres" id="sres"></div></div>
+<div class="idx-scrim" id="idxs"></div>
+<nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
 
 <main class="page">
   <div class="guide" id="guide"></div>
-  <div class="note" role="note"><span>Demonstration copy: nothing is really sent.<span class="long"> Customers, lenders' decisions and figures are samples, and changes stay on this device.</span></span><span>Questions? <a href="tel:+447584065559">Ring Will, 07584 065559</a> · <button type="button" id="rewel" class="linkb" style="font-size:12.5px">Will's note</button> · <button type="button" id="reset">Start again</button></span></div>
   <div id="view"></div>
-  <div class="foot" id="foot">Wadland Finance is a trading style of A.J. Wadland Ltd, a credit broker, not a lender. Office system prepared for A.J. Wadland Ltd by WDG Videography, Cheltenham.</div>
+  <footer class="foot"><div class="addr" id="addr">A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS<br>Authorised and regulated by the Financial Conduct Authority · FRN 595373</div><div id="foot">Wadland Finance is a trading style of A.J. Wadland Ltd, a credit broker, not a lender. Office system prepared for A.J. Wadland Ltd by WDG Videography, Cheltenham.</div></footer>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -242,7 +442,8 @@ tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:
 <script>
 (function(){
 "use strict";
-const KEY="wadland-demo-v8", OLDKEYS=["wadland-demo-v8c","wadland-demo-v8b","wadland-demo-v7"];
+const KEY="wadland-demo-v9", OLDKEYS=["wadland-demo-v8","wadland-demo-v8c","wadland-demo-v8b","wadland-demo-v7"];
+/* v9 adds Andrew's typical deal size to his figures (S.mins.dealSize). Older saves are brought across by migrate() and DEF_M(). */
 const STAGES=["Proposal received","With lender","Approved","Documents signed","Paid out"];
 let LENDERS=["Aldermore","BNP Paribas","Close Asset Finance","Northridge Finance","Santander"];
 let PRODUCTS=["Hire purchase","Finance lease","Business loan"];
@@ -398,15 +599,43 @@ const $=id=>document.getElementById(id);
 function sheet(title,btn,head,rows,foot,note){
   return `<section class="sh"><div class="sh-t"><span>${title}</span>${btn||""}</div>${note?`<div class="sh-n">${note}</div>`:""}<div class="sc"><table>${head?`<thead><tr>${head.map(h=>h.startsWith("#")?`<th class="n">${h.slice(1)}</th>`:`<th>${h}</th>`).join("")}</tr></thead>`:""}<tbody>${rows}</tbody></table></div>${foot?`<div class="sh-f">${foot}</div>`:""}</section>`;
 }
-const title=(h,p,right)=>`<div class="ttl"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${right||""}</div>`;
+const GROUP={today:"The day's work",inbox:"The day's work",enq:"The day's work",deals:"The day's work",quote:"The day's work",diary:"The day's work",cust:"The day's work",comm:"The books",acc:"The books",comp:"The books",rep:"The books",set:"The office",save:"The office"};
+const title=(h,p,right,kick)=>`<div class="ttl"><div><div class="kick">${kick||GROUP[route]||""}</div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${right||""}</div>`;
+/* statement summary: key figures set large, like the top of a bank statement */
+const fig=(l,v,sub,cls,hero)=>`<div class="fig${hero?" hero":""}"><span class="l">${l}</span><span class="v ${cls||""}" data-count>${v}</span>${sub?`<span class="s">${sub}</span>`:""}</div>`;
+const stmt=(head,right,figs,c)=>`<section class="stmt" style="--c:${c}"><div class="stmt-h"><span>${head}</span>${right?`<span>${right}</span>`:""}</div><div class="stmt-g">${figs}</div></section>`;
+/* figures tick up once, the first time each page is seen */
+const counted={};
+function countUp(){
+  if(counted[route]||$("view").classList.contains("still")) return; counted[route]=1;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("#view [data-count]").forEach(el=>{
+    const txt=el.textContent, m=txt.match(/[\d,]+(\.\d+)?/); if(!m) return;
+    const to=parseFloat(m[0].replace(/,/g,"")), dp=m[1]?m[1].length-1:0, grp=m[0].includes(","); if(!(to>0)) return;
+    const fmt=v=>grp?v.toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp}):v.toFixed(dp);
+    const t0=performance.now(), dur=900;
+    const step=t=>{if(!el.isConnected) return; const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      el.textContent=k<1?txt.slice(0,m.index)+fmt(to*e)+txt.slice(m.index+m[0].length):txt; if(k<1) requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+}
 
 const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["rep","Monthly report"],["set","Settings"],["save","What it saves"]];
-let route=(()=>{try{return localStorage.getItem(KEY+"-seen")?"today":"welcome"}catch(e){return "welcome"}})();
+let route=(()=>{try{return (localStorage.getItem(KEY+"-seen")||localStorage.getItem("wadland-demo-v8-seen"))?"today":"welcome"}catch(e){return "welcome"}})();
 function idx(){
   const n={enq:S.enquiries.length,comp:missing().length,inbox:S.emails.filter(m=>m.status==="suggest").length};
-  $("idx").innerHTML=TABS.map(([k,l])=>`<button type="button" data-go="${k}" ${route===k?'aria-current="page"':""}>${l}${n[k]?` (${n[k]})`:""}</button>`).join("");
+  const lab=Object.fromEntries(TABS), cur=k=>route===k?' aria-current="page"':"";
+  const b=(k,c)=>`<button type="button" data-go="${k}"${c?` class="${c}"`:""}${cur(k)}>${lab[k]}${n[k]?`<span class="ct" aria-label="(${n[k]})">${n[k]}</span>`:""}</button>`;
+  $("idx").innerHTML=`<div class="g1"><span class="gl">The day's work</span>${["today","inbox","enq","deals","quote","diary","cust"].map(k=>b(k)).join("")}</div>`+
+    `<div class="g2"><span class="gl">The books</span>${["comm","acc","comp","rep"].map(k=>b(k)).join("")}<span class="gl o3">The office</span>${b("set","gap")}${b("save")}</div>`;
+  const T=[["today","Today"],["inbox","Inbox"],["deals","Deals"],["quote","Quote"]];
+  $("tabbar").innerHTML=T.map(([k,l])=>`<button type="button" data-go="${k}"${cur(k)}>${l}${n[k]?`<span class="ct">${n[k]}</span>`:""}</button>`).join("")+
+    `<button type="button" id="more" aria-expanded="${document.body.classList.contains("idx-on")}"${route!=="welcome"&&!T.some(t=>t[0]===route)?' aria-current="page"':""}>Contents</button>`;
 }
-function go(r){route=r;$("view").classList.remove("still");render();window.scrollTo({top:0});}
+function idxOff(){document.body.classList.remove("idx-on");const m=$("more");if(m)m.setAttribute("aria-expanded","false");}
+$("tabbar").addEventListener("click",e=>{if(e.target.closest("#more")){const on=document.body.classList.toggle("idx-on");e.target.closest("#more").setAttribute("aria-expanded",String(on));}});
+$("idxs").onclick=idxOff;
+function go(r){idxOff();route=r;$("view").classList.remove("still");render();window.scrollTo({top:0});}
 document.addEventListener("click",e=>{
   if(e.target.closest("a[href]")) return;
   const g=e.target.closest("[data-go]"); if(g){closeDoc();go(g.dataset.go);return;}
@@ -426,10 +655,10 @@ function vToday(){
   const recM=S.received.filter(r=>{const t=new Date(r.at);return t.getMonth()===m.getMonth()&&t.getFullYear()===m.getFullYear()}).reduce((a,r)=>a+r.amt,0);
   const ending=S.agreements.filter(endingSoon);
   const tdy=S.diary.filter(x=>new Date(x.at).toDateString()===today.toDateString());
-  const summary=`<tr><td>Live deals (amount of credit)</td><td class="n">${L.length}</td><td class="n">${gbp0(L.reduce((a,x)=>a+adv(x),0))}</td></tr>
+  const summary_=`<tr><td>Live deals (amount of credit)</td><td class="n">${L.length}</td><td class="n">${gbp0(L.reduce((a,x)=>a+adv(x),0))}</td></tr>
    <tr><td>Commission expected on those deals</td><td class="n"></td><td class="n">${gbp0(L.reduce((a,x)=>a+x.comm,0))}</td></tr>
    <tr><td>Commission received this month</td><td class="n"></td><td class="n pos">${gbp0(recM)}</td></tr>
-   <tr><td>Enquiries awaiting a reply</td><td class="n">${S.enquiries.length}</td><td class="n">${gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))}</td></tr>
+   <tr><td>Enquiries waiting for your call</td><td class="n">${S.enquiries.length}</td><td class="n">${gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))}</td></tr>
    <tr><td>Agreements ending within three months</td><td class="n">${ending.length}</td><td class="n"></td></tr>`;
   const tel=p=>p?`<a class="btn o mini" href="tel:${esc(String(p).replace(/\s/g,""))}">Ring</a>`:"";
   const actions=[
@@ -440,17 +669,22 @@ function vToday(){
       :`<tr data-job="chase:${esc(x.id)}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chase ${esc(x.lender)} for a decision. The email is written: check it and send (ref ${esc(x.lref||"to follow")})</td><td>Today</td><td></td></tr>`)
   ].join("");
   const J=jobs(), wait=J.filter(j=>!j.sent), sentJ=J.filter(j=>j.sent), ask=S.emails.filter(m=>m.status==="suggest").length, filed=S.emails.length-ask;
-  const jobRow=j=>`<tr><td class="wrap">${j.what}</td><td>${esc(j.who)}</td><td>${j.sent?`<span class="done">${j.auto?"Sent automatically":"Sent"} ${ds(j.sent)}</span>`:`<span class="miss">Written, ready to send</span>`}</td><td><button class="btn ${j.sent?"o":""} mini" type="button" data-job="${esc(j.key)}">${j.sent?"View":"Check and send"}</button></td></tr>`;
-  const waitRows=(ask?`<tr><td class="wrap">${ask} email${ask>1?"s":""} that change${ask>1?"":"s"} a deal or your money</td><td>Your inbox</td><td><span class="miss">Needs your OK</span></td><td><button class="btn mini" type="button" data-go="inbox">Open inbox</button></td></tr>`:"")+wait.map(jobRow).join("");
+  const jobRow=j=>`<tr><td class="wrap">${j.what}</td><td>${esc(j.who)}</td><td>${j.sent?`<span class="done">${j.auto?"Sent automatically":"Sent"} ${ds(j.sent)}</span>`:`<span class="rdy">Written, ready to send</span>`}</td><td><button class="btn ${j.sent?"o":""} mini" type="button" data-job="${esc(j.key)}">${j.sent?"View":"Check and send"}</button></td></tr>`;
+  const waitRows=(ask?`<tr><td class="wrap">${ask} email${ask>1?"s":""} that change${ask>1?"":"s"} a deal or your money</td><td>Your inbox</td><td><span class="ask">Needs your OK</span></td><td><button class="btn mini" type="button" data-go="inbox">Open inbox</button></td></tr>`:"")+wait.map(jobRow).join("");
   const doneLine=`Already done on its own: ${filed} email${filed===1?"":"s"} read and filed${sentJ.length?`, ${sentJ.length} letter${sentJ.length>1?"s":""} and acknowledgement${sentJ.length>1?"s":""} sent`:""}. ${sentJ.length?`<button type="button" class="linkb" id="showsent">${showSent?"Hide them":"Show them"}</button>`:""}`;
   const diary=sheet("Your day",`<button type="button" data-go="diary">Full week</button>`,["Time","Appointment","Notes"],tdy.map(e=>`<tr data-diary="${S.diary.indexOf(e)}"><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments.</td></tr>`);
-  return phoneBar()+title("Today",dl(today.toISOString()))+
-  `<div class="cols"><div>${diary}</div><div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">None in the next three months.</td></tr>`,"Worth a call: these customers will be replacing kit.")}</div></div>`+
-  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="muted">Nothing waiting. Everything is sent and filed.</td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:""))+
+  const pos=stmt("Where things stand, "+ds(today.toISOString()),"",
+    fig("Live deals",gbp0(L.reduce((a,x)=>a+adv(x),0)),plural(L.length,"deal")+", amount of credit","",1)+
+    fig("Commission expected",gbp0(L.reduce((a,x)=>a+x.comm,0)),"On those deals, as each pays out")+
+    fig("Received this month",gbp0(recM),"Commission from lenders","pos")+
+    fig("Enquiries waiting for your call",String(S.enquiries.length),gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))+" asked for")+
+    fig("Agreements ending",String(ending.length),"Within three months: worth a call"),5);
+  return title("Today","","",dl(today.toISOString()))+phoneBar()+pos+
+  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="muted">Nothing waiting. Everything is sent and filed.</td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:"")).replace('<section class="sh">','<section class="sh lead">')+
   sheet("Action list","",["Ref","Customer","Action","Received / due",""],actions||`<tr><td colspan="5" class="muted">Nothing outstanding.</td></tr>`,"Click a line to open it. Ring dials straight from your phone.")+
-  sheet("Position at "+ds(today.toISOString()),"",["Item","#Number","#Value"],summary);
+  `<div class="cols"><div>${diary}</div><div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">None in the next three months.</td></tr>`,"Worth a call: these customers will be replacing kit.")}</div></div>`;
 }
-let showSent=false;
+let showSent=false, FRESH=null;
 
 function vDiary(){
   const rows=[...Array(7)].map((_,i)=>{const dd=new Date(today.getTime()+i*day);const E=S.diary.filter(e=>new Date(e.at).toDateString()===dd.toDateString());
@@ -462,8 +696,9 @@ function vDeals(){
   const rows=STAGES.map(s=>{const D=S.deals.filter(x=>x.stage===s);
     return `<tr class="sec"><td colspan="8">${s} · ${D.length} ${D.length===1?"deal":"deals"} · ${gbp0(D.reduce((a,x)=>a+adv(x),0))}</td></tr>`+
     (D.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${esc(x.goods)}</td><td>${esc(x.product)}</td><td>${esc(x.lender)}</td><td class="n">${gbp0(adv(x))}</td><td class="n">${done(x)} of ${x.docs.length}</td><td class="n">${gbp0(x.comm)}</td></tr>`).join("")||`<tr><td colspan="8" class="muted">None</td></tr>`);}).join("");
-  return title("Deals","Every deal from proposal to the supplier being paid. Click a reference to open its file.",`<button class="btn" type="button" id="newDeal">Open a new deal</button>`)+
-  sheet("Deal register","",["Ref","Customer","Goods","Product","Lender","#Advance","#Papers","#Commission"],rows);
+  const band=stmt("The pipeline · amount of credit at each stage","",STAGES.map(s=>{const D=S.deals.filter(x=>x.stage===s);return fig(s,gbp0(D.reduce((a,x)=>a+adv(x),0)),plural(D.length,"deal"),s==="Paid out"?"pos":"")}).join(""),5);
+  return title("Deals","Every deal from proposal to the supplier being paid. Click a reference to open its file.",`<button class="btn" type="button" id="newDeal">Open a new deal</button>`)+band+
+  sheet("Deal register","",["Ref","Customer","Goods","Product","Lender","#Credit","#Paperwork","#Commission"],rows);
 }
 
 const CATS=["Dairy cattle","Tractors & machinery","Milking parlours & dairy equipment","Combines","Forestry equipment","Pickups, 4x4s & cars","Trailers & horse lorries","Renewable energy","Other"];
@@ -478,7 +713,7 @@ function webForm(){
 }
 function vEnq(){
   return title("Enquiries","Quote requests from your website, your emails and calls to the office, all in one list.")+
-  sheet("Enquiries awaiting a reply","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">None waiting. New quote requests from the website arrive here.</td></tr>`)+webForm();
+  sheet("Enquiries waiting for your call","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">None waiting. New quote requests from the website arrive here.</td></tr>`)+webForm();
 }
 
 /* Payment months, counted from the start (payments in arrears). Seasonal skips July and August, before harvest money comes in. */
@@ -557,7 +792,12 @@ function vQuote(){
   <tr class="tot"><td>Better off each year, after ${pay}s</td><td class="n ${q.net<0?"neg":"pos"}">${gbp0(q.net)}</td><td class="why">${q.net>=0?"It pays for itself while it's being paid for.":`${pay[0].toUpperCase()+pay.slice(1)}s are more than the return on these figures.`}</td></tr>
   <tr><td>Return for each £1 of ${pay}s</td><td class="n">${gbp(q.cover)}</td><td></td></tr>
   <tr><td>Pays back its cash price in</td><td class="n">${isFinite(q.pay)?q.pay.toFixed(1)+" years":"n/a"}</td><td></td></tr>`;
-  return title("Quote & return","Build the quote and show the customer what it earns them, for any kind of finance you arrange.",`<div class="btns"><button class="btn" type="button" id="qletter">Make the customer's quote</button><button class="btn o" type="button" id="q2d">Open as a deal</button></div>`)+
+  const band=stmt("Quotation for "+esc(C.who),esc(C.product)+" · "+q.term+" months",
+    fig("Each "+pay,gbp(q.p),q.n+" "+pay+"s, "+esc(C.profile.toLowerCase()),"cl",1)+
+    fig("Amount of credit",gbp0(q.a),depL+" "+gbp0(q.dep))+
+    fig("Total amount payable",gbp0(q.total),"APR "+q.apr.toFixed(1)+"%")+
+    fig("Better off each year",gbp0(q.net),"After "+pay+"s",q.net<0?"neg":"pos"),4);
+  return title("Quote & return","Build the quote and show the customer what it earns them, for any kind of finance you arrange.",`<div class="btns"><button class="btn" type="button" id="qletter">Make the customer's quote</button><button class="btn o" type="button" id="q2d">Open as a deal</button></div>`)+band+
   `<div class="cols"><div>${sheet("Finance quotation","",["","#£",""],rows,"Yellow cells change. Subject to status and the lender's decision.")}</div><div>${sheet("Return on investment","",["","#£",""],r2,"Ask the customer for these, or use typical figures for the farm. Before tax.")}</div></div>`;
 }
 function quoteLetter(){
@@ -576,15 +816,17 @@ function quoteLetter(){
   <p class="ref">These figures are an illustration, not an offer. Finance is subject to status and the lender's approval, and the lender sets the final rate. ${esc(own)} ${esc(reg)}</p>
   <p class="ref">How we are paid: we are a credit broker, not a lender. We work with a panel of lenders and don't cover the whole market. The lender pays us commission, ${comm}. Commission can differ between lenders. Ask and we'll tell you the exact amount before you sign.</p>
   <p class="ref">${esc(b.name)} is a trading style of ${esc(b.company)}, authorised and regulated by the Financial Conduct Authority (FRN ${esc(b.frn)}).</p></div>
-  <div class="btns" style="margin-top:14px"><button class="btn" type="button" id="qsend">Email it to ${esc(first(C.contact))}</button><button class="btn o" type="button" id="qprint">Print</button></div>`);
+  <div class="btns noprint" style="margin-top:14px" id="qbtns"><button class="btn" type="button" id="qsend">Email it to ${esc(first(C.contact))}</button><button class="btn o" type="button" id="qprint">Print</button></div>`);
   $("qprint").onclick=()=>window.print();
-  $("qsend").onclick=()=>{S.did.roi++;S.tour.quote=true;save();closeDoc();render();toast("Quotation emailed to "+C.contact+" (demonstration: nothing sent) and saved to the customer's record.")};
+  $("qsend").onclick=()=>{S.did.roi++;S.tour.quote=true;save();render();
+    $("qbtns").outerHTML=`<div class="noprint" style="margin-top:14px"><p style="margin:0 0 10px"><span class="stamp">Emailed ${ds(new Date().toISOString())}</span> <span class="ref">To ${esc(C.contact)}, and saved to ${esc(C.who)}'s record. About ${plural(M.roi,"minute")} of working out and typing, done. (Demonstration: nothing was really sent.)</span></p><div class="btns"><button class="btn o" type="button" id="qprint2">Print a copy</button><button class="btn o close2" type="button">Close</button></div></div>`;
+    $("qprint2").onclick=()=>window.print();$("paper").querySelector(".close2").onclick=closeDoc;};
 }
 
 function guessCat(g){g=g.toLowerCase();return /cow|heifer|cattle|dairy stock/.test(g)?"Dairy cattle":/parlour/.test(g)?"Milking parlours & dairy equipment":/combine/.test(g)?"Combines":/solar|wind|battery|biomass/.test(g)?"Renewable energy":/tractor|telehandler|trailer|tanker|mixer|forwarder/.test(g)?"Tractors & machinery":"Other";}
 /* ---------- inbox ---------- */
 function vInbox(){
-  const rows=S.emails.slice().sort((a,b)=>(a.status!=="suggest")-(b.status!=="suggest")||b.at.localeCompare(a.at)).map(m=>`<tr class="${m.status==="suggest"?"mail-unread":""}" data-mail="${m.id}" style="cursor:pointer"><td>${ds(m.at)}</td><td>${esc(m.from)}</td><td class="wrap">${esc(m.subj)}${m.att?`<br><span class="muted">Attached: ${esc(m.att)}</span>`:""}</td><td class="wrap">${m.status==="suggest"?`<span class="miss">Needs your OK:</span> ${esc(m.did)}`:esc(m.did)}</td><td>${m.status==="suggest"?`<button class="btn" style="padding:3px 10px;font-size:12px" type="button" data-apply="${m.id}">Do it</button>`:`<span class="done">${m.status==="applied"?"Done by you":"Done"}</span>`}</td></tr>`).join("");
+  const rows=S.emails.slice().sort((a,b)=>(a.status!=="suggest")-(b.status!=="suggest")||b.at.localeCompare(a.at)).map(m=>`<tr class="${m.status==="suggest"?"mail-unread":""}" data-mail="${m.id}" style="cursor:pointer"><td>${ds(m.at)}</td><td>${esc(m.from)}</td><td class="wrap">${esc(m.subj)}${m.att?`<br><span class="muted">Attached: ${esc(m.att)}</span>`:""}</td><td class="wrap">${m.status==="suggest"?`<span class="ask">Needs your OK:</span> ${esc(m.did)}`:esc(m.did)}</td><td>${m.status==="suggest"?`<button class="btn" style="padding:3px 10px;font-size:12px" type="button" data-apply="${m.id}">Do it</button>`:`<span class="done">${m.status==="applied"?"Done by you":"Done"}</span>`}</td></tr>`).join("");
   return title("Inbox","Your email, read for you. Every email is matched to the right customer or deal, and the paperwork is filed.")+
   sheet("Emails this week","",["Received","From","Subject","What the system did","Status"],rows,"Anything that changes a deal or your money waits for your OK. Everything else is filed on its own.");
 }
@@ -599,8 +841,8 @@ function applyMail(id){
     toast(x.id+" approved and the conditions are on the file.");
   }
   if(k==="paid"){const added=markPaid(x);if(x.stage!=="Paid out"){x.stage="Paid out";x.log.push({at:now,t:"Paid out. Remittance filed"});}
-    toast(added?x.id+" paid out. "+gbp0(x.comm)+" is in Commission and Accounts.":x.id+" was already paid out and the commission is in the books. Remittance filed.");}
-  m.status="applied";S.did.email++;S.tour.inbox=true;save();render();
+    toast(added?gbp0(x.comm)+" commission on "+x.id+" is in the books. Commission, Accounts and the monthly report are all up to date, and nobody typed a figure.":x.id+" was already paid out and the commission is in the books. Remittance filed.");}
+  m.status="applied";S.did.email++;S.tour.inbox=true;save();FRESH='[data-mail="'+m.id+'"]';render();
 }
 function openMail(id){
   const m=S.emails.find(z=>z.id===id); if(!m) return;
@@ -618,7 +860,7 @@ function vCust(){
   const rows=Object.values(F).sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<tr class="sec"><td colspan="5">${esc(f.n)}${f.c?` · ${esc(f.c)} · ${esc(f.p)}`:""}</td></tr>`+
     f.D.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.goods)}</td><td>${esc(x.lender)}</td><td>${x.stage}</td><td class="n">${gbp0(adv(x))}</td></tr>`).join("")+
     f.A.map(a=>`<tr data-ag="${a.id}"><td class="muted">Existing</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>Ends ${ds(a.ends)}</td><td class="n"></td></tr>`).join("")).join("");
-  return title("Customers","Everything financed for each customer, and agreements coming to an end. Click a line to change it.",`<button class="btn" type="button" id="agadd">Add an existing agreement</button>`)+sheet("Customer ledger","",["Ref","Goods","Lender","Status","#Advance"],rows);
+  return title("Customers","Everything financed for each customer, and agreements coming to an end. Click a line to change it.",`<button class="btn" type="button" id="agadd">Add an existing agreement</button>`)+sheet("Customer ledger","",["Ref","Goods","Lender","Status","#Credit"],rows);
 }
 
 function vComm(){
@@ -627,9 +869,9 @@ function vComm(){
   const r2=S.received.map((r,i)=>`<tr data-rec="${i}"><td>${ds(r.at)}</td><td>${esc(r.deal)}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n pos">${gbp(r.amt)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr>`;
   const byL=allLenders().map(l=>{const D=S.deals.filter(x=>x.lender===l);return D.length?`<tr><td>${esc(l)}</td><td class="n">${D.length}</td><td class="n">${gbp0(D.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp0(D.reduce((a,x)=>a+x.comm,0))}</td></tr>`:""}).join("");
   return title("Commission","What each lender owes, and what has been received.")+
-  sheet("A. Commission expected",`<button type="button" id="csv">Download for the accountant</button>`,["Ref","Customer","Lender","Stage","#Advance","#Commission"],r1,"","Worked out from each lender's percentage in Settings when the deal is opened. It is only earned if the deal pays out, and moves to B when the lender pays.")+
+  sheet("A. Commission expected",`<button type="button" id="csv">Download for the accountant</button>`,["Ref","Customer","Lender","Stage","#Credit","#Commission"],r1,"","Worked out from each lender's percentage in Settings when the deal is opened. It is only earned if the deal pays out, and moves to B when the lender pays.")+
   sheet("B. Commission received",`<button type="button" id="recadd">Add a payment</button>`,["Date","Ref","Customer","Lender","#Amount"],r2)+
-  sheet("C. Business placed by lender","",["Lender","#Deals","#Advances","#Commission"],byL);
+  sheet("C. Business placed by lender","",["Lender","#Deals","#Credit","#Commission"],byL);
 }
 
 function vAcc(){
@@ -673,18 +915,20 @@ function render(){
   $("view").innerHTML=({welcome:vWelcome,rep:vRep,set:vSet,today:vToday,inbox:vInbox,diary:vDiary,deals:vDeals,enq:vEnq,quote:vQuote,cust:vCust,comm:vComm,acc:vAcc,comp:vComp,save:vSave})[route]();
   guide();
   stackTables();
-  if(route==="welcome"){try{localStorage.setItem(KEY+"-seen","1")}catch(e){}; $("wtour").onclick=()=>{route="today";render();STEPS.find(s=>!s.done()).show()}; $("wlook").onclick=()=>go("today");}
+  countUp();
+  if(route==="welcome"){try{localStorage.setItem(KEY+"-seen","1")}catch(e){}; bindWelcome(); $("wtour").onclick=()=>{save();route="today";render();STEPS.find(s=>!s.done()).show()}; $("wlook").onclick=()=>{save();go("today")};}
+  {const sr=document.querySelector(".srch");if(sr)sr.style.display=route==="welcome"?"none":"";}
   if(route==="today"&&$("pq")) bindPhone();
   if(route==="today"&&$("showsent")) $("showsent").onclick=()=>{showSent=!showSent;$("view").classList.add("still");render();};
   if(route==="rep"){$("rmon").onchange=e=>{RM=+e.target.value;render()};$("rprint").onclick=()=>window.print();}
   if(route==="save"&&!S.tour.saves){S.tour.saves=true;save();guide();}
   if(route==="save") document.querySelectorAll("[data-m]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.m;M[k]=+e.target.value.replace(/[^\d.]/g,"")||0;if(k==="avgComm"||k==="kept")M.editedV=true;else M.edited=true;save();rerender()});
-  if(route==="save") $("next").onclick=nextSteps;
+  if(route==="save"){$("next").onclick=nextSteps;$("yfig").onclick=yourFigures;}
   if(route==="deals") $("newDeal").onclick=()=>newDeal({});
   if(route==="enq") $("wf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
     const n=nextEnq();
     S.enquiries.unshift({id:"E-"+n,name:f.name.trim(),farm:f.farm.trim(),phone:f.phone,goods:f.goods||f.cat,cat:f.cat,amount:+String(f.amount).replace(/[^\d.]/g,"")||0,at:new Date().toISOString(),src:"Website quote form"});
-    S.did.form++;S.tour.form=true;save();render();window.scrollTo({top:0,behavior:"smooth"});toast("Arrived in Enquiries, acknowledged by email and on today's list. Nobody typed a thing.");};
+    S.did.form++;S.tour.form=true;save();FRESH='[data-enq="E-'+n+'"]';render();window.scrollTo({top:0,behavior:"smooth"});toast("E-"+n+" is in, with a reply already sent. Nobody typed a thing.");};
   if(route==="inbox") document.querySelectorAll("[data-apply]").forEach(b=>b.onclick=()=>applyMail(b.dataset.apply));
   if(route==="quote"){
     document.querySelectorAll("[data-q]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.q,v=e.target.value;C[k]=["who","contact","goods","cat","product","profile","btype","use"].includes(k)?v:(+String(v).replace(/[^\d.]/g,"")||0);rerender()});
@@ -700,6 +944,7 @@ function render(){
     $("cadd").onclick=()=>{CO.push({l:"New cost",a:0});save();render()};
   }
   if(route==="set") bindSettings();
+  if(FRESH){const r=document.querySelector("#view "+FRESH);if(r){r.classList.add("fresh");r.scrollIntoView({block:"nearest"});}FRESH=null;}
   if(route==="diary") $("dadd").onclick=()=>editDiary(-1);
   if(route==="cust") $("agadd").onclick=()=>editAg(null);
   if(route==="comm") $("recadd").onclick=()=>editRec(-1);
@@ -707,11 +952,11 @@ function render(){
   if(route==="comp"){ $("addComp").onclick=addComplaint; document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const c=S.complaints[+b.dataset.close];c.closed=true;c.closedAt=new Date().toISOString();save();render();toast("Final response recorded, dated today")}); }
 }
 
-function openDoc(html,keep){clearTimeout(docT);const st=$("doc").scrollTop;$("paper").innerHTML=html;$("doc").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";const c=$("paper").querySelector(".close");if(c){c.onclick=closeDoc;c.focus({preventScroll:true})}
+function openDoc(html,keep){clearTimeout(docT);const st=$("doc").scrollTop;$("paper").innerHTML=html;const dt=$("paper").querySelector(".dtop");if(dt&&!dt.dataset.k)dt.dataset.k=S.cfg.biz.name;$("doc").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";const c=$("paper").querySelector(".close");if(c){c.onclick=closeDoc;c.focus({preventScroll:true})}
   /* keep: re-drawing the same file (ticking a box, changing status) leaves you where you were on the page */
   $("doc").scrollTop=keep?st:0;setTimeout(()=>{stackTables();if(keep)$("doc").scrollTop=st},0);}
 let docT;function closeDoc(){$("doc").classList.remove("on");$("scrim").classList.remove("on");document.body.style.overflow="";clearTimeout(docT);docT=setTimeout(()=>{if(!$("doc").classList.contains("on"))$("paper").innerHTML=""},400)}
-$("scrim").onclick=closeDoc; document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDoc()});
+$("scrim").onclick=closeDoc; document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDoc();idxOff();}});
 const closeBtn=`<button class="close" type="button">Close</button>`;
 
 /* Record commission received once per deal, however the deal reaches Paid out. */
@@ -726,7 +971,7 @@ function openDeal(id,keep){
   const due=n=>ds(new Date(today.getFullYear(),today.getMonth()+n,1).toISOString());
   const row=n=>`<tr><td>${n}</td><td>${due(n)}</td><td class="n">${gbp(m)}</td></tr>`;
   const sched=(term<=5?[...Array(term)].map((_,i)=>row(i+1)).join(""):[1,2,3].map(row).join("")+(term>5?`<tr><td class="muted">4 to ${term-1}</td><td class="muted">Monthly</td><td class="n muted">${gbp(m)} each</td></tr>`:row(4))+row(term))+`<tr class="tot"><td colspan="2">Total of ${L?"rentals":"repayments"}</td><td class="n">${gbp(m*term)}</td></tr>`;
-  openDoc(`<div class="dtop"><div><h2 id="dtitle">Deal file ${esc(x.id)}</h2><div class="ref">${esc(x.client)} · ${esc(x.product)} · Status: <b>${esc(x.stage)}</b></div></div>${closeBtn}</div>
+  openDoc(`<div class="dtop" data-k="${esc(S.cfg.biz.name)} · Deal file"><div><h2 id="dtitle">Deal file ${esc(x.id)}</h2><div class="ref">${esc(x.client)} · ${esc(x.product)} · Status: <b>${esc(x.stage)}</b></div><ol class="stages" aria-label="Progress">${STAGES.map((s,i)=>`<li class="${i<si?"dn":i===si?"now":""}">${s}</li>`).join("")}</ol></div>${closeBtn}</div>
   <p class="nextstep"><b>Next:</b> ${esc(nextStep(x))}</p>
   <div class="btns acts" style="margin-top:10px">${x.phone?`<a class="btn o wide" href="tel:${esc(x.phone.replace(/[^\d+]/g,""))}">Ring ${esc(x.contact)} · ${esc(x.phone)}</a>`:""}${x.stage==="Proposal received"?`<button class="btn" type="button" data-job="prop:${esc(x.id)}">Prepare proposal for ${esc(x.lender)}</button>`:""}${si<STAGES.length-1?`<button class="btn ${x.stage==="Proposal received"?"o":""}" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${esc(x.id)}">Ask ${fn} for missing paperwork</button>`:""}<button class="btn o" type="button" id="dlink">Send ${fn} an upload link</button><button class="btn o" type="button" id="esign">Issue agreement for e-signature</button><button class="btn o" type="button" id="dedit">Edit details</button></div>
   ${sheet("1. Customer","",null,`<tr><td style="width:40%">Business</td><td class="wrap">${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)}</td></tr><tr><td>Telephone</td><td>${esc(x.phone)}</td></tr><tr><td>Customer is a</td><td>${esc(x.btype)}</td></tr><tr><td>Business or private use</td><td>${esc(x.use)}</td></tr><tr><td>Consumer Credit Act</td><td class="wrap">${g.ok?esc(g.s):`<span class="miss">${esc(g.s)}</span>`}<br><span class="muted">${esc(g.why)}</span></td></tr><tr><td>Vulnerability or support needs</td><td class="wrap">${x.vuln?esc(x.vuln):`<span class="muted">None noted</span>`}</td></tr>`)}
@@ -736,7 +981,7 @@ function openDeal(id,keep){
   ${sheet("5. Checklist","",["Done","Item","#Date"],DOCS.map((n,i)=>`<tr><td><input type="checkbox" data-i="${i}" ${x.docs[i]?"checked":""} aria-label="${esc(n)}"></td><td class="wrap">${esc(n)}</td><td class="n">${x.docs[i]?ds(x.docs[i]):`<span class="miss">Outstanding</span>`}</td></tr>`).join(""),`${done(x)} of ${x.docs.length} complete.`)}
   ${sheet("6. Notes","",null,(x.notes?`<tr><td class="wrap nl">${esc(x.notes)}</td></tr>`:"")+`<tr><td class="wrap"><form id="nadd" class="noteadd"><label class="f" for="ntxt" style="margin-top:0">Add a note, say after a call or a farm visit. It's dated on the file.</label><textarea class="in" id="ntxt" rows="2" required></textarea><button class="btn o mini" style="margin-top:6px">Add note</button></form></td></tr>`)}
   ${sheet("7. File history","",["Date","Entry"],x.log.slice().reverse().map(l=>`<tr><td>${ds(l.at)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join(""))}`,keep);
-  const b=$("adv"); if(b) b.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Status changed to "+x.stage});let added=false;if(x.stage==="Paid out"){S.tour.paid=true;added=markPaid(x)}save();render();openDeal(id,true);toast(x.stage==="Paid out"?(added?"Paid out. "+gbp0(x.comm)+" commission entered in Commission and Accounts for you.":"Paid out. The commission was already in the books."):"Status changed to "+x.stage)};
+  const b=$("adv"); if(b) b.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Status changed to "+x.stage});let added=false;if(x.stage==="Paid out"){S.tour.paid=true;added=markPaid(x)}save();render();openDeal(id,true);toast(x.stage==="Paid out"?(added?"Paid out. "+gbp0(x.comm)+" commission is in Commission, Accounts and the monthly report for you.":"Paid out. The commission was already in the books."):"Status changed to "+x.stage)};
   $("dedit").onclick=()=>editDeal(x.id);
   $("nadd").onsubmit=e=>{e.preventDefault();const t=$("ntxt").value.trim();if(!t)return;x.notes=(x.notes?x.notes+"\n":"")+ds(new Date().toISOString())+": "+t;x.log.push({at:new Date().toISOString(),t:"Note added: "+t});save();render();openDeal(id,true);toast("Note added to "+x.id);};
   $("dlink").onclick=()=>custPage(x.id);
@@ -948,17 +1193,30 @@ function bindSettings(){
 function vWelcome(){
   const filed=S.emails.filter(m=>m.status!=="suggest").length, ok=S.emails.length-filed;
   const drafted=jobs().filter(j=>!j.sent).length, ending=S.agreements.filter(endingSoon).length;
-  return `<div class="welcome"><h1>Andrew,</h1>
-  <p>This is an office system built for Wadland Finance. Before you press anything, here's what it has already done in this example office today:</p>
+  const w=(k,lab,why)=>`<tr><td class="wrap">${lab}${why?`<br><span class="muted" style="font-size:12px">${why}</span>`:""}</td><td class="inp n"><input data-w="${k}" value="${esc(M[k])}" inputmode="numeric" aria-label="${esc(lab)}"></td></tr>`;
+  return `<div class="welcome"><div class="wk"><span>${esc(S.cfg.biz.name)} · Office system</span><span>${ds(today.toISOString())}</span></div><h1>Andrew,</h1>
+  <p>This is an office system for Wadland Finance. While you're out on farms, it answers enquiries, reads your email, writes the letters and keeps the FCA file. Here's what it has already done this morning in this example office:</p>
   ${sheet("Done before you sat down","",null,`<tr><td class="wrap">Emails read, matched to the right deal and filed (${ok} wait for your OK)</td><td class="n">${filed} of ${S.emails.length}</td></tr>
   <tr><td class="wrap">Enquiries answered the minute they came in</td><td class="n">${S.enquiries.length}</td></tr>
   <tr><td class="wrap">Letters and chasers written, ready for you to check and send</td><td class="n">${drafted}</td></tr>
   <tr><td class="wrap">Agreements ending soon, spotted before the dealer calls</td><td class="n">${ending}</td></tr>`,"Sample farms and figures. Yours would use your own lenders, customers and wording.")}
-  <p style="margin-top:18px"><b>See it for yourself in about five minutes.</b> Press <b>Start the tour</b>: ${STEPS.length-1} short steps, each one a job it takes off your hands. Click anything you like. Nothing is real and nothing is sent, so you can't break it. At the end, put in your own figures to see the hours it gives you back.</p>
+  ${sheet("Your figures","",null,w("enqMonth","Enquiries you get in a month","Website, phone and email.")+w("dealsMonth","Deals you send to a lender in a month","")+w("dealSize","A typical amount of credit on a deal (£)","Used for your quick quotes and your commission figures."),
+   `<span id="wnote">${welcomeNote()}</span>`)}
+  ${stmt("On these figures","",fig("Time it gives you back each year",hoursYear()+" hours","","cl",1).replace("data-count>",'id="whrs">')+fig("In working days of eight hours",String(Math.round(hoursYear()/8)),"").replace("data-count>",'id="wdays">'),2)}
+  <p style="margin-top:18px"><b>Then see it work: ${STEPS.length-1} short steps, about five minutes.</b> Each step is a job it takes off your hands, and you press the button yourself. Nothing is real and nothing is sent, so you can't break it.</p>
   <div class="btns" style="margin:18px 0 18px"><button class="btn" type="button" id="wtour">Start the tour</button><button class="btn o" type="button" id="wlook">Look round on my own</button></div>
   <p>It's built round how you work: farm visits, lenders, paperwork, commission and the FCA. And you can show a farmer what a deal costs and what it earns him, from your phone in his yard.</p>
   <p style="margin:0 0 18px">If you'd sooner I talked you through it, ring me on <a href="tel:+447584065559">07584 065559</a>.</p>
   <p class="sig">Will</p><p class="ref" style="margin-top:0">Will Davey Gilder · WDG Videography, Cheltenham · <a href="tel:+447584065559">07584 065559</a> · <a href="mailto:will@wdgvideography.com">will@wdgvideography.com</a></p></div>`;
+}
+function welcomeNote(){return M.edited||M.editedV?"Your figures, kept on this device and used all through the demo. The minutes each job takes are Will's guesses until you change them on What it saves.":"Will's starting guesses. Put in your own and the hours change as you type. They're kept on this device and used all through the demo.";}
+function bindWelcome(){
+  document.querySelectorAll("[data-w]").forEach(el=>{
+    const upd=()=>{const k=el.dataset.w,v=+String(el.value).replace(/[^\d.]/g,"")||0;M[k]=v;
+      if(k==="dealSize"){M.avgComm=Math.round(v*avgPct()/100);M.editedV=true;}else M.edited=true;
+      $("whrs").textContent=hoursYear()+" hours";$("wdays").textContent=String(Math.round(hoursYear()/8));$("wnote").textContent=welcomeNote();};
+    el.oninput=upd; el.onchange=()=>{upd();save();};
+  });
 }
 $("rewel").onclick=()=>go("welcome");
 
@@ -1000,15 +1258,16 @@ function vRep(){
   const year=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-6+i,1));
   const yv=year.map(t=>{const e=new Date(t.getFullYear(),t.getMonth()+1,1);return S.received.filter(r=>{const d_=new Date(r.at);return d_>=t&&d_<e}).reduce((a,r)=>a+r.amt,0)});
   const mx=Math.max(1,...yv);
-  const yrows=year.map((t,i)=>`<tr><td>${t.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</td><td class="n">${yv[i]?gbp0(yv[i]):"–"}</td><td style="width:50%"><div style="height:10px;background:var(--claret);width:${yv[i]/mx*100}%"></div></td></tr>`).join("")+`<tr class="tot"><td>Last seven months</td><td class="n">${gbp0(yv.reduce((a,v)=>a+v,0))}</td><td></td></tr>`;
+  const yrows=year.map((t,i)=>`<tr><td>${t.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</td><td class="n">${yv[i]?gbp0(yv[i]):"–"}</td><td style="width:50%;vertical-align:middle"><div class="bar" style="width:${yv[i]/mx*100}%;animation-delay:${i*.05}s"></div></td></tr>`).join("")+`<tr class="tot"><td>Last seven months</td><td class="n">${gbp0(yv.reduce((a,v)=>a+v,0))}</td><td></td></tr>`;
   return title("Monthly report","Ready for you, your accountant or the bank. Pick a month and print it.",`<div class="btns"><select class="in" id="rmon" style="width:auto">${months.map((t,i)=>`<option value="${i}" ${i===RM?"selected":""}>${label(t)}</option>`).join("")}</select><button class="btn" type="button" id="rprint">Print</button></div>`)+
+  stmt(label(m0)+(part?" to date":""),"Wadland Finance · monthly report",fig("Commission received",gbp(recT),plural(rec.length,"deal")+" paid out","pos",1)+fig("Profit"+(part?" so far":""),gbp(recT-costs),"After running costs",recT-costs<0?"neg":"")+fig("Deals opened",String(opened.length),gbp0(opened.reduce((a,x)=>a+adv(x),0))+" of credit")+fig("Enquiries received",String(enq.length+opened.length),"Including those now deals"),4)+
   sheet("Summary · "+label(m0)+(part?" to date":""),"",["","#Figure",""],sum)+
   sheet("By lender · "+label(m0),"",["Lender","#Deals opened","#Paid out","#Commission"],byL)+
   sheet("Commission received by month","",["Month","#Received",""],yrows,"Sample figures in the demonstration. Your real report fills itself in from your deals.");
 }
 
 /* ---------- customer upload page ---------- */
-function custPage(id){
+function custPage(id,justUp){
   const x=S.deals.find(z=>z.id===id); if(!x) return;
   const si=STAGES.indexOf(x.stage);
   const asks=DOCS.map((n,i)=>({n,i})).filter(o=>o.i!==1&&o.i<5);
@@ -1019,19 +1278,19 @@ function custPage(id){
   <div class="cb"><p style="margin:0 0 4px">Hello ${esc(first(x.contact))},</p><p style="margin:0 0 10px" class="ref">Here's where your finance is up to:</p>
   <div class="track">${STAGES.map((s,i)=>`<i class="${i<=si?"on":""}"></i>`).join("")}</div><div class="ref"><b>${x.stage}</b></div>
   <p style="margin:14px 0 4px"><b>Things I need from you</b></p>
-  ${asks.map(o=>`<div class="row2"><span>${esc(nice(o.n))}${x.docs[o.i]?`<br><span class="done" style="font-size:12px">Received ${ds(x.docs[o.i])}</span>`:""}</span>${x.docs[o.i]?`<span class="done">Done</span>`:`<span class="btn o up mini">Take a photo<input type="file" accept="image/*,application/pdf" data-up="${o.i}"></span>`}</div>`).join("")}
+  ${asks.map(o=>`<div class="row2${o.i===justUp?" fresh":""}"><span>${esc(nice(o.n))}${x.docs[o.i]?`<br><span class="done" style="font-size:12px">Received ${ds(x.docs[o.i])}</span>`:""}</span>${x.docs[o.i]?`<span class="done">Done</span>`:`<span class="btn o up mini">Take a photo<input type="file" accept="image/*,application/pdf" data-up="${o.i}"></span>`}</div>`).join("")}
   <p class="ref" style="margin-top:14px">Questions? Ring ${esc(S.cfg.biz.signoff.split(" ")[0])} on ${esc(S.cfg.biz.mobile||S.cfg.biz.office)}.</p></div></div>
   <p class="ref" style="text-align:center;margin-top:10px">Try it: press Take a photo and pick any file. It's kept on this device only.</p>`);
   $("paper").querySelectorAll("[data-up]").forEach(el=>el.onchange=e=>{const i=+e.target.dataset.up,f=e.target.files[0];if(!f)return;
-    x.docs[i]=new Date().toISOString();x.log.push({at:new Date().toISOString(),t:"Customer uploaded "+f.name+" ("+DOCS[i]+")"});S.tour.upload=true;S.did.docs++;save();render();custPage(id);toast("Filed on "+x.id+" and ticked off. You didn't lift a finger.");});
+    x.docs[i]=new Date().toISOString();x.log.push({at:new Date().toISOString(),t:"Customer uploaded "+f.name+" ("+DOCS[i]+")"});S.tour.upload=true;S.did.docs++;save();render();custPage(id,i);toast(NICE[DOCS[i]]?(NICE[DOCS[i]]+" filed on "+x.id+" and ticked off. You didn't lift a finger."):"Filed on "+x.id+" and ticked off. You didn't lift a finger.");});
 }
 
 /* ---------- phone ---------- */
 function phoneBar(){
-  return `<div class="phonebar"><button class="btn" type="button" id="pq">Quick quote</button><button class="btn" type="button" id="pe">New enquiry</button><button class="btn o" type="button" id="pr">Ring someone</button><button class="btn o" type="button" data-go="diary">My diary</button></div>`;
+  return `<div class="phonebar"><button class="btn" type="button" id="pq">Quick quote</button><button class="btn o" type="button" id="pe">New enquiry</button><button class="btn o" type="button" id="pr">Ring someone</button><button class="btn o" type="button" data-go="diary">My diary</button></div>`;
 }
 function bindPhone(){
-  $("pq").onclick=()=>{const P={price:60000,dep:10,term:48,rate:7.5};
+  $("pq").onclick=()=>{const P={price:Math.round((+M.dealSize||60000)/1000)*1000,dep:10,term:48,rate:7.5};
     /* figures update as he types: no need to tap out of the box first */
     openDoc(`<div class="dtop"><div><h2 id="dtitle">Quick quote</h2><div class="ref">For the farmer in front of you. The figure changes as you type.</div></div>${closeBtn}</div>
     <label class="f" for="xp">Price (£)</label><input class="in" id="xp" inputmode="numeric" value="${P.price}">
@@ -1062,16 +1321,16 @@ function stackTables(){
 /* ---------- the tour ---------- */
 const STEPS=[
  {t:"Open the system",d:"Done. Your whole office on one screen.",done:()=>true},
- {t:"A farmer fills in the form on your website",d:"Fill it in as a farmer would. It lands in your enquiries and gets a reply, with nobody typing anything.",done:()=>S.tour.form,show:()=>{go("enq");setTimeout(()=>{const f=$("wf");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},150)}},
- {t:"Your emails, read for you",d:"The lender's approval, the customer's accounts, the payout: all read and filed. Approve the ones that change a deal.",done:()=>S.tour.inbox,show:()=>go("inbox")},
- {t:"Build the quote and show what it earns them",d:"Any kind of finance, paid monthly, seasonally or after harvest, with the return on investment worked out. Then send the customer a proper quote.",done:()=>S.tour.quote,show:()=>{go("quote")}},
- {t:"Turn an enquiry into a deal in one click",d:"Everything from the enquiry is filled in for you.",done:()=>S.tour.deal,show:()=>{go("enq");if(S.enquiries[0])openEnq(S.enquiries[0].id)}},
- {t:"Send the proposal to the lender",d:"The proposal fills itself in from the deal file. Check it and send.",done:()=>S.tour.proposal,show:()=>{const x=S.deals.find(z=>z.stage==="Proposal received");go("deals");if(x)openProposal(x);else toast("Open a new deal first, then send its proposal.")}},
- {t:"The farmer sends his paperwork from his phone",d:"Send him a link. He takes photos of his ID, accounts and invoice, they file themselves, and he can see how far his finance has got.",done:()=>!!S.tour.upload,show:()=>{const x=S.deals.find(z=>z.stage!=="Paid out"&&z.docs.slice(0,5).some(v=>!v))||S.deals[0];go("deals");if(x)custPage(x.id);else toast("Open a new deal first.")}},
- {t:"Chase the missing paperwork",d:"The system knows what's missing and writes to the customer for it.",done:()=>S.tour.docs,show:()=>{const j=jobs().find(j=>j.key.startsWith("docs:")&&!j.sent);go("today");if(j)openJob(j.key)}},
- {t:"Win the next deal first",d:"Agreements coming to an end are spotted for you, and the letter is written.",done:()=>S.tour.renewal,show:()=>{const j=jobs().find(j=>j.key.startsWith("renew:")&&!j.sent);go("today");if(j)openJob(j.key)}},
- {t:"Make it yours",d:"Change anything: your lenders and commission rates, products, paperwork list, letter wording and business details. Every record can be edited or deleted too.",done:()=>!!S.tour.settings,show:()=>go("set")},
- {t:"See what it saves you",d:"Put in your own figures and see the hours it gives you back.",done:()=>S.tour.saves,show:()=>go("save")}
+ {t:"A farmer asks for a quote on your website",d:"Press Send my enquiry, as a farmer would. Watch it land in your enquiries with a reply already sent. Nobody types a thing.",done:()=>S.tour.form,show:()=>{go("enq");setTimeout(()=>{const f=$("wf");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},150)}},
+ {t:"Your email, read and filed for you",d:()=>{const m=S.emails.find(z=>z.status==="suggest"&&/^paid:/.test(z.act||""));return "The lender's approval, the customer's accounts, the commission payment: already read and filed. "+(m?"Press Do it on the payment from "+m.from.split(",")[0]+", and watch the commission go into your books.":"Press Do it on one that needs your OK, and the deal updates itself.");},done:()=>S.tour.inbox,show:()=>go("inbox")},
+ {t:"Show a farmer what the kit earns him",d:"The payments and the return are worked out for you: monthly, seasonal or after harvest. Press Make the customer's quote, then email it to him.",done:()=>S.tour.quote,show:()=>{go("quote")}},
+ {t:"Turn an enquiry into a deal",d:"Press Open a deal. Everything from the enquiry is already filled in, so you just press Save.",done:()=>S.tour.deal,show:()=>{go("enq");if(S.enquiries[0])openEnq(S.enquiries[0].id)}},
+ {t:"Send the proposal to the lender",d:"It fills itself in from the deal file. Check it and press Send.",done:()=>S.tour.proposal,show:()=>{const x=S.deals.find(z=>z.stage==="Proposal received");go("deals");if(x)openProposal(x);else toast("Open a new deal first, then send its proposal.")}},
+ {t:"The farmer sends his paperwork from his phone",d:"This is what he sees from your link. Press Take a photo and pick any file: it files itself on the deal and ticks itself off.",done:()=>!!S.tour.upload,show:()=>{const x=S.deals.find(z=>z.stage!=="Paid out"&&z.docs.slice(0,5).some(v=>!v))||S.deals[0];go("deals");if(x)custPage(x.id);else toast("Open a new deal first.")}},
+ {t:"Chase the missing paperwork",d:"It knows what's missing and has written the letter. Check it and press Send.",done:()=>S.tour.docs,show:()=>{const j=jobs().find(j=>j.key.startsWith("docs:")&&!j.sent);go("today");if(j)openJob(j.key)}},
+ {t:"Win the next deal before the dealer does",d:"Agreements coming to an end are spotted for you, and the letter is written. Press Send, and a follow-up call goes in your diary.",done:()=>S.tour.renewal,show:()=>{const j=jobs().find(j=>j.key.startsWith("renew:")&&!j.sent);go("today");if(j)openJob(j.key)}},
+ {t:"Make it yours",d:"Your lenders and commission rates, products, paperwork list, letter wording and business details. Change anything and it's used everywhere straight away.",done:()=>!!S.tour.settings,show:()=>go("set")},
+ {t:"See what it saves you",d:"Your figures, the hours it gives you back, and a one-page copy to keep.",done:()=>S.tour.saves,show:()=>go("save")}
 ];
 let glistOpen=false, prevDone=null, justDone="";
 function guide(){
@@ -1080,16 +1339,18 @@ function guide(){
   if(prevDone){const k=flags.findIndex((f,i)=>f&&!prevDone[i]); if(k>=0) justDone=STEPS[k].t;}
   prevDone=flags;
   const togo=left===1?"Last one":left+" to go";
-  $("guide").innerHTML=`<div class="guide-h"><b>${nx?"See what this does for you":"That's the tour"}</b><span>${n} of ${STEPS.length} done${nx?" · "+togo:""} · <button type="button" class="linkb" id="gl">${glistOpen?"Hide steps":"All steps"}</button></span></div><div class="gbar"><i style="width:${n/STEPS.length*100}%"></i></div>
-  <div class="guide-b">${nx?`<p>${justDone?`<small style="margin:0 0 3px;color:var(--pos)">Done: ${esc(justDone)}.</small>`:""}<b>Next: ${nx.t}.</b><small>${nx.d}</small></p><button class="btn" type="button" id="gshow">Show me</button>`:`<p><b>${yours()}, about ${hoursYear()} hours a year back.</b><small>In this demo it did or wrote ${plural(jobsDone(),"job")} for you. Will sets up the real one with your own lenders, customers and website. Ring him on <a href="tel:+447584065559">07584 065559</a>.</small></p><button class="btn" type="button" id="gnext">What happens next</button>`}</div>
-  <div class="glist ${glistOpen?"on":""}">${STEPS.map((s,i)=>`<div>${s.done()?`<span class="ok">Done</span>`:`<span class="muted">${i+1}.</span>`} ${s.t}</div>`).join("")}</div>`;
+  $("guide").innerHTML=`<div class="guide-b">${nx?`<p><span class="gk"><b>${n}</b> of ${STEPS.length} · Tour · ${togo}</span>${justDone?`<small class="jd">Done: ${esc(justDone)}. ${tally()}</small>`:""}<b>Next: ${nx.t}.</b><small>${esc(typeof nx.d==="function"?nx.d():nx.d)}</small></p><div class="guide-r"><button type="button" class="linkb" id="gl">${glistOpen?"Hide steps":"All steps"}</button><button class="btn" type="button" id="gshow">Show me</button></div>`:`<p><span class="gk">That's the tour</span><b>${yours()}, it gives you back about ${hoursYear()} hours a year, roughly ${plural(Math.round(hoursYear()/8),"working day")}.</b><small>${tally()} Will sets up the real one with your own lenders, customers and website.</small></p><div class="guide-r"><button type="button" class="linkb" id="gl">${glistOpen?"Hide steps":"All steps"}</button><button class="btn" type="button" id="gnext">What happens next</button></div>`}</div><div class="gbar"><i style="width:${n/STEPS.length*100}%"></i></div>
+  <div class="glist ${glistOpen?"on":""}">${STEPS.map((s,i)=>`<div>${s.done()?`<span class="ok">Done</span>`:`<span class="muted">${String(i+1).padStart(2,"0")}</span>`} ${s.t}</div>`).join("")}</div>`;
   $("gl").onclick=()=>{glistOpen=!glistOpen;guide()};
   if(nx) $("gshow").onclick=()=>nx.show(); else $("gnext").onclick=nextSteps;
 }
 
 /* ---------- what it saves (his own figures) ---------- */
-const DEF_M=()=>({email:3,form:5,roi:30,emailMonth:80,reply:5,chase:10,docs:10,renewal:15,proposal:30,commission:10,quote:10,enqMonth:10,dealsMonth:6,renewMonth:3,kept:1,avgComm:avgComm()});
+const DEF_M=()=>({email:3,form:5,roi:30,emailMonth:80,reply:5,chase:10,docs:10,renewal:15,proposal:30,commission:10,quote:10,enqMonth:10,dealsMonth:6,renewMonth:3,kept:1,avgComm:avgComm(),dealSize:avgDeal()});
 function avgComm(){const D=S.deals.filter(x=>x.comm>0);return D.length?Math.round(D.reduce((a,x)=>a+x.comm,0)/D.length):0;}
+/* Starting deal size: the average amount of credit on the sample deals, to the nearest £500. */
+function avgDeal(){const D=S.deals.filter(x=>adv(x)>0);return D.length?Math.round(D.reduce((a,x)=>a+adv(x),0)/D.length/500)*500:60000;}
+const avgPct=()=>{const L=S.cfg.lenders.map(l=>+l.comm||0);return L.length?L.reduce((a,v)=>a+v,0)/L.length:0;};
 if(!S.mins||typeof S.mins!=="object") S.mins=DEF_M();
 let M=Object.assign(DEF_M(),S.mins); S.mins=M;
 const LAB={email:"Read an email, file it and update the deal",form:"Type a website enquiry into your records",roi:"Work out a quote and return, and write it up for the customer",reply:"Acknowledge an enquiry",quote:"Work out a quote and set up the file",proposal:"Fill in a lender's proposal",docs:"Chase a customer for paperwork",chase:"Chase a lender for a decision",commission:"Record commission in the books",renewal:"Write to a customer whose agreement is ending"};
@@ -1099,11 +1360,13 @@ const hoursYear=()=>Math.round(minsMonth()/60*12);
 const jobsDone=()=>Object.keys(LAB).reduce((a,k)=>a+(S.did[k]||0),0);
 const minsDone=()=>Object.keys(LAB).reduce((a,k)=>a+(S.did[k]||0)*M[k],0);
 const yours=()=>M.edited?"On your figures":"On the starting figures";
+/* Running total of work done for him in this demo, at the minutes on What it saves. */
+const tally=()=>{const j=jobsDone(),m=Math.round(minsDone());return j?`So far it has done or written ${plural(j,"job")} for you, about ${plural(m,"minute")} of work.`:"";};
 const plural=(n,w,ws)=>n+" "+(n===1?w:(ws||w+"s"));
 function vSave(){
   const mins=minsMonth(), hy=hoursYear(), days=Math.round(hy/8);
   const sub=t=>`<br><span class="muted" style="font-size:12px;font-weight:400">${t}</span>`;
-  const top=`<tr class="tot"><td class="wrap">Time back each year${sub(`About ${plural(days,"working day")}. ${M.edited?"Worked out from your figures.":"Change the yellow cells below to make it yours."}`)}</td><td class="n">${hy} hours</td></tr>
+  const top_=`<tr class="tot"><td class="wrap">Time back each year${sub(`About ${plural(days,"working day")}. ${M.edited?"Worked out from your figures.":"Change the yellow cells below to make it yours."}`)}</td><td class="n">${hy} hours</td></tr>
   <tr><td class="wrap">Jobs done or written for you in this demo so far${sub(`About ${plural(Math.round(minsDone()),"minute")} of work, at the minutes below.`)}</td><td class="n">${jobsDone()}</td></tr>`;
   const rows=`<tr class="sec"><td colspan="4">How busy you are (your figures)</td></tr>
   <tr><td>Enquiries a month</td><td class="inp n"><input data-m="enqMonth" value="${M.enqMonth}" inputmode="numeric"></td><td></td><td class="why">Website and phone.</td></tr>
@@ -1114,13 +1377,14 @@ function vSave(){
   ${Object.keys(LAB).map(k=>`<tr><td>${LAB[k]}</td><td class="inp n"><input data-m="${k}" value="${M[k]}" inputmode="numeric" aria-label="Minutes: ${LAB[k]}"></td><td class="n">${S.did[k]||0}</td><td class="why">Minutes it takes you now, by hand.</td></tr>`).join("")}
   <tr class="tot"><td>Time back each month</td><td class="n">${(mins/60).toFixed(1)} hours</td><td></td><td class="why">Your jobs a month × your minutes.</td></tr>
   <tr class="tot"><td>Time back each year</td><td class="n">${hy} hours</td><td></td><td class="why">About ${plural(days,"working day")}.</td></tr>`;
-  const kept=M.kept*M.avgComm;
+  const kept=M.kept*M.avgComm, riding=M.renewMonth*12*M.avgComm;
   const asNow=`<tr class="sec"><td colspan="3">A year of carrying on as now</td></tr>
-  <tr><td>Hours on these jobs, by hand</td><td class="n neg">${hy}</td><td class="why">Your jobs a month × your minutes, for twelve months.</td></tr>
+  <tr><td>Hours on these jobs, by hand</td><td class="n">${hy}</td><td class="why">Your jobs a month × your minutes, for twelve months.</td></tr>
   <tr><td>Enquiries that wait until you can get to them</td><td class="n">${M.enqMonth*12}</td><td class="why">With the system, each one gets a reply the minute it comes in.</td></tr>
   <tr><td>Agreements ending with no letter unless you remember</td><td class="n">${M.renewMonth*12}</td><td class="why">Each is a customer about to replace kit, and the dealer has finance of his own to offer.</td></tr>
+  <tr><td>Commission on those customers' next deals</td><td class="n">${gbp0(riding)}</td><td class="why">${M.renewMonth*12} × ${gbp0(M.avgComm)}, if every one came back to you. Not a forecast: it's what's at stake each year.</td></tr>
   <tr class="sec"><td colspan="3">What keeping a customer is worth</td></tr>
-  <tr><td>Your average commission per deal (£)</td><td class="inp n"><input data-m="avgComm" value="${M.avgComm}" inputmode="numeric"></td><td class="why">Starts at the average of the sample deals here. Put in your own.</td></tr>
+  <tr><td>Your average commission per deal (£)</td><td class="inp n"><input data-m="avgComm" value="${M.avgComm}" inputmode="numeric"></td><td class="why">${M.editedV?"Your figure.":"Starts at the average of the sample deals here. Put in your own."}</td></tr>
   <tr><td>Renewals a year it helps you keep (your guess)</td><td class="inp n"><input data-m="kept" value="${M.kept}" inputmode="numeric"></td><td class="why">Only you can judge this. Try one.</td></tr>
   <tr class="tot"><td>Commission kept a year</td><td class="n pos">${gbp0(kept)}</td><td class="why">${M.kept} × ${gbp0(M.avgComm)}, from the two yellow cells.</td></tr>`;
   const why=`<tr><td class="wrap">Every enquiry gets an answer straight away, even when you're at a sale or on a farm.</td></tr>
@@ -1132,11 +1396,11 @@ function vSave(){
   <tr><td class="wrap">If the FCA asks, every check, letter and complaint is dated on the file.</td></tr>
   <tr><td class="wrap">It works the way you do: your lenders, your products, your paperwork and your own wording, all changed in Settings.</td></tr>`;
   return title("What it saves","Put in your own figures. Yellow cells change, and the totals follow.")+
-  sheet(yours(),"",null,top)+
+  stmt(yours(),M.edited?"Worked out from your figures":"Change the yellow cells below to make it yours",fig("Time back each year",hy+" hours","About "+plural(days,"working day"),"cl",1)+fig("Time back each month",(mins/60).toFixed(1)+" hours","Your jobs × your minutes")+fig("Jobs done for you in this demo",String(jobsDone()),"About "+plural(Math.round(minsDone()),"minute")+" of work")+fig("Commission kept a year",gbp0(M.kept*M.avgComm),"From your two yellow cells","pos"),4)+
   sheet("Time back","",["","#Minutes or number","#Done in this demo",""],rows,"The starting minutes are Will's guesses. Change any yellow cell to your own: they're kept on this device.")+
-  sheet("If nothing changes","",["","#Figure",""],asNow,"Worked out only from the yellow cells. Nothing here is a promise of results.")+
+  sheet("The cost of carrying on as now","",["","#Figure",""],asNow,"Worked out only from the yellow cells. Nothing here is a promise of results.")+
   sheet("What it does for the business","",null,why)+
-  `<div class="btns" style="margin-top:18px"><button class="btn" type="button" id="next">What happens next</button><a class="btn o" href="tel:+447584065559">Ring Will: 07584 065559</a></div>`;
+  `<div class="btns" style="margin-top:18px"><button class="btn" type="button" id="next">What happens next</button><button class="btn o" type="button" id="yfig">Your figures on one page</button></div>`;
 }
 
 function changesMade(){
@@ -1151,35 +1415,58 @@ function changesMade(){
   return out;
 }
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="Wadland Finance data (demonstration).json";a.click();toast("Downloaded. Your data is always yours to take.")}
+/* Something useful to keep, whether or not he rings: his own figures on one page, to print or email to himself. */
+function figuresText(){
+  const hy=hoursYear(), lines=Object.keys(LAB).map(k=>"- "+LAB[k]+": "+M[k]+" min × "+M[PER[k]]+" a month");
+  return "Wadland Finance office system: my figures ("+ds(today.toISOString())+")\n\nTime back each year: about "+hy+" hours ("+plural(Math.round(hy/8),"working day")+").\n\nHow busy I am: "+M.enqMonth+" enquiries, "+M.dealsMonth+" deals, "+M.emailMonth+" business emails and "+M.renewMonth+" agreements ending, each month. Typical deal "+gbp0(M.dealSize)+", average commission "+gbp0(M.avgComm)+".\n\nMinutes each job takes now:\n"+lines.join("\n")+"\n\nCarrying on as now, a year: "+hy+" hours on these jobs by hand; "+M.enqMonth*12+" enquiries waiting until I can get to them; "+M.renewMonth*12+" agreements ending with no letter unless I remember.\n\nWorked out from my own figures and the minutes above. Not a promise of results.";
+}
+function yourFigures(){
+  const hy=hoursYear(), b=S.cfg.biz;
+  const rows=Object.keys(LAB).map(k=>`<tr><td class="wrap">${LAB[k]}<br><span class="muted" style="font-size:12px">${M[PER[k]]} a month</span></td><td class="n">${M[k]}</td><td class="n">${(M[k]*M[PER[k]]*12/60).toFixed(1)}</td></tr>`).join("")+`<tr class="tot"><td>Time back each year</td><td></td><td class="n">${hy}</td></tr>`;
+  const mail="mailto:"+encodeURIComponent(b.email||"")+"?subject="+encodeURIComponent("My figures: Wadland Finance office system")+"&body="+encodeURIComponent(figuresText());
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">Your figures</h2><div class="ref">Yours to keep, whether or not you ring Will.</div></div>${closeBtn}</div>
+  <div class="letter"><div class="lt">${esc(b.name)}: what the office system gives back <small>${ds(today.toISOString())}</small></div>
+  ${stmt("In short","",fig("Time back each year",hy+" hours","About "+plural(Math.round(hy/8),"working day"),"cl",1)+fig("Enquiries a month",String(M.enqMonth),"Each answered the minute it arrives")+fig("Agreements ending a year",String(M.renewMonth*12),"Each with a letter written for you"),3)}
+  ${sheet("Where the time comes from","",["","#Minutes each","#Hours a year"],rows,"Times a month × the minutes each job takes now, × 12.")}
+  <p class="ref">Worked out from the figures in the yellow cells on What it saves${M.edited?", which you have changed":", which are Will's starting guesses until you change them"}. Nothing here is a promise of results.</p></div>
+  <div class="btns noprint" style="margin-top:14px"><button class="btn" type="button" id="yprint">Print it</button><a class="btn o" id="ymail" href="${esc(mail)}">Email it to yourself</a></div>`);
+  $("yprint").onclick=()=>window.print();
+}
 function nextSteps(){
   const hy=hoursYear(), n=STEPS.filter(s=>s.done()).length, jd=jobsDone(), ch=changesMade(), b=S.cfg.biz;
   const ringMe=b.mobile||b.office;
   const mail=(subj,body)=>"mailto:will@wdgvideography.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
   const said=`I've been through the Wadland Finance demo. ${yours()} it would give me back about ${hy} hours a year.`;
-  const callMe=mail("Wadland Finance: please ring me","Hi Will,\n\n"+said+"\n\nPlease ring me on "+ringMe+". Best time to call: \n\n"+b.signoff);
-  const emailWill=mail("Wadland Finance office system","Hi Will,\n\n"+said+"\n\n"+(ch.length?"I've changed: "+ch.map(lc).join(", ")+".\n\n":"")+"\n\n"+b.signoff);
+  const mine=`My figures: about ${M.enqMonth} enquiries and ${M.dealsMonth} deals a month, typical deal ${gbp0(M.dealSize)}.`;
+  const callMe=mail("Wadland Finance: please ring me","Hi Will,\n\n"+said+"\n"+mine+"\n\nPlease ring me on "+ringMe+". Best time to call: \n\n"+b.signoff);
+  const emailWill=mail("Wadland Finance office system","Hi Will,\n\n"+said+"\n"+mine+"\n\n"+(ch.length?"I've changed: "+ch.map(lc).join(", ")+".\n\n":"")+"\n\n"+b.signoff);
   openDoc(`<div class="dtop"><div><h2 id="dtitle">What happens next</h2><div class="ref">From Will at WDG Videography, who built this for you.</div></div>${closeBtn}</div>
   <div class="letter"><div class="lt">Andrew, <small>${ds(today.toISOString())}</small></div>
   <p style="margin-top:0">Thank you for taking the time to look round.</p>
   <p>${yours()}, it gives you back about <b>${hy} hours a year</b>, roughly ${plural(Math.round(hy/8),"working day")}.${jd?` In this demo it has already done or written ${plural(jd,"job")} for you, about ${plural(Math.round(minsDone()),"minute")} of work.`:""}</p>
+  <p>Carrying on as now, those hours still go on typing, chasing and filing, and ${plural(M.renewMonth*12,"agreement")} a year end with no letter unless you remember.</p>
   <p>There's no price on this page because it depends on what you want it to do. We'd work that out together, and talking it through commits you to nothing.</p>
   <p class="sig" style="margin-bottom:0">Will</p><p class="ref" style="margin-top:0">07584 065559 · will@wdgvideography.com</p></div>
-  ${sheet("Talk to Will","",null,`<tr><td class="wrap" style="width:55%">Quickest: ask him to ring you. Your email is written for you, with your number (${esc(ringMe)}) in it.</td><td><a class="btn" id="ncall" href="${esc(callMe)}">Ask Will to ring me</a></td></tr>
-  <tr><td class="wrap">Ring him now.</td><td><a class="btn o" href="tel:+447584065559">07584 065559</a></td></tr>
+  ${sheet("Talk to Will","",null,`<tr><td class="wrap" style="width:55%">Easiest: ask him to ring you when it suits. The email is written for you, with your number (${esc(ringMe)}) and your figures in it. Just add a good time.</td><td><a class="btn" id="ncall" href="${esc(callMe)}">Ask Will to ring me</a></td></tr>
+  <tr><td class="wrap">Or ring him now.</td><td><a class="btn o" href="tel:+447584065559">07584 065559</a></td></tr>
   <tr><td class="wrap">Or email him at will@wdgvideography.com, with your figures already in it.</td><td><a class="btn o" href="${esc(emailWill)}">Email Will</a></td></tr>`)}
-  ${sheet("Setting it up for Wadland Finance","",["Step","What Will does","What you do"],`
+  ${sheet("Setting it up for "+esc(b.name),"",["Step","What Will does","What you do"],`
   <tr><td><span class="done">Done</span></td><td class="wrap">Builds a working example round how a farm finance broker works.</td><td class="wrap">See it working. ${n>=STEPS.length?"You've been through every step.":`You've done ${n} of ${STEPS.length} steps.`}</td></tr>
   <tr><td>1</td><td class="wrap">Sits down with you for an hour to go through how you work now.</td><td class="wrap">Tell him what takes up your time.</td></tr>
   <tr><td>2</td><td class="wrap">Sets it up with your own lenders, products, paperwork and letter wording.</td><td class="wrap">Send him your current forms.</td></tr>
   <tr><td>3</td><td class="wrap">Brings your existing customers and agreements across, so end dates are there from day one.</td><td class="wrap">Nothing. Will does it.</td></tr>
   <tr><td>4</td><td class="wrap">Connects the quote form on your new website and your email, so enquiries, lender replies and paperwork arrive here on their own.</td><td class="wrap">Say yes to the email connection.</td></tr>
   <tr><td>5</td><td class="wrap">Shows you round it on your own deals, and stays on hand while you settle in.</td><td class="wrap">Use it.</td></tr>`)}
-  ${ch.length?sheet("Your version so far",`<button type="button" id="nexp">Download it</button>`,null,ch.map(c=>`<tr><td>${esc(c)}</td></tr>`).join(""),"Kept on this device. Download it and send it with your email, and Will can start from there."):""}
+  ${sheet("Yours to keep","",null,`<tr><td class="wrap" style="width:55%">Your figures on one page, to print or email to yourself.</td><td><button class="btn o" type="button" id="nfig">Your figures</button></td></tr>
+  <tr><td class="wrap">The Quote &amp; return page works on any real deal today. Nothing leaves this device.</td><td><button class="btn o" type="button" data-go="quote">Quote &amp; return</button></td></tr>
+  ${ch.length?`<tr><td class="wrap">What you've changed so far: ${esc(ch.map(lc).join(", "))}. Download it and send it with your email, and Will can start from there.</td><td><button class="btn o" type="button" id="nexp">Download it</button></td></tr>`:""}`)}
 `);
   const e=$("nexp"); if(e) e.onclick=exportData;
+  $("nfig").onclick=yourFigures;
 }
 
-let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+/* Longer messages stay up long enough to read. */
+let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(5000,2600+Math.max(0,m.length-60)*35))}
 $("reset").onclick=()=>{S=migrate(seed());M=DEF_M();S.mins=M;save();route="today";closeDoc();render();toast("Demonstration restarted")};
 render();
 })();
