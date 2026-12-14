@@ -127,6 +127,14 @@ label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
 .email{border:1px solid var(--rule);padding:14px 16px;margin-top:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.55}
 .att{display:inline-block;border:1px solid var(--rule);background:#fcfaf6;padding:4px 10px;font-size:12px;margin-top:8px}
 @media print{body>*:not(.doc){display:none!important}.doc{position:static!important;transform:none!important;width:auto!important}.paper{box-shadow:none!important;padding:0!important}.paper .btns,.close,.noprint{display:none!important}}
+.mini{padding:2px 9px!important;font-size:12px!important}
+.del2{background:var(--neg)!important;border-color:var(--neg)!important;color:#fff!important}
+td input.t,td select.t{text-align:left;width:100%;min-width:9rem}
+td textarea.tpl{width:100%;min-height:9rem;border:1px solid var(--input-bd);background:var(--input);color:var(--ink);font:inherit;padding:8px;line-height:1.5;border-radius:2px}
+.ph{font-size:12px;color:var(--ink2);padding:8px 10px;background:#fcfaf6;border-bottom:1px solid var(--grid)}
+.ph code{background:#f3ebe1;padding:1px 5px;border-radius:2px;font-size:11.5px}
+tr[data-diary],tr[data-ag],tr[data-rec],tr[data-cmp]{cursor:pointer}
+tr[data-diary]:hover>td,tr[data-ag]:hover>td,tr[data-rec]:hover>td,tr[data-cmp]:hover>td{background:var(--hover)}
 .foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:11.5px;color:var(--ink2)}
 
 @keyframes lay{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -151,7 +159,7 @@ label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
 <header class="lh">
   <div class="lh-in">
     <div class="logo"><img src="https://wadland-finance.vercel.app/assets/img/logo.png" alt="Wadland Finance" onerror="this.outerHTML='<div class=&quot;wm&quot;>Wadland Finance<small>Your rural finance specialist</small></div>'"></div>
-    <div class="addr">A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS<br>Authorised and regulated by the Financial Conduct Authority · FRN 595373</div>
+    <div class="addr" id="addr">A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS<br>Authorised and regulated by the Financial Conduct Authority · FRN 595373</div>
   </div>
   <nav class="idx" id="idx" aria-label="Sections"></nav>
 </header>
@@ -160,7 +168,7 @@ label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
   <div class="guide" id="guide"></div>
   <div class="note" role="note"><span>Demonstration copy. Customers, lenders' decisions and figures are samples, and nothing is actually sent. Changes stay on this device.</span><button type="button" id="reset">Start the demonstration again</button></div>
   <div id="view"></div>
-  <div class="foot">Wadland Finance is a trading style of A.J. Wadland Ltd, a credit broker, not a lender. Office system prepared for A.J. Wadland Ltd by WDG Videography, Cheltenham.</div>
+  <div class="foot" id="foot">Wadland Finance is a trading style of A.J. Wadland Ltd, a credit broker, not a lender. Office system prepared for A.J. Wadland Ltd by WDG Videography, Cheltenham.</div>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -170,11 +178,27 @@ label.f{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
 <script>
 (function(){
 "use strict";
-const KEY="wadland-demo-v5";
+const KEY="wadland-demo-v6";
 const STAGES=["Proposal received","With lender","Approved","Documents signed","Paid out"];
-const LENDERS=["Aldermore","BNP Paribas","Close Asset Finance","Northridge Finance","Santander"];
-const PRODUCTS=["Hire purchase","Finance lease","Business loan"];
-const DOCS=["Identity and address verified","Initial disclosure document issued","Demands and needs recorded","Last two years' accounts received","Supplier's invoice received","Proposal form signed","Finance agreement signed (e-sign)","Supplier paid by lender"];
+let LENDERS=["Aldermore","BNP Paribas","Close Asset Finance","Northridge Finance","Santander"];
+let PRODUCTS=["Hire purchase","Finance lease","Business loan"];
+let DOCS=["Identity and address verified","Initial disclosure document issued","Demands and needs recorded","Last two years' accounts received","Supplier's invoice received","Proposal form signed","Finance agreement signed (e-sign)","Supplier paid by lender"];
+const DEF_TPL={
+ reply:"Dear {first},\n\nThank you for your enquiry about finance for the {goods}. I'll ring you today to talk it through.\n\nTo get things moving, it helps to have:\n- the supplier's quote or invoice\n- your last two years' accounts\n\nYou can reply to this email with photos of them.",
+ docs:"Dear {first},\n\nTo get your finance for the {goods} to the lender, I just need:\n\n{list}\n\nReply to this email with photos, or use the upload link below.",
+ chase:"Good morning,\n\nPlease could you let me have a decision on the above proposal, sent to you on {sent}.\n\nGoods: {goods}\nAmount of credit: {amount} over {term} months\n\n{notes}",
+ renew:"Dear {customer},\n\nYour agreement with {lender} for the {goods} finishes on {ends}.\n\nIf you're thinking of replacing it, I can have figures ready before you go to the dealer, so you know where you stand when you're talking price.\n\nGive me a ring when suits.",
+ quoteIntro:"Thank you for asking me to look at finance for the {goods}. Here are the figures we talked about.",
+ quoteClose:"If you're happy, I'll put it to the lender and come back to you, usually within a couple of days, or 48 hours for dairy stock."
+};
+const DEF_CFG=()=>({
+ biz:{name:"Wadland Finance",company:"A.J. Wadland Ltd",addr:"Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS",office:"01242 890524",mobile:"07825 152306",email:"andrew.wadland@btconnect.com",frn:"595373",signoff:"Andrew Wadland",greeting:"Kind regards"},
+ lenders:[{name:"Aldermore",comm:2,contact:"Broker team"},{name:"BNP Paribas",comm:2,contact:"Agriculture desk"},{name:"Close Asset Finance",comm:2,contact:"New business team"},{name:"Northridge Finance",comm:2,contact:"Payouts"},{name:"Santander",comm:2,contact:"Consumer finance"}],
+ products:["Hire purchase","Finance lease","Business loan"],
+ docs:DOCS.slice(),
+ costs:[{l:"Office",a:850},{l:"Vehicle and fuel",a:420},{l:"Telephone and broadband",a:65},{l:"Professional indemnity insurance",a:110},{l:"Software and e-signing",a:60},{l:"Sundries",a:120}],
+ tpl:Object.assign({},DEF_TPL)
+});
 const day=864e5, today=new Date(); today.setHours(9,0,0,0);
 const d=o=>new Date(today.getTime()+o*day).toISOString();
 
@@ -205,10 +229,10 @@ function seed(){
       {at:d(4),time:"15:30",t:"Accountant for Dene Valley",s:"Collect three years' accounts"}
     ],
     agreements:[
-      {client:"Manor Farm (J & R Ellis)",goods:"Tractor, 2022",lender:"Aldermore",ends:d(62)},
-      {client:"Brook End Farm",goods:"Mixer wagon",lender:"Northridge Finance",ends:d(88)},
-      {client:"Upper Barn Farm",goods:"ATV and trailer",lender:"Santander",ends:d(140)},
-      {client:"Coldharbour Contracting",goods:"Hedge cutter",lender:"Close Asset Finance",ends:d(175)}
+      {id:"A1",client:"Manor Farm (J & R Ellis)",goods:"Tractor, 2022",lender:"Aldermore",ends:d(62)},
+      {id:"A2",client:"Brook End Farm",goods:"Mixer wagon",lender:"Northridge Finance",ends:d(88)},
+      {id:"A3",client:"Upper Barn Farm",goods:"ATV and trailer",lender:"Santander",ends:d(140)},
+      {id:"A4",client:"Coldharbour Contracting",goods:"Hedge cutter",lender:"Close Asset Finance",ends:d(175)}
     ],
     received:[
       {deal:"WF/2599",client:"Manor Farm (J & R Ellis)",lender:"Aldermore",amt:1220,at:d(-12)},
@@ -217,6 +241,7 @@ function seed(){
       {deal:"WF/2581",client:"Ashwell Farm",lender:"Santander",amt:1640,at:d(-49)}
     ],
     complaints:[],
+    cfg:DEF_CFG(),
     emails:[
       {id:"M1",from:"Close Asset Finance, new business team",at:d(0),subj:"Credit approval: Brook End Farm, your ref WF/2611",body:"Good morning Andrew,\n\nWe are pleased to approve the above proposal for £68,400 over 48 months at 6.9%.\n\nConditions: confirmation of herd numbers on delivery and the auction invoice before payout.\n\nKind regards\nNew Business",att:"",did:"This is an approval for WF/2611. Mark the deal as approved and put the two conditions on the file.",status:"suggest",act:"approve:WF/2611"},
       {id:"M2",from:"Tom Hadley, Brook End Farm",at:d(0),subj:"Re: a few things I need",body:"Morning Andrew,\n\nAccounts attached as asked. Ring me if you need anything else.\n\nTom",att:"Brook End accounts 2024-25.pdf",did:"Saved the accounts to WF/2611 and ticked \u2018Last two years\u2019 accounts received\u2019.",status:"done"},
@@ -231,8 +256,13 @@ function seed(){
   };
 }
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.deals) S=seed();
+if(!S||!S.deals||!S.cfg) S=seed();
+function syncCfg(){LENDERS=S.cfg.lenders.map(l=>l.name);PRODUCTS=S.cfg.products;DOCS=S.cfg.docs;S.deals.forEach(x=>{while(x.docs.length<DOCS.length)x.docs.push(null);if(x.docs.length>DOCS.length)x.docs.length=DOCS.length;});
+  const b=S.cfg.biz;document.getElementById("addr").innerHTML=esc(b.company)+" · "+esc(b.addr)+"<br>Authorised and regulated by the Financial Conduct Authority · FRN "+esc(b.frn);
+  document.getElementById("foot").textContent=b.name+" is a trading style of "+b.company+", a credit broker, not a lender. Office system prepared for "+b.company+" by WDG Videography, Cheltenham.";}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fill=(t,v)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+const office=()=>{const b=S.cfg.biz;return "\n\n"+b.greeting+"\n\n"+b.signoff+"\n"+b.name+"\n"+b.office+(b.mobile?" · "+b.mobile:"");};
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gbp=n=>(n<0?"-":"")+"£"+Math.abs(n).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -252,7 +282,7 @@ function sheet(title,btn,head,rows,foot,note){
 }
 const title=(h,p,right)=>`<div class="ttl"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${right||""}</div>`;
 
-const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["save","What it saves"]];
+const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["set","Settings"],["save","What it saves"]];
 let route="today";
 function idx(){
   const n={enq:S.enquiries.length,comp:missing().length,inbox:S.emails.filter(m=>m.status==="suggest").length};
@@ -265,6 +295,10 @@ document.addEventListener("click",e=>{
   const q=e.target.closest("[data-enq]"); if(q){openEnq(q.dataset.enq);return;}
   const j=e.target.closest("[data-job]"); if(j){openJob(j.dataset.job);return;}
   if(e.target.closest("[data-apply]")) return;
+  const di=e.target.closest("[data-diary]"); if(di){editDiary(+di.dataset.diary);return;}
+  const ag=e.target.closest("[data-ag]"); if(ag){editAg(ag.dataset.ag);return;}
+  const rc=e.target.closest("[data-rec]"); if(rc){editRec(+rc.dataset.rec);return;}
+  const cm=e.target.closest("[data-cmp]"); if(cm&&!e.target.closest("[data-close]")){editCmp(+cm.dataset.cmp);return;}
   const ml=e.target.closest("[data-mail]"); if(ml){openMail(ml.dataset.mail);return;}
 });
 
@@ -287,14 +321,14 @@ function vToday(){
   sheet("Done for you since you last looked","",["Job","Customer","Status",""],`<tr><td class="wrap">Read ${S.emails.length} emails: filed ${S.emails.filter(m=>m.status!=="suggest").length}, ${S.emails.filter(m=>m.status==="suggest").length} need your OK</td><td>Your inbox</td><td>${S.emails.some(m=>m.status==="suggest")?`<span class="miss">Waiting for you</span>`:`<span class="done">All filed</span>`}</td><td><button class="btn" style="padding:3px 10px;font-size:12px" type="button" data-go="inbox">Open inbox</button></td></tr>`+jobs().map(j=>`<tr><td class="wrap">${j.what}</td><td>${esc(j.who)}</td><td>${j.sent?`<span class="done">${j.auto?"Sent automatically":"Sent"} ${ds(j.sent)}</span>`:`<span class="miss">Drafted, ready to send</span>`}</td><td><button class="btn ${j.sent?"o":""}" style="padding:3px 10px;font-size:12px" type="button" data-job="${j.key}">${j.sent?"View":"Review and send"}</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nothing waiting.</td></tr>`,"The system writes these from what's on file. You check the wording and press send. In the full system they go by email from your own address.")+
   sheet("Position at "+ds(today.toISOString()),"",["Item","#Number","#Value"],summary)+
   sheet("Action list","",["Ref","Customer","Action","Received / due"],actions||`<tr><td colspan="4" class="muted">Nothing outstanding.</td></tr>`,"Click a line to open the enquiry or the deal file.")+
-  `<div class="cols"><div>${sheet("Diary for today",`<button type="button" data-go="diary">Full week</button>`,["Time","Appointment","Notes"],tdy.map(e=>`<tr><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments.</td></tr>`)}</div>
-  <div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join(""),"Worth a call: these customers will be replacing kit.")}</div></div>`;
+  `<div class="cols"><div>${sheet("Diary for today",`<button type="button" data-go="diary">Full week</button>`,["Time","Appointment","Notes"],tdy.map(e=>`<tr data-diary="${S.diary.indexOf(e)}"><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments.</td></tr>`)}</div>
+  <div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join(""),"Worth a call: these customers will be replacing kit.")}</div></div>`;
 }
 
 function vDiary(){
   const rows=[...Array(7)].map((_,i)=>{const dd=new Date(today.getTime()+i*day);const E=S.diary.filter(e=>new Date(e.at).toDateString()===dd.toDateString());
-    return `<tr class="sec"><td colspan="3">${dl(dd.toISOString())}</td></tr>`+(E.map(e=>`<tr><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments</td></tr>`);}).join("");
-  return title("Diary","Farm visits, lender calls and markets for the next seven days.")+sheet("Diary","",["Time","Appointment","Notes"],rows);
+    return `<tr class="sec"><td colspan="3">${dl(dd.toISOString())}</td></tr>`+(E.map(e=>`<tr data-diary="${S.diary.indexOf(e)}"><td>${esc(e.time)}</td><td>${esc(e.t)}</td><td class="wrap">${esc(e.s)}</td></tr>`).join("")||`<tr><td colspan="3" class="muted">No appointments</td></tr>`);}).join("");
+  return title("Diary","Farm visits, lender calls and markets for the next seven days. Click any appointment to change it.",`<button class="btn" type="button" id="dadd">Add an appointment</button>`)+sheet("Diary","",["Time","Appointment","Notes"],rows);
 }
 
 function vDeals(){
@@ -377,11 +411,11 @@ function quoteLetter(){
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Quotation for ${esc(C.who)}</h2><div class="ref">Written by the system from your quote. Print it, or send it by email.</div></div>${closeBtn}</div>
   <div class="letter"><div class="lt">Wadland Finance <small>A.J. Wadland Ltd · Nutbeam House, Duntisbourne Leer, Cirencester GL7 7AS · 01242 890524</small></div>
   <p>${ds(today.toISOString())}</p><p>Dear ${esc(first(C.contact))},</p>
-  <p>Thank you for asking me to look at finance for the ${esc(C.goods.toLowerCase())}. Here are the figures we talked about.</p>
+  <p>${esc(fill(S.cfg.tpl.quoteIntro,{goods:C.goods.toLowerCase(),first:first(C.contact),customer:C.who}))}</p>
   ${sheet("Your quotation","",null,`<tr><td style="width:55%">Product</td><td>${esc(C.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(C.price)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(q.dep)}</td></tr><tr><td>Amount of credit</td><td class="n">${gbp(q.a)}</td></tr><tr class="tot"><td>${q.n} payments, ${esc(C.profile.toLowerCase())}</td><td class="n">${gbp(q.p)} each</td></tr>${q.bal?`<tr><td>Final balloon payment</td><td class="n">${gbp(q.bal)}</td></tr>`:""}<tr><td>Total amount payable</td><td class="n">${gbp(q.total)}</td></tr>`)}
   ${sheet("What it does for the farm","",null,`<tr><td style="width:55%">Brings in or saves a year</td><td class="n">${gbp0(q.ben)}</td></tr><tr><td>Finance payments a year</td><td class="n">${gbp0(q.yr)}</td></tr><tr class="tot"><td>Better off each year</td><td class="n">${gbp0(q.net)}</td></tr>`,"Worked out from the figures you gave me. Your actual results may differ.")}
-  <p>If you're happy, I'll put it to the lender and come back to you, usually within a couple of days, or 48 hours for dairy stock.</p>
-  <p>Kind regards</p><p>Andrew Wadland</p>
+  <p>${esc(fill(S.cfg.tpl.quoteClose,{goods:C.goods.toLowerCase(),first:first(C.contact),customer:C.who}))}</p>
+  <p>${esc(S.cfg.biz.greeting)}</p><p>${esc(S.cfg.biz.signoff)}</p>
   <p class="ref">Illustrative quotation, subject to status and the lender's approval. Wadland Finance is a trading style of A.J. Wadland Ltd, authorised and regulated by the Financial Conduct Authority (FRN 595373). We are a credit broker, not a lender, and may receive commission from the lender.</p></div>
   <div class="btns" style="margin-top:14px"><button class="btn" type="button" id="qsend">Email it to ${esc(first(C.contact))}</button><button class="btn o" type="button" id="qprint">Print</button></div>`);
   $("qprint").onclick=()=>window.print();
@@ -417,42 +451,41 @@ function vCust(){
   S.agreements.forEach(a=>{(F[a.client]=F[a.client]||{n:a.client,c:"",p:"",D:[],A:[]}).A.push(a)});
   const rows=Object.values(F).sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<tr class="sec"><td colspan="5">${esc(f.n)}${f.c?` · ${esc(f.c)} · ${esc(f.p)}`:""}</td></tr>`+
     f.D.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.goods)}</td><td>${esc(x.lender)}</td><td>${x.stage}</td><td class="n">${gbp0(adv(x))}</td></tr>`).join("")+
-    f.A.map(a=>`<tr><td class="muted">Existing</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>Ends ${ds(a.ends)}</td><td class="n"></td></tr>`).join("")).join("");
-  return title("Customers","Everything financed for each customer, and agreements coming to an end.")+sheet("Customer ledger","",["Ref","Goods","Lender","Status","#Advance"],rows);
+    f.A.map(a=>`<tr data-ag="${a.id}"><td class="muted">Existing</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>Ends ${ds(a.ends)}</td><td class="n"></td></tr>`).join("")).join("");
+  return title("Customers","Everything financed for each customer, and agreements coming to an end. Click a line to change it.",`<button class="btn" type="button" id="agadd">Add an existing agreement</button>`)+sheet("Customer ledger","",["Ref","Goods","Lender","Status","#Advance"],rows);
 }
 
 function vComm(){
   const L=live(), due=L.reduce((a,x)=>a+x.comm,0), rec=S.received.reduce((a,r)=>a+r.amt,0);
   const r1=L.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${esc(x.lender)}</td><td>${x.stage}</td><td class="n">${gbp(adv(x))}</td><td class="n">${gbp(x.comm)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(L.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp(due)}</td></tr>`;
-  const r2=S.received.map(r=>`<tr><td>${ds(r.at)}</td><td>${r.deal}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n pos">${gbp(r.amt)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr>`;
+  const r2=S.received.map((r,i)=>`<tr data-rec="${i}"><td>${ds(r.at)}</td><td>${r.deal}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n pos">${gbp(r.amt)}</td></tr>`).join("")+`<tr class="tot"><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr>`;
   const byL=LENDERS.map(l=>{const D=S.deals.filter(x=>x.lender===l);return D.length?`<tr><td>${l}</td><td class="n">${D.length}</td><td class="n">${gbp0(D.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp0(D.reduce((a,x)=>a+x.comm,0))}</td></tr>`:""}).join("");
   return title("Commission","What each lender owes, and what has been received.")+
   sheet("A. Commission due",`<button type="button" id="csv">Download for the accountant</button>`,["Ref","Customer","Lender","Stage","#Advance","#Commission"],r1,"","Added when a deal is opened. Moves to B when the lender pays.")+
-  sheet("B. Commission received","",["Date","Ref","Customer","Lender","#Amount"],r2)+
+  sheet("B. Commission received",`<button type="button" id="recadd">Add a payment</button>`,["Date","Ref","Customer","Lender","#Amount"],r2)+
   sheet("C. Business placed by lender","",["Lender","#Deals","#Advances","#Commission"],byL);
 }
 
-let A={office:850,car:420,phone:65,pi:110,software:60,other:120};
 function vAcc(){
   const rec=S.received.filter(r=>today-new Date(r.at)<31*day).reduce((a,r)=>a+r.amt,0);
   const exp=live().filter(x=>x.stage==="Approved"||x.stage==="Documents signed").reduce((a,x)=>a+x.comm,0);
-  const lab={office:"Office",car:"Vehicle and fuel",phone:"Telephone and broadband",pi:"Professional indemnity insurance",software:"Software and e-signing",other:"Sundries"};
-  const costs=Object.values(A).reduce((a,v)=>a+(+v||0),0), p=rec-costs;
+  const CO=S.cfg.costs, costs=CO.reduce((a,c)=>a+(+c.a||0),0), p=rec-costs;
   const rows=`<tr class="sec"><td colspan="3">Income</td></tr>
   <tr><td>Commission received, last 30 days</td><td class="n pos">${gbp(rec)}</td><td class="why">Paid by lenders on completed deals.</td></tr>
   <tr><td>Commission expected</td><td class="n">${gbp(exp)}</td><td class="why">Approved and signed deals, not yet paid.</td></tr>
   <tr class="sec"><td colspan="3">Running costs per month</td></tr>
-  ${Object.keys(A).map(k=>`<tr><td>${lab[k]}</td><td class="inp n"><input data-k="${k}" inputmode="numeric" value="${A[k]}" aria-label="${lab[k]}"></td><td class="why">Type your own figure.</td></tr>`).join("")}
+  ${CO.map((c,i)=>`<tr><td class="inp"><input class="t" data-cl="${i}" value="${esc(c.l)}" aria-label="Cost name"></td><td class="inp n"><input data-ca="${i}" inputmode="numeric" value="${c.a}" aria-label="Amount"></td><td><button class="btn o mini" type="button" data-cdel="${i}">Remove</button></td></tr>`).join("")}
+  <tr><td colspan="3"><button class="btn o mini" type="button" id="cadd">Add a cost</button></td></tr>
   <tr class="tot"><td>Total running costs</td><td class="n">${gbp(costs)}</td><td></td></tr>
   <tr class="tot"><td>Profit after running costs</td><td class="n ${p<0?"neg":"pos"}">${gbp(p)}</td><td class="why">Income received less running costs.</td></tr>`;
-  return title("Accounts","In and out for the month, ready for the accountant.")+sheet("Profit and loss · last 30 days","",["","#£",""],rows,"Yellow cells can be changed. Totals update when you leave the cell.");
+  return title("Accounts","In and out for the month, ready for the accountant.")+sheet("Profit and loss · last 30 days","",["","#£",""],rows,"Change any yellow cell, rename costs, add or remove them.");
 }
 
 function vComp(){
   const L=live();
   const yes=(x,i)=>x.docs[i]?`<span class="done">${ds(x.docs[i])}</span>`:`<span class="miss">Missing</span>`;
   const r1=L.map(x=>`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td>${yes(x,0)}</td><td>${yes(x,1)}</td><td>${yes(x,2)}</td><td>${esc(x.product)}</td></tr>`).join("");
-  const r2=S.complaints.map((c,i)=>`<tr><td>${ds(c.at)}</td><td>${esc(c.who)}</td><td class="wrap">${esc(c.what)}</td><td>${ds(new Date(new Date(c.at).getTime()+56*day).toISOString())}</td><td>${c.closed?"Resolved":`<button class="btn o" style="padding:2px 8px;font-size:12px" type="button" data-close="${i}">Mark resolved</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="muted">No complaints recorded.</td></tr>`;
+  const r2=S.complaints.map((c,i)=>`<tr data-cmp="${i}"><td>${ds(c.at)}</td><td>${esc(c.who)}</td><td class="wrap">${esc(c.what)}</td><td>${ds(new Date(new Date(c.at).getTime()+56*day).toISOString())}</td><td>${c.closed?"Resolved":`<button class="btn o" style="padding:2px 8px;font-size:12px" type="button" data-close="${i}">Mark resolved</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="muted">No complaints recorded.</td></tr>`;
   const r3=S.deals.flatMap(x=>x.log.map(l=>({...l,id:x.id,c:x.client}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12).map(l=>`<tr><td>${ds(l.at)}</td><td>${l.id}</td><td>${esc(l.c)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join("");
   return title("Compliance","Kept as you go, so the file is ready if the FCA asks.")+
   sheet("Pre-contract checks on live deals","",["Ref","Customer","ID verified","Disclosure issued","Demands and needs","Product"],r1,"A date shows when the check was done.")+
@@ -461,8 +494,9 @@ function vComp(){
 }
 
 function render(){
+  syncCfg();
   idx();
-  $("view").innerHTML=({today:vToday,inbox:vInbox,diary:vDiary,deals:vDeals,enq:vEnq,quote:vQuote,cust:vCust,comm:vComm,acc:vAcc,comp:vComp,save:vSave})[route]();
+  $("view").innerHTML=({set:vSet,today:vToday,inbox:vInbox,diary:vDiary,deals:vDeals,enq:vEnq,quote:vQuote,cust:vCust,comm:vComm,acc:vAcc,comp:vComp,save:vSave})[route]();
   guide();
   if(route==="save"&&!S.tour.saves){S.tour.saves=true;save();guide();}
   if(route==="save") document.querySelectorAll("[data-m]").forEach(el=>el.onchange=e=>{M[e.target.dataset.m]=+e.target.value.replace(/[^\d.]/g,"")||0;render()});
@@ -479,7 +513,17 @@ function render(){
     $("qletter").onclick=quoteLetter;
     $("q2d").onclick=()=>newDeal({client:C.who,contact:C.contact,goods:C.goods,price:C.price,dep:Math.round(C.price*C.dep/100),term:C.term,rate:C.rate,product:C.product,fromQuote:true});
   }
-  if(route==="acc") document.querySelectorAll("[data-k]").forEach(el=>el.onchange=e=>{A[e.target.dataset.k]=+e.target.value.replace(/[^\d.]/g,"")||0;render()});
+  if(route==="acc"){
+    const CO=S.cfg.costs, num=v=>+String(v).replace(/[^\d.]/g,"")||0;
+    document.querySelectorAll("[data-cl]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.cl].l=e.target.value;save();render()});
+    document.querySelectorAll("[data-ca]").forEach(el=>el.onchange=e=>{CO[+e.target.dataset.ca].a=num(e.target.value);save();render()});
+    document.querySelectorAll("[data-cdel]").forEach(el=>el.onclick=()=>{CO.splice(+el.dataset.cdel,1);save();render()});
+    $("cadd").onclick=()=>{CO.push({l:"New cost",a:0});save();render()};
+  }
+  if(route==="set") bindSettings();
+  if(route==="diary") $("dadd").onclick=()=>editDiary(-1);
+  if(route==="cust") $("agadd").onclick=()=>editAg(null);
+  if(route==="comm") $("recadd").onclick=()=>editRec(-1);
   if(route==="comm") $("csv").onclick=csv;
   if(route==="comp"){ $("addComp").onclick=addComplaint; document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{S.complaints[+b.dataset.close].closed=true;save();render();toast("Complaint marked as resolved")}); }
 }
@@ -495,7 +539,7 @@ function openDeal(id){
   const due=n=>ds(new Date(today.getFullYear(),today.getMonth()+n,1).toISOString());
   const sched=[1,2,3].map(n=>`<tr><td>${n}</td><td>${due(n)}</td><td class="n">${gbp(m)}</td></tr>`).join("")+`<tr><td class="muted">4 to ${x.term-1}</td><td class="muted">Monthly</td><td class="n muted">${gbp(m)} each</td></tr><tr><td>${x.term}</td><td>${due(x.term)}</td><td class="n">${gbp(m)}</td></tr><tr class="tot"><td colspan="2">Total of repayments</td><td class="n">${gbp(m*x.term)}</td></tr>`;
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Deal file ${x.id}</h2><div class="ref">${esc(x.client)} · ${esc(x.product)} · Status: <b>${x.stage}</b></div></div>${closeBtn}</div>
-  <div class="btns" style="margin-top:14px">${si<STAGES.length-1?`<button class="btn" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}<a class="btn o" href="tel:${esc(x.phone.replace(/\s/g,""))}">Telephone ${esc(x.contact)}</a>${x.stage==="Proposal received"?`<button class="btn o" type="button" data-job="prop:${x.id}">Prepare proposal for ${esc(x.lender)}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${x.id}">Ask ${esc(x.contact.split(" ")[0])} for missing paperwork</button>`:""}<button class="btn o" type="button" id="esign">Issue agreement for e-signature</button></div>
+  <div class="btns" style="margin-top:14px">${si<STAGES.length-1?`<button class="btn" type="button" id="adv">Mark as: ${STAGES[si+1]}</button>`:""}<a class="btn o" href="tel:${esc(x.phone.replace(/\s/g,""))}">Telephone ${esc(x.contact)}</a>${x.stage==="Proposal received"?`<button class="btn o" type="button" data-job="prop:${x.id}">Prepare proposal for ${esc(x.lender)}</button>`:""}${DOCS.some((n,i)=>!x.docs[i]&&i<5)?`<button class="btn o" type="button" data-job="docs:${x.id}">Ask ${esc(x.contact.split(" ")[0])} for missing paperwork</button>`:""}<button class="btn o" type="button" id="esign">Issue agreement for e-signature</button><button class="btn o" type="button" id="dedit">Edit details</button></div>
   ${sheet("1. Customer","",null,`<tr><td style="width:40%">Business</td><td>${esc(x.client)}</td></tr><tr><td>Contact</td><td>${esc(x.contact)}</td></tr><tr><td>Telephone</td><td>${esc(x.phone)}</td></tr>`)}
   ${sheet("2. Goods and supplier","",null,`<tr><td style="width:40%">Description</td><td class="wrap">${esc(x.goods)}</td></tr><tr><td>Supplier</td><td>${esc(x.supplier)}</td></tr>`)}
   ${sheet("3. Finance","",null,`<tr><td style="width:40%">Lender</td><td>${esc(x.lender)}${x.lref?` · ref ${esc(x.lref)}`:""}</td></tr><tr><td>Product</td><td>${esc(x.product)}</td></tr><tr><td>Cash price</td><td class="n">${gbp(x.price)}</td></tr><tr><td>Deposit</td><td class="n">${gbp(x.dep)}</td></tr><tr class="tot"><td>Amount of credit</td><td class="n">${gbp(a)}</td></tr><tr><td>Term</td><td class="n">${x.term} months</td></tr><tr><td>Rate</td><td class="n">${x.rate}%</td></tr><tr><td>Commission payable to Wadland Finance</td><td class="n pos">${gbp(x.comm)}</td></tr>`)}
@@ -504,6 +548,7 @@ function openDeal(id){
   ${x.notes?sheet("6. Notes","",null,`<tr><td class="wrap">${esc(x.notes)}</td></tr>`):""}
   ${sheet("7. File history","",["Date","Entry"],x.log.slice().reverse().map(l=>`<tr><td>${ds(l.at)}</td><td class="wrap">${esc(l.t)}</td></tr>`).join(""))}`);
   const b=$("adv"); if(b) b.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Status changed to "+x.stage});if(x.stage==="Paid out"){S.did.commission++;S.tour.paid=true;S.received.unshift({deal:x.id,client:x.client,lender:x.lender,amt:x.comm,at:new Date().toISOString()});x.docs=x.docs.map(v=>v||new Date().toISOString())}save();render();openDeal(id);toast(x.stage==="Paid out"?"Paid out. "+gbp0(x.comm)+" commission entered in Commission and Accounts for you.":"Status changed to "+x.stage)};
+  $("dedit").onclick=()=>editDeal(x.id);
   $("esign").onclick=()=>{x.log.push({at:new Date().toISOString(),t:"Agreement issued to "+x.contact+" for e-signature"});save();openDeal(id);toast("Agreement issued (demonstration: nothing was sent)")};
   $("paper").querySelectorAll("input[data-i]").forEach(c=>c.onchange=e=>{const i=+e.target.dataset.i;x.docs[i]=e.target.checked?new Date().toISOString():null;x.log.push({at:new Date().toISOString(),t:DOCS[i]+(e.target.checked?": done":": un-ticked")});save();render();openDeal(id)});
 }
@@ -513,7 +558,8 @@ function openEnq(id){
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Enquiry ${q.id}</h2><div class="ref">${esc(q.farm)} · received ${ds(q.at)} · ${esc(q.src)}</div></div>${closeBtn}</div>
   ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td>${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>`)}
   <p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(q.name.split(" ")[0])} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${q.id}">Read the reply</button></span></p>
-  <div class="btns" style="margin-top:16px"><button class="btn" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><a class="btn o" href="tel:${esc(q.phone.replace(/\s/g,""))}">Telephone ${esc(q.phone)}</a></div>`);
+  <div class="btns" style="margin-top:16px"><button class="btn" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><button class="btn o" type="button" id="eedit">Edit</button><a class="btn o" href="tel:${esc(q.phone.replace(/\s/g,""))}">Telephone ${esc(q.phone)}</a></div>`);
+  $("eedit").onclick=()=>editEnq(q.id);
   $("eq").onclick=()=>{Object.assign(C,{who:q.farm,contact:q.name,goods:q.goods,price:q.amount,cat:q.cat||guessCat(q.goods)});closeDoc();go("quote");};
   $("conv").onclick=()=>{S.enquiries=S.enquiries.filter(z=>z.id!==id);save();render();newDeal({client:q.farm,contact:q.name,phone:q.phone,goods:q.goods,price:q.amount,dep:Math.round(q.amount*.1),fromEnq:true});};
 }
@@ -532,7 +578,7 @@ function newDeal(p){
   </form>`);
   $("nd").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
     const n=Math.max(2600,...S.deals.map(x=>+x.id.split("/")[1]||0))+1, num=v=>+String(v).replace(/[^\d.]/g,"")||0, price=num(f.price), dep=num(f.dep);
-    const x={id:"WF/"+n,client:f.client,contact:f.contact,phone:f.phone||"",goods:f.goods,supplier:f.supplier||"To be confirmed",product:f.product,price,dep,term:+f.term,lender:f.lender,lref:"",rate:num(f.rate),comm:Math.round(Math.max(0,price-dep)*.02),stage:"Proposal received",docs:DOCS.map(()=>null),notes:"",log:[{at:new Date().toISOString(),t:"Deal opened"}]};
+    const x={id:"WF/"+n,client:f.client,contact:f.contact,phone:f.phone||"",goods:f.goods,supplier:f.supplier||"To be confirmed",product:f.product,price,dep,term:+f.term,lender:f.lender,lref:"",rate:num(f.rate),comm:Math.round(Math.max(0,price-dep)*((S.cfg.lenders.find(l=>l.name===f.lender)||{comm:2}).comm/100)),stage:"Proposal received",docs:DOCS.map(()=>null),notes:"",log:[{at:new Date().toISOString(),t:"Deal opened"}]};
     if(p.fromEnq) S.tour.deal=true; if(p.fromQuote) S.did.quote++;
     S.deals.unshift(x);save();route="deals";render();openDeal(x.id);toast("Deal "+x.id+" saved"+(p.fromEnq?". Nothing was typed twice.":""));};
 }
@@ -550,7 +596,6 @@ function csv(){
 }
 
 /* ---------- jobs the system does for him ---------- */
-const OFFICE="Andrew Wadland\nWadland Finance\n01242 890524 · 07825 152306";
 const first=n=>String(n).split(" ")[0];
 function missingAll(x){return DOCS.filter((n,i)=>!x.docs[i]&&i<5);}
 function jobs(){
@@ -558,17 +603,17 @@ function jobs(){
   S.enquiries.forEach(q=>J.push({key:"reply:"+q.id,what:"Acknowledged the website enquiry ("+q.id+") and asked for the supplier's quote",who:q.farm,sent:S.sent["reply:"+q.id]||q.at,auto:true}));
   live().filter(x=>x.stage==="With lender").forEach(x=>J.push({key:"chase:"+x.id,what:"Chaser to "+esc(x.lender)+" for a decision on "+x.id,who:x.client,sent:S.sent["chase:"+x.id]}));
   live().filter(x=>(x.stage==="Proposal received"||x.stage==="With lender")&&missingAll(x).length).forEach(x=>J.push({key:"docs:"+x.id,what:"Request to the customer for "+missingAll(x).length+" missing item"+(missingAll(x).length>1?"s":"")+" on "+x.id,who:x.client,sent:S.sent["docs:"+x.id]}));
-  S.agreements.filter(a=>new Date(a.ends)-today<100*day).forEach((a,i)=>J.push({key:"renew:"+i,what:"Letter about the "+esc(a.goods.toLowerCase())+" agreement ending "+ds(a.ends),who:a.client,sent:S.sent["renew:"+i]}));
+  S.agreements.filter(a=>new Date(a.ends)-today<100*day).forEach(a=>J.push({key:"renew:"+a.id,what:"Letter about the "+esc(a.goods.toLowerCase())+" agreement ending "+ds(a.ends),who:a.client,sent:S.sent["renew:"+a.id]}));
   return J.sort((a,b)=>(!!a.sent)-(!!b.sent));
 }
 function letterFor(key){
-  const [k,id]=key.split(":");
-  if(k==="reply"){const q=S.enquiries.find(z=>z.id===id)||{name:"",farm:"",goods:""};return {kind:"reply",to:q.name+", "+q.farm,subj:"Your finance enquiry: "+q.goods,body:`Dear ${first(q.name)},\n\nThank you for your enquiry about finance for the ${q.goods.toLowerCase()}. I'll ring you today to talk it through.\n\nTo get things moving, it helps to have:\n- the supplier's quote or invoice\n- your last two years' accounts\n\nYou can reply to this email with photos of them.\n\nKind regards\n\n${OFFICE}`};}
-  const x=S.deals.find(z=>z.id===id);
-  if(k==="chase") return {kind:"chase",to:x.lender+" (new business)",subj:"Proposal "+x.id+" · "+x.client+(x.lref?" · your ref "+x.lref:""),body:`Good morning,\n\nPlease could you let me have a decision on the above proposal, sent to you on ${ds(x.log[1]?x.log[1].at:x.log[0].at)}.\n\nGoods: ${x.goods}\nAmount of credit: ${gbp(adv(x))} over ${x.term} months\n\n${x.notes?"Note: "+x.notes+"\n\n":""}Many thanks\n\n${OFFICE}`};
-  if(k==="docs"){const m=missingAll(x);return {kind:"docs",to:x.contact+", "+x.client,subj:"Finance for the "+x.goods.toLowerCase()+": a few things I need",body:`Dear ${first(x.contact)},\n\nTo get your finance for the ${x.goods.toLowerCase()} to the lender, I just need:\n\n${m.map(n=>"- "+n.replace("Identity and address verified","photo ID and a recent utility bill").replace("Initial disclosure document issued","a quick read of the attached initial disclosure document").replace("Demands and needs recorded","ten minutes on the phone so I can note what you need").replace("Last two years' accounts received","your last two years' accounts").replace("Supplier's invoice received","the supplier's invoice")).join("\n")}\n\nReply to this email with photos, or use the upload link below.\n\nKind regards\n\n${OFFICE}`};}
+  const [k,id]=key.split(":"), T=S.cfg.tpl;
+  if(k==="reply"){const q=S.enquiries.find(z=>z.id===id)||{name:"",farm:"",goods:""};return {kind:"reply",to:q.name+", "+q.farm,subj:"Your finance enquiry: "+q.goods,body:fill(T.reply,{first:first(q.name),goods:q.goods.toLowerCase(),customer:q.farm})+office()};}
+  if(k==="renew"){const a=S.agreements.find(z=>z.id===id);if(!a)return null;return {kind:"renewal",to:a.client,subj:"Your "+a.goods.toLowerCase()+" agreement ends on "+ds(a.ends),body:fill(T.renew,{customer:a.client.replace(/ \(.*\)/,""),lender:a.lender,goods:a.goods.toLowerCase(),ends:ds(a.ends)})+office()};}
+  const x=S.deals.find(z=>z.id===id); if(!x) return null;
+  if(k==="chase") return {kind:"chase",to:x.lender+" (new business)",subj:"Proposal "+x.id+" · "+x.client+(x.lref?" · your ref "+x.lref:""),body:fill(T.chase,{sent:ds(x.log[1]?x.log[1].at:x.log[0].at),goods:x.goods,amount:gbp(adv(x)),term:x.term,notes:x.notes?"Note: "+x.notes:"",lender:x.lender,customer:x.client}).replace(/\n{3,}/g,"\n\n").trim()+office()};
+  if(k==="docs"){const m=missingAll(x);const list=m.map(n=>"- "+n.replace("Identity and address verified","photo ID and a recent utility bill").replace("Initial disclosure document issued","a quick read of the attached initial disclosure document").replace("Demands and needs recorded","ten minutes on the phone so I can note what you need").replace("Last two years' accounts received","your last two years' accounts").replace("Supplier's invoice received","the supplier's invoice")).join("\n");return {kind:"docs",to:x.contact+", "+x.client,subj:"Finance for the "+x.goods.toLowerCase()+": a few things I need",body:fill(T.docs,{first:first(x.contact),goods:x.goods.toLowerCase(),list,customer:x.client})+office()};}
   if(k==="prop") return {kind:"proposal",x};
-  if(k==="renew"){const a=S.agreements.filter(a=>new Date(a.ends)-today<100*day)[+id];return {kind:"renewal",to:a.client,subj:"Your "+a.goods.toLowerCase()+" agreement ends on "+ds(a.ends),body:`Dear ${a.client.replace(/ \(.*\)/,"")},\n\nYour agreement with ${a.lender} for the ${a.goods.toLowerCase()} finishes on ${ds(a.ends)}.\n\nIf you're thinking of replacing it, I can have figures ready before you go to the dealer, so you know where you stand when you're talking price. Rates are better when we're not in a rush.\n\nGive me a ring when suits.\n\nKind regards\n\n${OFFICE}`};}
 }
 const MINKEY={reply:"reply",chase:"chase",docs:"docs",renewal:"renewal",proposal:"proposal"};
 function openJob(key){
@@ -601,6 +646,90 @@ function openProposal(x){
   $("psend").onclick=()=>{x.stage="With lender";x.log.push({at:new Date().toISOString(),t:"Proposal sent to "+x.lender});S.did.proposal++;S.tour.proposal=true;save();render();openDeal(x.id);toast("Proposal sent to "+x.lender+". The system will draft a chaser if nothing comes back in two days.")};
 }
 
+/* ---------- editing ---------- */
+const num=v=>+String(v).replace(/[^\d.-]/g,"")||0;
+const isoDate=s=>s?new Date(s).toISOString().slice(0,10):"";
+function form(titleTxt,sub,fields,vals,onSave,onDel){
+  const inp=f=>{const v=vals[f.k]??"";
+    if(f.type==="select") return `<select class="in" name="${f.k}">${f.opts.map(o=>`<option ${o==v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    if(f.type==="area") return `<textarea class="in" name="${f.k}" rows="3">${esc(v)}</textarea>`;
+    return `<input class="in" name="${f.k}" type="${f.type||"text"}" ${f.type==="number"?'step="any"':""} value="${esc(v)}">`;};
+  openDoc(`<div class="dtop"><div><h2 id="dtitle">${esc(titleTxt)}</h2><div class="ref">${esc(sub||"")}</div></div>${closeBtn}</div>
+  <form id="ef">${(()=>{let o="",buf=[];const flush=()=>{for(let i=0;i<buf.length;i+=2)o+=`<div class="two">${buf.slice(i,i+2).map(f=>`<div><label class="f">${f.l}</label>${inp(f)}</div>`).join("")}</div>`;buf=[];};
+    fields.forEach(f=>{if(f.half)buf.push(f);else{flush();o+=`<label class="f">${f.l}</label>${inp(f)}`;}});flush();return o;})()}
+  <div class="btns" style="margin-top:18px"><button class="btn">Save</button>${onDel?`<button class="btn o" type="button" id="edel">Delete</button>`:""}</div></form>`);
+  $("ef").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));fields.forEach(d=>{if(d.type==="number")f[d.k]=num(f[d.k]);if(d.type==="date")f[d.k]=f[d.k]?new Date(f[d.k]+"T09:00:00").toISOString():vals[d.k];});onSave(f);save();closeDoc();render();toast("Saved");};
+  const del=$("edel"); if(del) del.onclick=()=>{if(del.dataset.sure){onDel();save();closeDoc();render();toast("Deleted");}else{del.dataset.sure=1;del.textContent="Tap again to delete";del.classList.add("del2");}};
+}
+function editDeal(id){
+  const x=S.deals.find(z=>z.id===id); if(!x) return;
+  form("Edit deal "+x.id,"Change anything. The file history keeps a note of it.",[
+    {k:"client",l:"Business"},{k:"contact",l:"Contact",half:1},{k:"phone",l:"Telephone",half:1},{k:"goods",l:"Goods"},{k:"supplier",l:"Supplier"},
+    {k:"product",l:"Product",type:"select",opts:PRODUCTS,half:1},{k:"lender",l:"Lender",type:"select",opts:LENDERS,half:1},
+    {k:"price",l:"Cash price (£)",type:"number",half:1},{k:"dep",l:"Deposit (£)",type:"number",half:1},
+    {k:"term",l:"Term (months)",type:"number",half:1},{k:"rate",l:"Rate (%)",type:"number",half:1},
+    {k:"lref",l:"Lender's reference",half:1},{k:"comm",l:"Commission (£)",type:"number",half:1},
+    {k:"stage",l:"Status",type:"select",opts:STAGES,half:1},{k:"notes",l:"Notes",type:"area"}],
+    x,f=>{Object.assign(x,f);x.log.push({at:new Date().toISOString(),t:"Details edited"});},
+    ()=>{S.deals=S.deals.filter(z=>z!==x);});
+}
+function editEnq(id){
+  const q=S.enquiries.find(z=>z.id===id); if(!q) return;
+  form("Edit enquiry "+q.id,"",[{k:"name",l:"Name",half:1},{k:"farm",l:"Business",half:1},{k:"phone",l:"Telephone",half:1},{k:"amount",l:"Approximate value (£)",type:"number",half:1},{k:"goods",l:"Goods"},{k:"src",l:"Came from"}],
+    q,f=>Object.assign(q,f),()=>{S.enquiries=S.enquiries.filter(z=>z!==q);});
+}
+function editDiary(i){
+  const e=i>=0?S.diary[i]:{at:today.toISOString(),time:"09:00",t:"",s:""};
+  form(i>=0?"Edit appointment":"New appointment","",[{k:"at",l:"Date",type:"date",half:1},{k:"time",l:"Time",type:"time",half:1},{k:"t",l:"Appointment"},{k:"s",l:"Notes",type:"area"}],
+    {...e,at:isoDate(e.at)},f=>{if(i>=0)Object.assign(e,f);else S.diary.push(f);S.diary.sort((a,b)=>a.at.localeCompare(b.at)||a.time.localeCompare(b.time));},i>=0?()=>{S.diary.splice(i,1)}:null);
+}
+function editAg(id){
+  const a=id?S.agreements.find(z=>z.id===id):{client:"",goods:"",lender:LENDERS[0],ends:d(365)};
+  form(id?"Edit agreement":"Add an existing agreement","The end date drives the renewal letters.",[{k:"client",l:"Customer"},{k:"goods",l:"Goods"},{k:"lender",l:"Lender",type:"select",opts:LENDERS,half:1},{k:"ends",l:"Ends on",type:"date",half:1}],
+    {...a,ends:isoDate(a.ends)},f=>{if(id)Object.assign(a,f);else S.agreements.push({id:"A"+Date.now(),...f});},id?()=>{S.agreements=S.agreements.filter(z=>z!==a)}:null);
+}
+function editRec(i){
+  const r=i>=0?S.received[i]:{at:today.toISOString(),deal:"",client:"",lender:LENDERS[0],amt:0};
+  form(i>=0?"Edit payment":"Add a commission payment","",[{k:"at",l:"Date received",type:"date",half:1},{k:"amt",l:"Amount (£)",type:"number",half:1},{k:"deal",l:"Deal reference",half:1},{k:"lender",l:"Lender",type:"select",opts:LENDERS,half:1},{k:"client",l:"Customer"}],
+    {...r,at:isoDate(r.at)},f=>{if(i>=0)Object.assign(r,f);else S.received.unshift(f);},i>=0?()=>{S.received.splice(i,1)}:null);
+}
+function editCmp(i){
+  const c=S.complaints[i]; if(!c) return;
+  form("Edit complaint","",[{k:"who",l:"Customer"},{k:"what",l:"Nature of the complaint",type:"area"},{k:"at",l:"Received",type:"date"}],{...c,at:isoDate(c.at)},f=>Object.assign(c,f),()=>{S.complaints.splice(i,1)});
+}
+
+/* ---------- settings ---------- */
+function vSet(){
+  const b=S.cfg.biz, T=S.cfg.tpl;
+  const bl={name:"Trading name",company:"Company",addr:"Address",office:"Office telephone",mobile:"Mobile",email:"Email",frn:"FCA firm reference number",signoff:"Letters signed by",greeting:"Letters end with"};
+  const r1=Object.keys(bl).map(k=>`<tr><td>${bl[k]}</td><td class="inp"><input class="t" data-biz="${k}" value="${esc(b[k])}"></td></tr>`).join("");
+  const r2=S.cfg.lenders.map((l,i)=>`<tr><td class="inp"><input class="t" data-ln="${i}" data-f="name" value="${esc(l.name)}"></td><td class="inp"><input class="t" data-ln="${i}" data-f="contact" value="${esc(l.contact)}"></td><td class="inp n"><input data-ln="${i}" data-f="comm" value="${l.comm}" inputmode="decimal"></td><td><button class="btn o mini" type="button" data-lndel="${i}">Remove</button></td></tr>`).join("")+`<tr><td colspan="4"><button class="btn o mini" type="button" id="lnadd">Add a lender</button></td></tr>`;
+  const list=(arr,key,what)=>arr.map((p,i)=>`<tr><td class="inp"><input class="t" data-${key}="${i}" value="${esc(p)}"></td><td style="width:1%"><button class="btn o mini" type="button" data-${key}del="${i}">Remove</button></td></tr>`).join("")+`<tr><td colspan="2"><button class="btn o mini" type="button" id="${key}add">Add ${what}</button></td></tr>`;
+  const tl={reply:"Reply to a new enquiry",docs:"Asking a customer for paperwork",chase:"Chasing a lender",renew:"Agreement coming to an end",quoteIntro:"Customer quote: opening",quoteClose:"Customer quote: closing"};
+  const r5=Object.keys(tl).map(k=>`<tr class="sec"><td>${tl[k]}</td></tr><tr><td><textarea class="tpl" data-tpl="${k}">${esc(T[k])}</textarea></td></tr>`).join("");
+  return title("Settings","Everything here is yours to change. It's used across the whole system straight away.",`<button class="btn o" type="button" id="exp">Download all my data</button>`)+
+  sheet("Business details","",["","Used on letterheads, letters and quotes"],r1)+
+  sheet("Lenders","",["Lender","Contact","#Commission (%)",""],r2,"Commission % fills in automatically on new deals. You can still change it on any deal.")+
+  `<div class="cols"><div>${sheet("Finance products","",null,list(S.cfg.products,"pr","a product"))}</div><div>${sheet("Paperwork checklist","",null,list(S.cfg.docs,"dc","an item"),"The first three are the pre-contract checks the Compliance page looks for.")}</div></div>`+
+  `<section class="sh"><div class="sh-t"><span>Letter wording</span><button type="button" id="tplreset">Put back the original wording</button></div><div class="ph">These fill in on their own: <code>{first}</code> first name, <code>{customer}</code> business, <code>{goods}</code>, <code>{lender}</code>, <code>{ends}</code> end date, <code>{amount}</code>, <code>{term}</code>, <code>{sent}</code> date sent, <code>{list}</code> missing paperwork, <code>{notes}</code>. Your name and phone numbers are added at the bottom.</div><div class="sc"><table><tbody>${r5}</tbody></table></div></section>`;
+}
+function bindSettings(){
+  const C_=S.cfg, ok=()=>{save();render();toast("Saved")};
+  if(!S.tour.settings){S.tour.settings=true;save();}
+  document.querySelectorAll("[data-biz]").forEach(el=>el.onchange=e=>{C_.biz[e.target.dataset.biz]=e.target.value;ok()});
+  document.querySelectorAll("[data-ln]").forEach(el=>el.onchange=e=>{const l=C_.lenders[+e.target.dataset.ln],f=e.target.dataset.f,old=l.name;l[f]=f==="comm"?num(e.target.value):e.target.value;if(f==="name"){S.deals.forEach(x=>{if(x.lender===old)x.lender=l.name});S.agreements.forEach(a=>{if(a.lender===old)a.lender=l.name})}ok()});
+  document.querySelectorAll("[data-lndel]").forEach(el=>el.onclick=()=>{C_.lenders.splice(+el.dataset.lndel,1);ok()});
+  $("lnadd").onclick=()=>{C_.lenders.push({name:"New lender",contact:"",comm:2});ok()};
+  [["pr",C_.products,"New product"],["dc",C_.docs,"New paperwork item"]].forEach(([k,arr,def])=>{
+    document.querySelectorAll(`[data-${k}]`).forEach(el=>el.onchange=e=>{arr[+e.target.dataset[k]]=e.target.value;ok()});
+    document.querySelectorAll(`[data-${k}del]`).forEach(el=>el.onclick=()=>{const i=+el.dataset[k+"del"];arr.splice(i,1);if(k==="dc")S.deals.forEach(x=>x.docs.splice(i,1));ok()});
+    $(k+"add").onclick=()=>{arr.push(def);ok()};
+  });
+  document.querySelectorAll("[data-tpl]").forEach(el=>el.onchange=e=>{C_.tpl[e.target.dataset.tpl]=e.target.value;save();toast("Letter wording saved")});
+  $("tplreset").onclick=()=>{C_.tpl=Object.assign({},DEF_TPL);ok()};
+  $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="Wadland Finance data (demonstration).json";a.click();toast("Downloaded. Your data is always yours to take.")};
+}
+
 /* ---------- the tour ---------- */
 const STEPS=[
  {t:"Open the system",d:"Done. This is Andrew's office on one screen.",done:()=>true},
@@ -611,6 +740,7 @@ const STEPS=[
  {t:"Send the proposal to the lender",d:"The proposal fills itself in from the deal file. Check it and send.",done:()=>S.tour.proposal,show:()=>{const x=S.deals.find(z=>z.stage==="Proposal received");go("deals");if(x)openProposal(x)}},
  {t:"Chase the missing paperwork",d:"The system knows what's missing and writes to the customer for it.",done:()=>S.tour.docs,show:()=>{const j=jobs().find(j=>j.key.startsWith("docs:")&&!j.sent);go("today");if(j)openJob(j.key)}},
  {t:"Win the next deal first",d:"Agreements coming to an end are spotted for you, and the letter is written.",done:()=>S.tour.renewal,show:()=>{const j=jobs().find(j=>j.key.startsWith("renew:")&&!j.sent);go("today");if(j)openJob(j.key)}},
+ {t:"Make it yours",d:"Change anything: your lenders and commission rates, products, paperwork list, letter wording and business details. Every record can be edited or deleted too.",done:()=>!!S.tour.settings,show:()=>go("set")},
  {t:"See what it saves you",d:"Put in your own figures and see the hours it gives you back.",done:()=>S.tour.saves,show:()=>go("save")}
 ];
 let glistOpen=false;
@@ -644,7 +774,8 @@ function vSave(){
   <tr><td class="wrap">Nothing goes to a lender with a gap in it, and nothing sits with a lender without being chased.</td></tr>
   <tr><td class="wrap">Customers whose agreements are ending hear from you before the dealer offers them his own finance.</td></tr>
   <tr><td class="wrap">Commission is matched to each deal, so you can see what's owed and the accountant gets one spreadsheet.</td></tr>
-  <tr><td class="wrap">If the FCA asks, every check, letter and complaint is dated on the file.</td></tr>`;
+  <tr><td class="wrap">If the FCA asks, every check, letter and complaint is dated on the file.</td></tr>
+  <tr><td class="wrap">It works the way you do: your lenders, your products, your paperwork and your own wording, all changed in Settings.</td></tr>`;
   return title("What it saves","Put in your own figures. Yellow cells change, and the totals follow.")+
   sheet("Time back","",["","#Minutes or number","#Done in this demo",""],rows,"These are your estimates, not ours. Change any yellow cell.")+
   sheet("What it does for the business","",null,why)+
