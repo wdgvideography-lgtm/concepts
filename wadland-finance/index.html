@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#803537">
+<title>Wadland Finance · Office system (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --claret:#803537; --claret-dk:#5f2427; --claret-lt:#f4e6e4;
+  --paper:#f7f3ea; --card:#fffdf8; --ink:#2a2422; --ink-2:#5e5450; --line:#e2d9c9;
+  --field:#4d6b3c; --field-lt:#e7eedd; --straw:#b8862b; --straw-lt:#f6ecd3; --slate:#3f4b57;
+  --r:6px; --serif:"Libre Caslon Text",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--claret)}
+
+/* demo ribbon */
+.ribbon{background:var(--ink);color:#f3ece0;font-size:12.5px;padding:7px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ribbon b{color:#fff}
+.ribbon button{background:none;border:1px solid #6b615c;color:#f3ece0;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer}
+
+/* layout */
+.app{display:flex;min-height:calc(100vh - 34px)}
+.side{display:none}
+.main{flex:1;min-width:0;padding:18px 16px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:34px;width:auto}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--claret);line-height:1}
+.wordmark small{display:block;font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--claret);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink-2);padding:6px 0;cursor:pointer;border-radius:6px}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current=page]{color:var(--claret)}
+.more-sheet a{display:block}
+
+h1.page{font-size:26px;margin:2px 0 4px}
+.sub{color:var(--ink-2);margin:0 0 16px;font-size:14px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:1fr 1fr}
+.kpi .l{font-size:12px;color:var(--ink-2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:4px}
+.kpi .h{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.kpi.hero{grid-column:1/-1;background:var(--claret);border-color:var(--claret);color:#fff}
+.kpi.hero .l,.kpi.hero .h{color:#f1d9d6}
+.kpi.hero .v{font-size:34px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px}
+.sec h2{font-size:19px}
+.sec a,.link{font-size:13px;font-weight:600;color:var(--claret);cursor:pointer;background:none;border:0;padding:0}
+
+.list{display:flex;flex-direction:column}
+.row{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .m{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r{text-align:right;font-size:13px;white-space:nowrap}
+.row .r b{display:block;font-size:15px}
+.when{width:46px;text-align:center;flex:none;border-right:2px solid var(--claret);padding-right:10px}
+.when b{display:block;font-family:var(--serif);font-size:18px}
+.when span{font-size:11px;color:var(--ink-2);text-transform:uppercase}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--claret-lt);color:var(--claret)}
+.tag.g{background:var(--field-lt);color:var(--field)}
+.tag.y{background:var(--straw-lt);color:#8a6119}
+.tag.s{background:#e6e9ec;color:var(--slate)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--claret);background:var(--claret);color:#fff;font-weight:600;padding:9px 14px;border-radius:5px;cursor:pointer;font-size:14px}
+.btn.ghost{background:transparent;color:var(--claret)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:active{transform:translateY(1px)}
+
+/* pipeline */
+.stages{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.stages button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.stages button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.board{display:grid;gap:12px}
+.col h3{font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);display:flex;justify-content:space-between;margin:0 0 8px}
+.deal{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--claret);border-radius:var(--r);padding:12px;margin-bottom:8px;cursor:pointer}
+.deal .a{font-weight:700}
+.deal .c{font-size:13px;color:var(--ink-2)}
+.deal .f{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--field)}
+
+/* sheet (spreadsheet look) */
+.sheet{background:#fff;border:1px solid #cfc6b6;border-radius:4px;overflow-x:auto}
+.sheet table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+.sheet th{background:var(--claret);color:#fff;text-align:left;font-weight:600;padding:8px 10px;font-size:12.5px;white-space:nowrap}
+.sheet td{padding:8px 10px;border-top:1px solid #ece6da;white-space:nowrap}
+.sheet tr:nth-child(even) td{background:#fbf8f2}
+.sheet td.n,.sheet th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tfoot td{font-weight:700;border-top:2px solid var(--ink);background:#fff!important}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,22,20,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--paper);border-radius:12px 12px 0 0;z-index:41;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+.drawer.on{transform:none}
+.dh{position:sticky;top:0;background:var(--paper);padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;z-index:2}
+.dh h2{font-size:21px}
+.x{background:var(--card);border:1px solid var(--line);width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none;font-size:18px;line-height:1}
+.db{padding:14px 16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.facts div{background:var(--card);padding:9px 11px}
+.facts span{display:block;font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.facts b{font-size:15px}
+.steps{display:flex;gap:4px;margin:4px 0 14px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--claret)}
+.check{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--field);flex:none}
+.check.done span{color:var(--ink-2);text-decoration:line-through}
+.timeline{border-left:2px solid var(--line);margin:6px 0 0 6px;padding-left:14px}
+.timeline p{margin:0 0 10px;font-size:13.5px;position:relative}
+.timeline p:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--claret)}
+.timeline small{display:block;color:var(--ink-2)}
+
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:10px 0 4px}
+.in{width:100%;padding:10px 11px;border:1px solid #cdbfa9;border-radius:5px;background:#fff}
+.in:focus{outline:2px solid var(--claret);outline-offset:0;border-color:var(--claret)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-out{background:var(--ink);color:#fff;border-radius:var(--r);padding:16px;margin-top:14px}
+.calc-out .big{font-family:var(--serif);font-size:34px;font-weight:700}
+.calc-out p{margin:4px 0 0;color:#d8cfc7;font-size:13px}
+.seg{display:flex;border:1px solid #cdbfa9;border-radius:5px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:0;background:none;padding:9px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--claret);color:#fff}
+
+.empty{text-align:center;padding:26px 16px;color:var(--ink-2)}
+.empty h3{color:var(--ink);font-size:17px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:28px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+
+/* intro */
+.intro{position:fixed;inset:0;background:var(--claret);z-index:100;display:grid;place-items:center;color:#fff;transition:opacity .5s .1s, visibility 0s .6s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .w{text-align:center;font-family:var(--serif)}
+.intro .w b{display:block;font-size:34px;letter-spacing:.01em;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.intro .w span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-top:8px;animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.intro .rule{width:0;height:1px;background:#f1d9d6;margin:14px auto 0;animation:rule .8s .25s ease forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rule{to{width:120px}}
+.view>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.view>*:nth-child(2){animation-delay:.04s}.view>*:nth-child(3){animation-delay:.08s}.view>*:nth-child(4){animation-delay:.12s}.view>*:nth-child(5){animation-delay:.16s}.view>*:nth-child(n+6){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (min-width:900px){
+  .tabs{display:none}
+  .side{display:flex;flex-direction:column;width:232px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:calc(100vh - 34px)}
+  .side nav{display:flex;flex-direction:column;gap:2px;margin-top:24px}
+  .side nav button{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;padding:9px 10px;border-radius:5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+  .side nav button svg{width:18px;height:18px}
+  .side nav button[aria-current=page]{background:var(--claret-lt);color:var(--claret)}
+  .side .reg{margin-top:auto;font-size:11px;color:var(--ink-2);line-height:1.4}
+  .top .brand{display:none}
+  .main{padding:26px 34px 50px;max-width:1180px}
+  .kpis{grid-template-columns:2fr 1fr 1fr 1fr}
+  .kpi.hero{grid-column:auto}
+  .split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+  .board{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+  .stages{display:none}
+  .drawer{left:auto;top:0;bottom:0;width:480px;max-height:none;border-radius:0;transform:translateX(102%)}
+  .drawer.on{transform:none}
+  .toast{bottom:30px}
+}
+@media (max-width:899px){ .board .col{display:none} .board .col.show{display:block} }
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="w"><b>Wadland Finance</b><div class="rule"></div><span>Office system</span></div></div>
+
+<div class="ribbon" role="note"><span><b>Demo</b> · Sample farms and figures only, nothing here is a real customer. Try anything: your changes stay on this device.</span><button id="reset" type="button">Reset demo</button></div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="https://wadland-finance.vercel.app/assets/img/logo.png" alt="Wadland Finance" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'wordmark',innerHTML:'Wadland Finance<small>Rural finance specialist</small>'}))"></div>
+    <nav id="sidenav"></nav>
+    <div class="reg">A.J. Wadland Ltd is authorised and regulated by the Financial Conduct Authority (FRN 595373).<br><br>System built by WDG Videography.</div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="brand"><div class="wordmark">Wadland Finance<small>Office system</small></div></div>
+      <div class="who"><div class="av" title="Andrew Wadland">AW</div></div>
+    </div>
+    <div id="view" class="view"></div>
+    <div class="foot">Wadland Finance is a credit broker, not a lender. Example system built for A.J. Wadland Ltd by WDG Videography · Cheltenham.</div>
+  </main>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY="wadland-demo-v1";
+const STAGES=["Proposal in","With lender","Approved","Docs signed","Paid out"];
+const LENDERS=["Aldermore","BNP Paribas","Close Asset Finance","Northridge Finance","Santander"];
+const DOCS=["ID & address checked","Initial disclosure sent","Demands & needs recorded","Last 2 years' accounts","Supplier invoice","Proposal signed","Agreement e-signed","Supplier paid"];
+const day=864e5, today=new Date(); today.setHours(9,0,0,0);
+const d=o=>new Date(today.getTime()+o*day).toISOString();
+
+function seed(){
+  const deal=(id,client,contact,phone,asset,cat,supplier,price,dep,term,lender,rate,comm,stage,docsDone,daysAgo,notes)=>({id,client,contact,phone,asset,cat,supplier,price,dep,term,lender,rate,comm,stage,docs:DOCS.map((n,i)=>i<docsDone),created:d(-daysAgo),notes,log:[{at:d(-daysAgo),t:"Enquiry came in from the website quote form"}]});
+  return {
+    deals:[
+      deal("D-2611","Brook End Farm","Tom Hadley","07700 900311","40 in-calf heifers","Dairy cattle","Auction, Cirencester Market",76000,7600,48,"Close Asset Finance",6.9,1520,"With lender",3,2,"Wants them on farm before the end of the month."),
+      deal("D-2608","Hillside Dairy Partners","Sarah Pike","07700 900472","Rotary parlour upgrade","Milking parlours & dairy equipment","Parlour installer (quote 4412)",142000,28400,60,"BNP Paribas",7.4,2840,"Approved",5,9,"Install booked for spring; deposit from own funds."),
+      deal("D-2604","Coldharbour Contracting","Gareth Lane","07700 900128","Used 240hp tractor","Tractors & machinery","Main dealer, Gloucester",89500,17900,48,"Northridge Finance",7.9,1790,"Docs signed",7,14,"Supplier paid on signing, chase invoice copy."),
+      deal("D-2599","Manor Farm (J & R Ellis)","Rachel Ellis","07700 900655","Telehandler","Tractors & machinery","Main dealer, Stroud",61200,9180,36,"Aldermore",7.2,1220,"Paid out",8,21,"Done. Thank-you card sent."),
+      deal("D-2614","Dene Valley Forestry","Mark Osborne","07700 900891","Forwarder","Forestry equipment","Importer, Hereford",118000,23600,60,"Santander",7.6,2360,"Proposal in",1,1,"Needs 3 years' accounts from accountant."),
+      deal("D-2612","Westfield Livery","Emma Clarke","07700 900234","7.5t horse lorry","Trailers & horse lorries","Coachbuilder, Worcs",54000,10800,48,"Close Asset Finance",8.4,1080,"Proposal in",2,3,"Private use part, check regulated vs unregulated."),
+      deal("D-2609","Upper Barn Farm","Phil Watts","07700 900517","Double-cab pickup","Pickups, 4x4s & cars","Dealer, Swindon",38500,5775,48,"Northridge Finance",8.1,770,"Approved",4,6,""),
+      deal("D-2602","Brook End Farm","Tom Hadley","07700 900311","Slurry tanker","Other assets","Dealer, Malmesbury",29800,4470,36,"Aldermore",7.5,600,"Paid out",8,30,"")
+    ],
+    enquiries:[
+      {id:"E-118",name:"Lucy Harper",farm:"Abbots Farm",phone:"07700 900742",asset:"Combine (used)",amount:165000,at:d(0),src:"Website quote form"},
+      {id:"E-117",name:"Owen Price",farm:"Pen-y-Bryn Dairy",phone:"07700 900193",asset:"60 dairy cows",amount:96000,at:d(-1),src:"Phone, office line"},
+      {id:"E-116",name:"Hannah Moss",farm:"Moss & Sons Haulage",phone:"07700 900860",asset:"Bale trailer",amount:14500,at:d(-2),src:"Website quote form"}
+    ],
+    diary:[
+      {at:d(0),time:"10:30",t:"Farm visit, Brook End Farm",s:"Sign proposal for heifers"},
+      {at:d(0),time:"14:00",t:"Call Close Asset Finance",s:"Chase D-2611 credit decision"},
+      {at:d(1),time:"09:00",t:"Cirencester Market",s:"Dairy sale, meet Pen-y-Bryn"},
+      {at:d(2),time:"11:00",t:"Hillside Dairy Partners",s:"Agreement out for e-sign"},
+      {at:d(4),time:"15:30",t:"Accountant, Dene Valley",s:"Collect 3 years' accounts"}
+    ],
+    agreements:[
+      {client:"Manor Farm (J & R Ellis)",asset:"Tractor (2022)",lender:"Aldermore",ends:d(62)},
+      {client:"Brook End Farm",asset:"Mixer wagon",lender:"Northridge Finance",ends:d(88)},
+      {client:"Upper Barn Farm",asset:"ATV & trailer",lender:"Santander",ends:d(140)},
+      {client:"Coldharbour Contracting",asset:"Hedge cutter",lender:"Close Asset Finance",ends:d(175)}
+    ],
+    received:[
+      {deal:"D-2599",client:"Manor Farm (J & R Ellis)",lender:"Aldermore",amt:1220,at:d(-12)},
+      {deal:"D-2602",client:"Brook End Farm",lender:"Aldermore",amt:600,at:d(-24)},
+      {deal:"D-2588",client:"Kemble Grange",lender:"BNP Paribas",amt:2150,at:d(-38)},
+      {deal:"D-2581",client:"Ashwell Farm",lender:"Santander",amt:1640,at:d(-49)}
+    ],
+    complaints:[]
+  };
+}
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.deals) S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const dt=s=>new Date(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const dd=s=>new Date(s).getDate();
+const mon=s=>new Date(s).toLocaleDateString("en-GB",{month:"short"});
+const monthly=(adv,rate,n)=>{const r=rate/100/12;return r? adv*r/(1-Math.pow(1+r,-n)) : adv/n;};
+const adv=x=>x.price-x.dep;
+const docsPct=x=>Math.round(x.docs.filter(Boolean).length/x.docs.length*100);
+const $=id=>document.getElementById(id);
+
+const ICON={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ deals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>',
+ clients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg>',
+ money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 6.5A4.5 4.5 0 0 0 8.5 10v9M6 13h7M6 19h12"/></svg>',
+ calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+ comp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'
+};
+const NAV=[["today","Today"],["deals","Deals"],["clients","Farms"],["money","Money"],["calc","Quote"],["comp","Compliance"]];
+let route="today", stageFilter="Proposal in";
+
+function nav(){
+  $("sidenav").innerHTML=NAV.map(([k,l])=>`<button type="button" data-go="${k}" ${route===k?'aria-current="page"':''}>${ICON[k]}${l}</button>`).join("");
+  const mob=[["today","Today"],["deals","Deals"],["calc","Quote"],["money","Money"],["more","More"]];
+  $("tabs").innerHTML=mob.map(([k,l])=>{const cur=(k===route)||(k==="more"&&(route==="clients"||route==="comp"));return `<button type="button" data-go="${k}" ${cur?'aria-current="page"':''}>${k==="more"?ICON.clients:ICON[k]}${l}</button>`}).join("");
+}
+function go(r){ if(r==="more"){ openMore(); return;} route=r; render(); window.scrollTo({top:0}); }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){const r=g.dataset.go; if(r!=="more") closeD(); go(r); return;}
+  const o=e.target.closest("[data-deal]"); if(o){openDeal(o.dataset.deal);return;}
+  const q=e.target.closest("[data-enq]"); if(q){openEnq(q.dataset.enq);return;}
+  const st=e.target.closest("[data-stage]"); if(st){stageFilter=st.dataset.stage;render();return;}
+});
+
+function hello(){const h=new Date().getHours();return (h<12?"Morning":h<18?"Afternoon":"Evening")+", Andrew";}
+
+/* ---------- views ---------- */
+function vToday(){
+  const live=S.deals.filter(x=>x.stage!=="Paid out");
+  const pipe=live.reduce((a,x)=>a+adv(x),0);
+  const commDue=live.reduce((a,x)=>a+x.comm,0);
+  const m=new Date(); const thisMonth=S.received.filter(r=>{const t=new Date(r.at);return t.getMonth()===m.getMonth()&&t.getFullYear()===m.getFullYear()}).reduce((a,r)=>a+r.amt,0);
+  const chase=live.filter(x=>x.stage==="Proposal in"||x.stage==="With lender");
+  const todays=S.diary.filter(x=>new Date(x.at).toDateString()===today.toDateString());
+  const ending=S.agreements.filter(a=>new Date(a.ends)-today<100*day);
+  return `
+  <div><h1 class="page">${hello()}</h1><p class="sub">${todays.length} things in the diary today, ${S.enquiries.length} new enquiries waiting.</p></div>
+  <div class="grid kpis">
+    <div class="card kpi hero"><div class="l">Live deals with lenders</div><div class="v num">${gbp(pipe)}</div><div class="h">${live.length} deals being financed right now</div></div>
+    <div class="card kpi"><div class="l">Commission to come</div><div class="v num">${gbp(commDue)}</div><div class="h">once those deals pay out</div></div>
+    <div class="card kpi"><div class="l">Received this month</div><div class="v num">${gbp(thisMonth)}</div><div class="h">from lenders</div></div>
+    <div class="card kpi"><div class="l">Agreements ending</div><div class="v num">${ending.length}</div><div class="h">in the next 3 months: repeat work</div></div>
+  </div>
+  <div class="split">
+   <div>
+    <div class="sec"><h2>New enquiries</h2><span class="tag">${S.enquiries.length} waiting</span></div>
+    <div class="card list">${S.enquiries.length?S.enquiries.map(q=>`<div class="row" data-enq="${q.id}"><div class="m"><div class="t">${esc(q.farm)} · ${esc(q.asset)}</div><div class="s">${esc(q.name)} · ${esc(q.src)} · ${dt(q.at)}</div></div><div class="r"><b class="num">${gbp(q.amount)}</b>Open</div></div>`).join(""):`<div class="empty"><h3>Inbox clear</h3>New quote requests from the website land here automatically.</div>`}</div>
+    <div class="sec"><h2>Chase today</h2><button class="link" data-go="deals">All deals</button></div>
+    <div class="card list">${chase.map(x=>`<div class="row" data-deal="${x.id}"><div class="m"><div class="t">${esc(x.client)}</div><div class="s">${esc(x.asset)} · ${esc(x.lender)}</div></div><div class="r"><span class="tag ${x.stage==="With lender"?"y":""}">${x.stage}</span></div></div>`).join("")}</div>
+   </div>
+   <div>
+    <div class="sec"><h2>Diary</h2></div>
+    <div class="card list">${S.diary.map(e=>`<div class="row"><div class="when"><b>${dd(e.at)}</b><span>${mon(e.at)}</span></div><div class="m"><div class="t">${esc(e.time)} · ${esc(e.t)}</div><div class="s">${esc(e.s)}</div></div></div>`).join("")}</div>
+    <div class="sec"><h2>Coming to an end</h2></div>
+    <div class="card list">${ending.map(a=>`<div class="row"><div class="m"><div class="t">${esc(a.client)}</div><div class="s">${esc(a.asset)} · ${esc(a.lender)}</div></div><div class="r">Ends ${dt(a.ends)}<br><span class="tag g">Call about next one</span></div></div>`).join("")}</div>
+   </div>
+  </div>`;
+}
+
+function dealCard(x){return `<div class="deal" data-deal="${x.id}"><div class="a">${esc(x.asset)}</div><div class="c">${esc(x.client)}</div><div class="f"><b class="num">${gbp(adv(x))}</b><span class="c">${esc(x.lender)}</span></div><div class="bar" title="Paperwork ${docsPct(x)}% done"><i style="width:${docsPct(x)}%"></i></div></div>`}
+function vDeals(){
+  return `<div><h1 class="page">Deals</h1><p class="sub">Every finance deal from first call to the supplier being paid.</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" type="button" id="newDeal">+ New deal</button></div>
+  <div class="stages">${STAGES.map(s=>`<button type="button" data-stage="${s}" aria-pressed="${s===stageFilter}">${s} · ${S.deals.filter(x=>x.stage===s).length}</button>`).join("")}</div>
+  <div class="board">${STAGES.map(s=>{const L=S.deals.filter(x=>x.stage===s);return `<div class="col ${s===stageFilter?"show":""}"><h3><span>${s}</span><span class="num">${gbp(L.reduce((a,x)=>a+adv(x),0))}</span></h3>${L.map(dealCard).join("")||`<div class="empty" style="padding:14px;border:1px dashed var(--line);border-radius:6px">Nothing at this stage.</div>`}</div>`}).join("")}</div>`;
+}
+
+function vClients(){
+  const farms={};
+  S.deals.forEach(x=>{(farms[x.client]=farms[x.client]||{name:x.client,contact:x.contact,phone:x.phone,deals:[],ag:[]}).deals.push(x)});
+  S.agreements.forEach(a=>{(farms[a.client]=farms[a.client]||{name:a.client,contact:"",phone:"",deals:[],ag:[]}).ag.push(a)});
+  const F=Object.values(farms).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div><h1 class="page">Farms &amp; customers</h1><p class="sub">Everything you've financed for each customer, and what's ending next.</p></div>
+  <input class="in" id="fsearch" placeholder="Search farms, people or kit" style="margin-bottom:12px">
+  <div class="grid" id="flist" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${F.map(f=>{
+    const total=f.deals.reduce((a,x)=>a+adv(x),0);
+    return `<div class="card" data-name="${esc((f.name+" "+f.contact+" "+f.deals.map(x=>x.asset).join(" ")).toLowerCase())}">
+      <h3 style="font-size:17px">${esc(f.name)}</h3><div class="note" style="margin:2px 0 10px">${esc(f.contact)}${f.phone?" · "+esc(f.phone):""}</div>
+      <div class="facts" style="margin-bottom:8px"><div><span>Financed with you</span><b class="num">${gbp(total)}</b></div><div><span>Deals</span><b>${f.deals.length}</b></div></div>
+      ${f.deals.map(x=>`<div class="row" data-deal="${x.id}" style="padding:8px 0"><div class="m"><div class="s" style="color:var(--ink)">${esc(x.asset)}</div></div><span class="tag ${x.stage==="Paid out"?"g":""}">${x.stage}</span></div>`).join("")}
+      ${f.ag.map(a=>`<div class="row" style="padding:8px 0;cursor:default"><div class="m"><div class="s">${esc(a.asset)} agreement ends</div></div><span class="tag y">${dt(a.ends)}</span></div>`).join("")}
+    </div>`}).join("")}</div>`;
+}
+
+function vMoney(){
+  const rows=S.deals.filter(x=>x.stage!=="Paid out");
+  const due=rows.reduce((a,x)=>a+x.comm,0), rec=S.received.reduce((a,r)=>a+r.amt,0);
+  const byL=LENDERS.map(l=>({l,n:S.deals.filter(x=>x.lender===l).length,v:S.deals.filter(x=>x.lender===l).reduce((a,x)=>a+adv(x),0)})).filter(o=>o.n);
+  return `<div><h1 class="page">Money</h1><p class="sub">Commission coming in from each lender, and what's already landed.</p></div>
+  <div class="grid kpis" style="margin-bottom:6px"><div class="card kpi hero"><div class="l">Commission to come</div><div class="v num">${gbp(due)}</div><div class="h">${rows.length} live deals</div></div><div class="card kpi"><div class="l">Received from lenders</div><div class="v num">${gbp(rec)}</div><div class="h">${S.received.length} payments</div></div></div>
+  <div class="sec"><h2>Expected commission</h2><button class="link" id="csv">Download for the accountant</button></div>
+  <div class="sheet"><table><thead><tr><th>Deal</th><th>Customer</th><th>Lender</th><th>Stage</th><th class="n">Amount financed</th><th class="n">Commission</th></tr></thead><tbody>${rows.map(x=>`<tr data-deal="${x.id}" style="cursor:pointer"><td>${x.id}</td><td>${esc(x.client)}</td><td>${esc(x.lender)}</td><td>${x.stage}</td><td class="n">${gbp(adv(x))}</td><td class="n">${gbp(x.comm)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${gbp(rows.reduce((a,x)=>a+adv(x),0))}</td><td class="n">${gbp(due)}</td></tr></tfoot></table></div>
+  <div class="sec"><h2>Received from lenders</h2></div>
+  <div class="sheet"><table><thead><tr><th>Date</th><th>Deal</th><th>Customer</th><th>Lender</th><th class="n">Amount</th></tr></thead><tbody>${S.received.map(r=>`<tr><td>${dt(r.at)}</td><td>${r.deal}</td><td>${esc(r.client)}</td><td>${esc(r.lender)}</td><td class="n">${gbp(r.amt)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${gbp(rec)}</td></tr></tfoot></table></div>
+  <div class="sec"><h2>Business placed by lender</h2></div>
+  <div class="sheet"><table style="min-width:360px"><thead><tr><th>Lender</th><th class="n">Deals</th><th class="n">Financed</th></tr></thead><tbody>${byL.map(o=>`<tr><td>${o.l}</td><td class="n">${o.n}</td><td class="n">${gbp(o.v)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+let C={price:85000,dep:10,term:48,rate:7.5};
+function vCalc(){
+  return `<div><h1 class="page">Quick quote</h1><p class="sub">Work out a monthly figure on the phone, then turn it straight into a deal.</p></div>
+  <div class="split"><div class="card">
+    <label class="f" for="cp">Price of the kit or stock</label><input class="in num" id="cp" inputmode="numeric" value="${C.price}">
+    <label class="f">Deposit</label><div class="seg" id="cdep">${[0,10,20,30].map(v=>`<button type="button" data-v="${v}" aria-pressed="${C.dep===v}">${v}%</button>`).join("")}</div>
+    <label class="f">Term</label><div class="seg" id="cterm">${[24,36,48,60].map(v=>`<button type="button" data-v="${v}" aria-pressed="${C.term===v}">${v} mo</button>`).join("")}</div>
+    <label class="f" for="cr">Rate (%)</label><input class="in num" id="cr" inputmode="decimal" value="${C.rate}">
+  </div><div><div class="calc-out" id="cout"></div><p class="note">Illustrative only. The real figure comes from the lender's decision.</p><button class="btn" type="button" id="calc2deal" style="margin-top:6px">Turn into a deal</button></div></div>`;
+}
+function calcOut(){
+  const a=C.price*(1-C.dep/100), m=monthly(a,C.rate,C.term);
+  $("cout").innerHTML=`<p>Monthly payment</p><div class="big num">${gbp(m)}</div><p>${gbp(C.price*C.dep/100)} deposit · ${gbp(a)} financed over ${C.term} months</p><p>Total repayable ${gbp(m*C.term)}</p>`;
+}
+
+function vComp(){
+  const live=S.deals.filter(x=>x.stage!=="Paid out");
+  const miss=live.map(x=>({x,m:DOCS.filter((n,i)=>!x.docs[i]&&i<3)})).filter(o=>o.m.length);
+  return `<div><h1 class="page">Compliance</h1><p class="sub">What the FCA would want to see, kept as you go rather than at the end.</p></div>
+  <div class="grid kpis"><div class="card kpi"><div class="l">Deals fully checked</div><div class="v num">${live.length-miss.length} / ${live.length}</div><div class="h">ID, disclosure, demands &amp; needs</div></div><div class="card kpi"><div class="l">Complaints open</div><div class="v num">${S.complaints.filter(c=>!c.closed).length}</div><div class="h">logged this year: ${S.complaints.length}</div></div></div>
+  <div class="sec"><h2>Missing checks</h2></div>
+  <div class="card list">${miss.length?miss.map(o=>`<div class="row" data-deal="${o.x.id}"><div class="m"><div class="t">${esc(o.x.client)} · ${esc(o.x.asset)}</div><div class="s">${o.m.join(", ")}</div></div><span class="tag">Fix</span></div>`).join(""):`<div class="empty"><h3>Every live deal is checked</h3>Nothing outstanding.</div>`}</div>
+  <div class="sec"><h2>Complaints log</h2><button class="link" id="addComp">+ Log a complaint</button></div>
+  <div class="card list">${S.complaints.length?S.complaints.map((c,i)=>`<div class="row"><div class="m"><div class="t">${esc(c.who)}</div><div class="s">${esc(c.what)} · logged ${dt(c.at)}</div></div><button class="btn sm ghost" data-close="${i}" type="button">${c.closed?"Closed":"Mark resolved"}</button></div>`).join(""):`<div class="empty"><h3>No complaints logged</h3>If one comes in, log it here and the 8-week clock starts for you.</div>`}</div>
+  <div class="sec"><h2>Audit trail</h2></div>
+  <div class="card"><div class="timeline">${S.deals.flatMap(x=>x.log.map(l=>({...l,id:x.id,c:x.client}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,8).map(l=>`<p>${esc(l.t)}<small>${l.id} · ${esc(l.c)} · ${dt(l.at)}</small></p>`).join("")}</div></div>`;
+}
+
+function render(){
+  nav();
+  const V={today:vToday,deals:vDeals,clients:vClients,money:vMoney,calc:vCalc,comp:vComp}[route];
+  $("view").innerHTML=V(); $("view").style.animation="none";
+  if(route==="calc"){calcOut();
+    $("cp").oninput=e=>{C.price=+e.target.value.replace(/[^\d.]/g,"")||0;calcOut()};
+    $("cr").oninput=e=>{C.rate=+e.target.value||0;calcOut()};
+    $("cdep").onclick=e=>{const b=e.target.closest("button");if(b){C.dep=+b.dataset.v;render()}};
+    $("cterm").onclick=e=>{const b=e.target.closest("button");if(b){C.term=+b.dataset.v;render()}};
+    $("calc2deal").onclick=()=>newDeal({price:C.price,dep:Math.round(C.price*C.dep/100),term:C.term,rate:C.rate});
+  }
+  if(route==="deals") $("newDeal").onclick=()=>newDeal({});
+  if(route==="clients") $("fsearch").oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#flist>.card").forEach(c=>c.style.display=c.dataset.name.includes(q)?"":"none")};
+  if(route==="money") $("csv").onclick=csv;
+  if(route==="comp"){
+    $("addComp").onclick=addComplaint;
+    document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{S.complaints[+b.dataset.close].closed=true;save();render();toast("Complaint marked resolved")});
+  }
+}
+
+/* ---------- drawer ---------- */
+function openD(html){$("drawer").innerHTML=html;$("drawer").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";const x=$("drawer").querySelector(".x");if(x){x.onclick=closeD;x.focus()}}
+function closeD(){$("drawer").classList.remove("on");$("scrim").classList.remove("on");document.body.style.overflow=""}
+$("scrim").onclick=closeD; document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+
+function openMore(){
+  openD(`<div class="dh"><h2 id="dtitle">More</h2><button class="x" type="button" aria-label="Close">×</button></div><div class="db list">${[["clients","Farms & customers","Every customer and their agreements"],["comp","Compliance","Checks, complaints log, audit trail"]].map(([k,t,s])=>`<div class="row" data-go="${k}"><div class="m"><div class="t">${t}</div><div class="s">${s}</div></div><span>›</span></div>`).join("")}</div>`);
+}
+
+function openDeal(id){
+  const x=S.deals.find(z=>z.id===id); if(!x) return;
+  const si=STAGES.indexOf(x.stage), m=monthly(adv(x),x.rate,x.term);
+  openD(`<div class="dh"><div><span class="tag">${x.id} · ${x.stage}</span><h2 id="dtitle" style="margin-top:6px">${esc(x.asset)}</h2><div class="note" style="margin:2px 0 0">${esc(x.client)} · ${esc(x.contact)}</div></div><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="steps">${STAGES.map((s,i)=>`<i class="${i<=si?"on":""}" title="${s}"></i>`).join("")}</div>
+    <div class="facts">
+      <div><span>Price</span><b class="num">${gbp(x.price)}</b></div><div><span>Deposit</span><b class="num">${gbp(x.dep)}</b></div>
+      <div><span>Financed</span><b class="num">${gbp(adv(x))}</b></div><div><span>Monthly</span><b class="num">${gbp(m)}</b></div>
+      <div><span>Term</span><b>${x.term} months</b></div><div><span>Rate</span><b>${x.rate}%</b></div>
+      <div><span>Lender</span><b>${esc(x.lender)}</b></div><div><span>Your commission</span><b class="num">${gbp(x.comm)}</b></div>
+      <div style="grid-column:1/-1"><span>Supplier</span><b>${esc(x.supplier)}</b></div>
+    </div>
+    ${si<STAGES.length-1?`<button class="btn" type="button" id="adv" style="width:100%;justify-content:center">Move to “${STAGES[si+1]}”</button>`:`<div class="card" style="background:var(--field-lt);border-color:#c9d8b6"><b>Paid out.</b> Supplier paid and the deal is closed. Commission ${gbp(x.comm)} from ${esc(x.lender)}.</div>`}
+    <div style="display:flex;gap:8px;margin-top:8px"><a class="btn ghost sm" href="tel:${esc(x.phone.replace(/\s/g,""))}">Call ${esc(x.contact.split(" ")[0])}</a><button class="btn ghost sm" type="button" id="esign">Send for e-sign</button></div>
+    <div class="sec"><h2>Paperwork</h2><span class="note num" id="pct">${docsPct(x)}% done</span></div>
+    <div id="docs">${DOCS.map((n,i)=>`<label class="check ${x.docs[i]?"done":""}"><input type="checkbox" data-i="${i}" ${x.docs[i]?"checked":""}><span>${n}</span></label>`).join("")}</div>
+    ${x.notes?`<div class="sec"><h2>Notes</h2></div><p style="margin:0">${esc(x.notes)}</p>`:""}
+    <div class="sec"><h2>History</h2></div>
+    <div class="timeline">${x.log.slice().reverse().map(l=>`<p>${esc(l.t)}<small>${dt(l.at)}</small></p>`).join("")}</div>
+  </div>`);
+  const a=$("adv"); if(a) a.onclick=()=>{x.stage=STAGES[si+1];x.log.push({at:new Date().toISOString(),t:"Moved to "+x.stage});if(x.stage==="Paid out"){S.received.unshift({deal:x.id,client:x.client,lender:x.lender,amt:x.comm,at:new Date().toISOString()});x.docs=x.docs.map(()=>true)}save();render();openDeal(id);toast(x.stage==="Paid out"?"Paid out. Commission added to Money":"Moved to "+x.stage)};
+  $("esign").onclick=()=>{x.log.push({at:new Date().toISOString(),t:"Agreement sent to "+x.contact+" for e-signature"});save();openDeal(id);toast("Sent for e-signature (demo, nothing actually sent)")};
+  $("docs").onchange=e=>{const i=+e.target.dataset.i;x.docs[i]=e.target.checked;if(e.target.checked)x.log.push({at:new Date().toISOString(),t:DOCS[i]+" ✓"});save();e.target.parentElement.classList.toggle("done",e.target.checked);$("pct").textContent=docsPct(x)+"% done";render()};
+}
+
+function openEnq(id){
+  const q=S.enquiries.find(z=>z.id===id); if(!q) return;
+  openD(`<div class="dh"><div><span class="tag">${esc(q.src)}</span><h2 id="dtitle" style="margin-top:6px">${esc(q.farm)}</h2><div class="note" style="margin:2px 0 0">${esc(q.name)} · ${esc(q.phone)}</div></div><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="db"><div class="facts"><div><span>Wants to finance</span><b>${esc(q.asset)}</b></div><div><span>Roughly</span><b class="num">${gbp(q.amount)}</b></div><div style="grid-column:1/-1"><span>Came in</span><b>${dt(q.at)}</b></div></div>
+  <button class="btn" type="button" id="conv" style="width:100%;justify-content:center">Start a deal for ${esc(q.name.split(" ")[0])}</button>
+  <a class="btn ghost" href="tel:${esc(q.phone.replace(/\s/g,""))}" style="width:100%;justify-content:center;margin-top:8px">Call ${esc(q.phone)}</a></div>`);
+  $("conv").onclick=()=>{S.enquiries=S.enquiries.filter(z=>z.id!==id);newDeal({client:q.farm,contact:q.name,phone:q.phone,asset:q.asset,price:q.amount,dep:Math.round(q.amount*.1)});};
+}
+
+function newDeal(p){
+  openD(`<div class="dh"><h2 id="dtitle">New deal</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <form class="db" id="nd">
+    <label class="f">Farm or business</label><input class="in" name="client" required value="${esc(p.client||"")}">
+    <div class="two"><div><label class="f">Contact</label><input class="in" name="contact" required value="${esc(p.contact||"")}"></div><div><label class="f">Phone</label><input class="in" name="phone" value="${esc(p.phone||"")}"></div></div>
+    <label class="f">What are they buying?</label><input class="in" name="asset" required value="${esc(p.asset||"")}" placeholder="e.g. 30 in-calf heifers">
+    <label class="f">Supplier</label><input class="in" name="supplier" placeholder="Dealer, auction or seller">
+    <div class="two"><div><label class="f">Price (£)</label><input class="in num" name="price" inputmode="numeric" required value="${p.price||""}"></div><div><label class="f">Deposit (£)</label><input class="in num" name="dep" inputmode="numeric" value="${p.dep||0}"></div></div>
+    <div class="two"><div><label class="f">Term</label><select class="in" name="term">${[24,36,48,60].map(v=>`<option ${v===(p.term||48)?"selected":""}>${v}</option>`).join("")}</select></div><div><label class="f">Lender</label><select class="in" name="lender">${LENDERS.map(l=>`<option>${l}</option>`).join("")}</select></div></div>
+    <label class="f">Rate (%)</label><input class="in num" name="rate" inputmode="decimal" value="${p.rate||7.5}">
+    <button class="btn" style="width:100%;justify-content:center;margin-top:16px">Save deal</button>
+  </form>`);
+  $("nd").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+    const n=Math.max(...S.deals.map(x=>+x.id.slice(2)))+1, price=+f.price||0, dep=+f.dep||0;
+    const x={id:"D-"+n,client:f.client,contact:f.contact,phone:f.phone||"",asset:f.asset,cat:"",supplier:f.supplier||"To confirm",price,dep,term:+f.term,lender:f.lender,rate:+f.rate||0,comm:Math.round((price-dep)*.02),stage:"Proposal in",docs:DOCS.map(()=>false),created:new Date().toISOString(),notes:"",log:[{at:new Date().toISOString(),t:"Deal opened"}]};
+    S.deals.unshift(x);save();stageFilter="Proposal in";route="deals";render();openDeal(x.id);toast("Deal "+x.id+" saved");};
+}
+
+function addComplaint(){
+  openD(`<div class="dh"><h2 id="dtitle">Log a complaint</h2><button class="x" type="button" aria-label="Close">×</button></div><form class="db" id="cf"><label class="f">Customer</label><input class="in" name="who" required><label class="f">What's it about?</label><textarea class="in" name="what" rows="3" required></textarea><button class="btn" style="width:100%;justify-content:center;margin-top:14px">Log it</button></form>`);
+  $("cf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));S.complaints.unshift({who:f.who,what:f.what,at:new Date().toISOString(),closed:false});save();closeD();render();toast("Logged. Final response due by "+dt(new Date(Date.now()+56*day).toISOString()))};
+}
+
+function csv(){
+  const rows=[["Deal","Customer","Lender","Stage","Financed","Commission"],...S.deals.map(x=>[x.id,x.client,x.lender,x.stage,adv(x),x.comm])];
+  const t=rows.map(r=>r.map(v=>{let c=String(v);if(/^[=+\-@]/.test(c))c="'"+c;return `"${c.replace(/"/g,'""')}"`}).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="Wadland commission (demo).csv";a.click();toast("Spreadsheet downloaded");
+}
+
+let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+$("reset").onclick=()=>{S=seed();save();route="today";closeD();render();toast("Demo reset to the starting sample")};
+
+render();
+setTimeout(()=>$("intro").classList.add("gone"), sessionStorage.getItem("wfi")?0:1300);
+try{sessionStorage.setItem("wfi","1")}catch(e){}
+})();
+</script>
+</body>
+</html>
