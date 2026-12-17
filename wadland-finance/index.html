@@ -1112,12 +1112,12 @@ function openDeal(id,keep){
 function openEnq(id){
   const q=S.enquiries.find(z=>z.id===id); if(!q) return;
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Enquiry ${esc(q.id)}</h2><div class="ref">${esc(q.farm)} · received ${ds(q.at)} · ${esc(q.src)}</div></div>${closeBtn}</div>
-  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td class="wrap">${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>${[["email","Email"],["location","Location"],["deposit","Deposit available"],["term","Preferred term"],["supplier","Supplier"],["message","Message"]].filter(([k])=>q[k]).map(([k,l])=>`<tr><td>${l}</td><td class="wrap">${esc(q[k])}</td></tr>`).join("")}`)}
+  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td class="wrap">${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>${[["priceSaid","Price, as they put it"],["email","Email"],["location","Location"],["deposit","Deposit available"],["term","Preferred term"],["supplier","Supplier"],["message","Message"]].filter(([k])=>q[k]).map(([k,l])=>`<tr><td>${l}</td><td class="wrap">${esc(q[k])}</td></tr>`).join("")}`)}
   ${LIVE?"":`<p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(first(q.name))} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${esc(q.id)}">Read the reply</button></span></p>`}
   <div class="btns acts" style="margin-top:16px">${q.phone?`<a class="btn o wide" href="tel:${esc(String(q.phone).replace(/[^\d+]/g,""))}">Ring ${esc(first(q.name))} · ${esc(q.phone)}</a>`:""}<button class="btn wide" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><button class="btn o" type="button" id="eedit">Edit</button></div>`);
   $("eedit").onclick=()=>editEnq(q.id);
   $("eq").onclick=()=>{Object.assign(C,{who:q.farm,contact:q.name,goods:q.goods,price:q.amount,cat:q.cat||guessCat(q.goods)});closeDoc();go("quote");};
-  $("conv").onclick=()=>newDeal({client:q.farm,contact:q.name,phone:q.phone,goods:q.goods,price:q.amount,dep:Math.round(q.amount*.1),fromEnq:id});
+  $("conv").onclick=()=>newDeal({client:q.farm,contact:q.name,phone:q.phone,goods:q.goods,price:q.amount,dep:Math.round(q.amount*.1),supplier:q.supplier,term:parseInt(q.term,10)||0,notes:[["email","Email"],["location","Location"],["priceSaid","Price given"],["deposit","Deposit available"],["term","Preferred term"],["message","Message"]].filter(([k])=>q[k]).map(([k,l])=>l+": "+q[k]).join(". "),fromEnq:id});
 }
 
 function nextStep(x){
@@ -1136,7 +1136,7 @@ function newDeal(p){
     <div class="two"><div><label class="f">Contact</label><input class="in" name="contact" required value="${esc(p.contact||"")}"></div><div><label class="f">Telephone</label><input class="in" name="phone" value="${esc(p.phone||"")}"></div></div>
     <div class="two"><div><label class="f">Customer is a</label><select class="in" name="btype">${optl(BTYPES,p.btype||"Not recorded")}</select></div><div><label class="f">Business or private use</label><select class="in" name="use">${optl(USES,p.use||"Not checked yet")}</select></div></div>
     <label class="f">Goods</label><input class="in" name="goods" required value="${esc(p.goods||"")}" placeholder="e.g. 30 in-calf heifers">
-    <label class="f">Supplier</label><input class="in" name="supplier" placeholder="Dealer, auction or private seller">
+    <label class="f">Supplier</label><input class="in" name="supplier" value="${esc(p.supplier||"")}" placeholder="Dealer, auction or private seller">
     <div class="two"><div><label class="f">Cash price (£)</label><input class="in" name="price" inputmode="numeric" required value="${esc(p.price||"")}"></div><div><label class="f">Deposit (£)</label><input class="in" name="dep" inputmode="numeric" value="${esc(p.dep||0)}"></div></div>
     <div class="two"><div><label class="f">Product</label><select class="in" name="product">${optl(PRODUCTS,p.product||PRODUCTS[0])}</select></div><div><label class="f">Term (months)</label><select class="in" name="term">${(terms.includes(t0)?terms:[t0,...terms]).map(v=>`<option ${v===t0?"selected":""}>${v}</option>`).join("")}</select></div></div>
     <div class="two"><div><label class="f">Lender</label><select class="in" name="lender">${optl(LENDERS,LENDERS[0])}</select></div><div><label class="f">Interest rate (% a year)</label><input class="in" name="rate" inputmode="decimal" value="${esc(p.rate||7.5)}"></div></div>
@@ -1170,7 +1170,7 @@ const NICE={"Identity and address verified":"Photo ID and a recent utility bill"
 function missingAll(x){return DOCS.filter((n,i)=>!x.docs[i]&&i<5);}
 function jobs(){
   const J=[];
-  S.enquiries.forEach(q=>J.push({key:"reply:"+q.id,what:"Acknowledged the website enquiry ("+q.id+") and asked for the supplier's quote",who:q.farm,sent:S.sent["reply:"+q.id]||q.at,auto:true}));
+  if(!LIVE) S.enquiries.forEach(q=>J.push({key:"reply:"+q.id,what:"Acknowledged the website enquiry ("+q.id+") and asked for the supplier's quote",who:q.farm,sent:S.sent["reply:"+q.id]||q.at,auto:true}));
   live().filter(x=>x.stage==="With lender").forEach(x=>J.push({key:"chase:"+x.id,what:"Chaser to "+esc(x.lender)+" for a decision on "+x.id,who:x.client,sent:S.sent["chase:"+x.id]}));
   live().filter(x=>(x.stage==="Proposal received"||x.stage==="With lender")&&missingAll(x).length).forEach(x=>J.push({key:"docs:"+x.id,what:"Request to the customer for "+missingAll(x).length+" missing item"+(missingAll(x).length>1?"s":"")+" on "+x.id,who:x.client,sent:S.sent["docs:"+x.id]}));
   S.agreements.filter(endingSoon).forEach(a=>J.push({key:"renew:"+a.id,what:"Letter about the "+esc(lc(a.goods))+" agreement ending "+ds(a.ends),who:a.client,sent:S.sent["renew:"+a.id]}));
@@ -1199,7 +1199,7 @@ function openJob(key){
   const b=$("lsend"); if(b) b.onclick=()=>{S.sent[key]=new Date().toISOString();S.sent[key+":body"]=$("lbody").value;S.did[MINKEY[L.kind]]++;
     if(L.kind==="docs") S.tour.docs=true; if(L.kind==="renewal") S.tour.renewal=true;
     const id=key.split(":")[1], x=S.deals.find(z=>z.id===id); if(x) x.log.push({at:new Date().toISOString(),t:(L.kind==="chase"?"Chaser sent to ":"Paperwork request sent to ")+(L.kind==="chase"?x.lender:x.contact)});
-    save();closeDoc();render();toast(L.kind==="renewal"?"Sent. A follow-up call is in your diary for next week.":"Sent, and noted on the file.");
+    save();closeDoc();render();toast(L.kind==="renewal"?LIVE?"Marked as sent, with a follow-up call in your diary. No email has gone.":"Sent. A follow-up call is in your diary for next week.":LIVE?"Marked as sent on the file. No email has gone.":"Sent, and noted on the file.");
     if(L.kind==="renewal") S.diary.push({at:d(7),time:"10:00",t:"Call "+L.to,s:"Follow up the renewal letter"}),save();};
 }
 function openProposal(x){
@@ -1593,72 +1593,94 @@ $("reset").onclick=()=>{if(LIVE&&!confirm("Put all the sample customers and deal
 
 /* ---------- Working copy: sign in, load, save, and pick up enquiries from the website ---------- */
 var LV; /* var, not let: save() can run before this line */
-function liveState(){return LV||(LV={token:"",version:-1,merged:[],dirty:false,busy:false,timer:0,ready:false});}
+function liveState(){return LV||(LV={token:"",gen:0,version:-1,merged:[],dirty:false,busy:false,failed:false,timer:0,ready:false,prev:null});}
+const liveId=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return [...b].map((x,i)=>([4,6,8,10].includes(i)?"-":"")+x.toString(16).padStart(2,"0")).join("");};
 async function liveCall(action,body){
-  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action,token:liveState().token},body))});
-  let j={};try{j=await r.json()}catch(e){}
-  return {s:r.status,j};
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{
+    const r=await fetch(API,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action,token:liveState().token},body))});
+    const j=await r.json().catch(()=>({}));
+    return {s:r.status,j};
+  }finally{clearTimeout(t)}
 }
 function liveStatus(t,bad){const n=$("lvstat");if(n){n.textContent=t;n.className=bad?"bad":"";}}
-function liveSave(){const L=liveState();if(!L.ready)return;L.dirty=true;liveStatus("Saving");clearTimeout(L.timer);L.timer=setTimeout(livePush,600);}
+function liveArm(ms){const L=liveState();clearTimeout(L.timer);L.timer=setTimeout(livePush,ms);}
+function liveSave(){const L=liveState();if(!L.ready)return;L.dirty=true;L.failed=false;liveStatus("Saving");liveArm(600);}
 async function livePush(){
-  const L=liveState();if(L.busy||!L.dirty||!L.ready)return;
-  L.busy=true;L.dirty=false;const merged=L.merged.slice();let retry=0;
-  try{
-    const {s,j}=await liveCall("save",{version:L.version,data:S,merged});
-    if(s===200){L.version=j.version;L.merged=L.merged.filter(x=>!merged.includes(x));if(!L.dirty)liveStatus("Saved");}
-    else if(s===409){L.merged=[];L.dirty=false;L.version=-1;L.busy=false;await livePull();toast("This was changed on another device, so the latest copy has been loaded. Check your last change.");}
-    else if(s===401){liveOut("You've been signed out. Sign in again to carry on.");}
-    else if(s===400||s===413){liveStatus("Not saved: ring Will",1);}
-    else throw new Error(String(s));
-  }catch(e){L.dirty=true;retry=5000;liveStatus("Not saved yet, trying again",1);}
+  const L=liveState();if(!L.dirty||!L.ready)return;
+  if(L.busy){liveArm(200);return;}
+  L.busy=true;L.dirty=false;
+  const gen=L.gen,merged=L.merged.slice(),op=liveId(),prev=L.prev;let r=null;
+  /* prev: the last save whose answer never came back, so the server can tell "our own save" from somebody else's. */
+  try{r=await liveCall("save",{version:L.version,data:S,merged,op,prev});}catch(e){}
+  if(gen!==L.gen)return;
   L.busy=false;
-  if(L.dirty&&L.ready){clearTimeout(L.timer);L.timer=setTimeout(livePush,retry||100);}
+  if(r&&r.s===200){L.prev=null;L.version=r.j.version;L.merged=L.merged.filter(x=>!merged.includes(x));if(!L.dirty)liveStatus("Saved");}
+  else if(r&&r.s===409){
+    L.prev=null;L.merged=[];L.dirty=false;L.version=-1;closeDoc();
+    if(document.activeElement)document.activeElement.blur();
+    if(await livePull(false,true)){if(gen===L.gen)toast("Somebody saved on another device first, so your last change wasn't kept. This is the latest copy: please make it again.");}
+    else if(gen===L.gen)liveGate("Can't load the latest copy. Check your internet, then press Try again.",1);
+    return;
+  }
+  else if(r&&r.s===401){liveOut("You've been signed out. Sign in again to carry on.");return;}
+  else if(r&&(r.s===400||r.s===413)){L.failed=true;liveStatus("Not saved: ring Will",1);return;}
+  else{L.dirty=true;L.prev=r?L.prev:op;liveStatus("Not saved yet, trying again",1);liveArm(5000);return;}
+  if(L.dirty)liveArm(100);
 }
 const WEBCAT={"Dairy cattle":"Dairy cattle","Tractor or machinery":"Tractors & machinery","Milking parlour / tank / dairy equipment":"Milking parlours & dairy equipment","Forestry equipment":"Forestry equipment","Vehicle, 4x4 or trailer":"Pickups, 4x4s & cars"};
-const webAmount=v=>{const m=String(v||"").toLowerCase().replace(/,/g,"").match(/(\d+(?:\.\d+)?)\s*(k|m)?/);return m?Math.round(+m[1]*(m[2]==="k"?1e3:m[2]==="m"?1e6:1)):0;};
+/* Only trust a plain single figure ("£58,000", "58k"). Anything else stays as the customer wrote it. */
+const webAmount=v=>{const m=String(v||"").toLowerCase().replace(/[,£\s]/g,"").match(/^(?:about|approx\.?|around|c\.?|~)?(\d+(?:\.\d+)?)(k|m)?(?:ish|max|\+)?$/);return m?Math.round(+m[1]*(m[2]==="k"?1e3:m[2]==="m"?1e6:1)):0;};
+const clip=(v,n)=>Array.from(String(v||"")).slice(0,n).join("");
 function liveMerge(list){
   const L=liveState();let last=null;
   list.filter(e=>!L.merged.includes(e.id)).forEach(e=>{const f=e.f||{},id="E-"+nextEnq();
-    S.enquiries.unshift({id,name:f.name||"",farm:f.business||f.name||"",phone:f.phone||"",goods:f.asset==="Something else"&&f.message?f.message.slice(0,80):(f.asset||"Not said"),cat:WEBCAT[f.asset]||"Other",amount:webAmount(f.price),at:e.at,src:"Website quote form",email:f.email||"",location:f.location||"",deposit:f.deposit||"",term:f.term==="Not sure"?"":(f.term||""),supplier:f.supplier||"",message:f.message||""});
+    S.enquiries.unshift({id,name:f.name||"",farm:f.business||f.name||"",phone:f.phone||"",goods:f.asset==="Something else"&&f.message?clip(f.message,80):(f.asset||"Not said"),cat:WEBCAT[f.asset]||"Other",amount:webAmount(f.price),at:e.at,src:"Website quote form",priceSaid:f.price||"",email:f.email||"",location:f.location||"",deposit:f.deposit||"",term:f.term==="Not sure"?"":(f.term||""),supplier:f.supplier||"",message:f.message||""});
     L.merged.push(e.id);last={id,name:f.name||"someone"};});
   return last;
 }
 /* Don't redraw under somebody's hands: wait while a file is open or a box is being typed in. */
 const liveQuiet=()=>!$("doc").classList.contains("on")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
-async function livePull(first){
-  const L=liveState();if(L.busy||L.dirty)return;
-  if(!first&&!liveQuiet())return;
-  L.busy=true;
-  try{
-    const {s,j}=await liveCall("load",{version:L.version});
-    if(s===401){L.busy=false;liveOut(first?"":"You've been signed out. Sign in again to carry on.");return;}
-    if(s!==200)throw new Error(String(s));
-    if(L.dirty||(!first&&!liveQuiet())){L.busy=false;return;}
-    let draw=first;
-    if(j.version!==L.version){S=migrate(j.data)||migrate(seed());M=Object.assign(DEF_M(),S.mins);S.mins=M;L.version=j.version;draw=true;}
-    L.ready=true;const got=liveMerge(j.enquiries||[]);L.busy=false;
-    if(got){if(route==="enq")FRESH='[data-enq="'+got.id+'"]';liveSave();draw=true;}
-    if(draw){$("view").classList.add("still");render();}
-    if(got)toast("New enquiry from your website: "+got.name);
-    liveStatus(L.dirty?"Saving":"Saved");
-    document.body.classList.remove("lv-lock");$("lvgate").hidden=true;
-  }catch(e){L.busy=false;if(first){liveGate("Can't reach the office system. Check your internet and try again.");}else liveStatus("No connection",1);}
+async function livePull(first,force){
+  const L=liveState();if(L.busy||L.dirty||!L.token)return false;
+  const go=()=>first||force||liveQuiet();
+  if(!go())return false;
+  L.busy=true;const gen=L.gen;let r=null;
+  try{r=await liveCall("load",{version:L.version});}catch(e){}
+  if(gen!==L.gen)return false;
+  L.busy=false;
+  if(r&&r.s===401){liveOut(first&&!force?"":"You've been signed out. Sign in again to carry on.");return false;}
+  if(!r||r.s!==200){if(first)liveGate("Can't reach the office system. Check your internet, then press Try again.",1);else liveStatus("No connection",1);return false;}
+  if(L.dirty||!go())return false;
+  const j=r.j;let draw=first||force;
+  if(j.version!==L.version){S=migrate(j.data)||migrate(seed());M=Object.assign(DEF_M(),S.mins);S.mins=M;L.version=j.version;L.failed=false;draw=true;}
+  L.ready=true;const got=liveMerge(j.enquiries||[]);
+  if(got){if(route==="enq")FRESH='[data-enq="'+got.id+'"]';liveSave();draw=true;}
+  if(draw){$("view").classList.add("still");render();}
+  if(got)toast("New enquiry from your website: "+got.name);
+  if(!L.failed)liveStatus(L.dirty?"Saving":"Saved");
+  document.body.classList.remove("lv-lock");$("lvgate").hidden=true;
+  return true;
 }
-function liveGate(msg){document.body.classList.add("lv-lock");$("lvgate").hidden=false;$("lvmsg").textContent=msg||"";setTimeout(()=>$("lvcode").focus(),50);}
-function liveOut(msg){const L=liveState();L.token="";L.ready=false;L.dirty=false;L.merged=[];L.version=-1;clearTimeout(L.timer);try{localStorage.removeItem("wadland-office-token")}catch(e){}closeDoc();$("view").innerHTML="";liveGate(msg);}
+/* keep: still signed in, so the button only needs to try again. */
+function liveGate(msg,keep){document.body.classList.add("lv-lock");$("lvgate").hidden=false;$("lvmsg").textContent=msg||"";$("lvcode").required=!keep;$("lvcodew").hidden=!!keep;$("lvgo").textContent=keep?"Try again":"Sign in";setTimeout(()=>$(keep?"lvgo":"lvcode").focus(),50);}
+function liveOut(msg){const L=liveState();L.gen++;L.token="";Object.assign(L,{ready:false,dirty:false,busy:false,failed:false,merged:[],version:-1,prev:null});clearTimeout(L.timer);try{localStorage.removeItem("wadland-office-token")}catch(e){}closeDoc();$("view").innerHTML="";liveGate(msg);}
 function liveBoot(){
   const L=liveState();
   document.title="Wadland Finance office";
-  document.querySelector(".note>span").innerHTML='<b>Working copy</b>Joined to your website.<span class="long"> Customers and figures are samples, and no emails go out yet.</span>';
+  document.querySelector(".note>span").innerHTML='<b>Working copy</b>No emails go out yet.<span class="long"> Joined to your website. Customers and figures are samples.</span>';
   $("rewel").outerHTML='<span id="lvstat">Saved</span><span class="sep">|</span><button type="button" id="lvout">Sign out</button>';
   $("reset").textContent="Put samples back";
   const g=document.createElement("div");g.id="lvgate";g.hidden=true;
-  g.innerHTML='<form id="lvform"><img src="'+SITE+'/assets/img/logo.png" alt="Wadland Finance"><h1>Office sign-in</h1><label for="lvcode">Access code</label><input id="lvcode" class="in" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required><p id="lvmsg" role="alert"></p><button class="btn" id="lvgo">Sign in</button><p class="ref">Lost the code? Ring Will on <a href="tel:+447584065559">07584 065559</a>.</p></form>';
+  g.innerHTML='<form id="lvform"><img src="'+SITE+'/assets/img/logo.png" alt="Wadland Finance"><h1>Office sign-in</h1><div id="lvcodew"><label for="lvcode">Access code</label><input id="lvcode" class="in" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></div><p id="lvmsg" role="alert"></p><button class="btn" id="lvgo">Sign in</button><p class="ref">Lost the code? Ring Will on <a href="tel:+447584065559">07584 065559</a>.</p></form>';
   const st=document.createElement("style");st.textContent='#lvgate{position:fixed;inset:0;z-index:999;background:#f6f1e7;display:grid;place-items:center;padding:20px}#lvgate[hidden]{display:none}#lvform{background:#fff;border:1px solid #d9cdbb;border-top:6px solid #803537;padding:28px;width:min(380px,100%);box-sizing:border-box}#lvform img{width:100%;height:auto;margin-bottom:18px}#lvform h1{font-size:22px;margin:0 0 14px}#lvform label{display:block;margin-bottom:6px;font-weight:600}#lvform .in{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.08em}#lvform .btn{width:100%}#lvmsg{color:#a3262a;min-height:1.4em;margin:8px 0}.lv-lock{overflow:hidden}.lv-lock>*:not(#lvgate){visibility:hidden}#lvstat.bad{font-weight:700;text-decoration:underline}';
   document.head.appendChild(st);document.body.appendChild(g);
-  $("lvout").onclick=async()=>{if(L.dirty){await livePush();if(L.dirty&&!confirm("Your last change hasn't saved. Sign out anyway?"))return;}liveCall("logout",{}).catch(()=>{});liveOut("");};
+  $("lvout").onclick=async()=>{const b=$("lvout");b.disabled=true;
+    for(let i=0;i<40&&(L.dirty||L.busy);i++){if(!L.busy)livePush();await new Promise(r=>setTimeout(r,250));}
+    b.disabled=false;if((L.dirty||L.busy||L.failed)&&!confirm("Your last change hasn't saved. Sign out anyway?"))return;
+    liveCall("logout",{}).catch(()=>{});liveOut("");};
   $("lvform").onsubmit=async e=>{e.preventDefault();const b=$("lvgo");b.disabled=true;$("lvmsg").textContent="";
+    if(L.token){await livePull(true);b.disabled=false;return;}
     try{const {s,j}=await liveCall("login",{code:$("lvcode").value});
       if(s===200){L.token=j.token;try{localStorage.setItem("wadland-office-token",j.token)}catch(e){}$("lvcode").value="";await livePull(true);}
       else $("lvmsg").textContent=s===401?"That code isn't right. Check it and try again.":s===429?"Too many tries. Wait 15 minutes and try again.":"Something went wrong at our end. Try again in a minute.";
@@ -1667,7 +1689,7 @@ function liveBoot(){
   try{L.token=localStorage.getItem("wadland-office-token")||""}catch(e){}
   if(L.token){document.body.classList.add("lv-lock");livePull(true);}else liveGate("");
   setInterval(()=>{if(L.ready&&!document.hidden)livePull()},5000);
-  addEventListener("beforeunload",e=>{if(L.dirty||(L.busy&&L.merged.length)){e.preventDefault();e.returnValue="";}});
+  addEventListener("beforeunload",e=>{if(L.dirty||L.failed){e.preventDefault();e.returnValue="";}});
 }
 if(LIVE)liveBoot();else render();
 })();

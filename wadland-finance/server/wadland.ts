@@ -15,6 +15,8 @@ const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16)
 const sha = async (s: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 const FIELDS: Record<string, number> = { name: 100, business: 120, phone: 40, email: 160, location: 120, asset: 80, price: 30, deposit: 30, term: 30, supplier: 160, message: 2000 };
 const MAX = 2_000_000;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const uuid = (v: unknown) => (typeof v === "string" && UUID.test(v) ? v : null);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -28,7 +30,7 @@ Deno.serve(async (req) => {
     if (!b || typeof b !== "object" || Array.isArray(b)) throw 0;
   } catch { return out(400, { error: "bad request" }); }
 
-  const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   const who = (await sha("wadland:" + ip)).slice(0, 24);
   try {
     if (b.action === "enquiry") {
@@ -37,10 +39,10 @@ Deno.serve(async (req) => {
       const f: Record<string, string> = {};
       for (const k of Object.keys(FIELDS)) {
         const v = src[k];
-        if (typeof v === "string" && v.trim()) f[k] = v.trim().slice(0, FIELDS[k]);
+        if (typeof v === "string" && v.trim()) f[k] = Array.from(v.trim().toWellFormed().replaceAll("\0", "")).slice(0, FIELDS[k]).join("");
       }
       if (!f.name || !f.phone || src.consent !== true) return out(400, { error: "name, phone and consent are needed" });
-      const { data, error } = await db.rpc("wadland_enquiry", { p_who: who, p_fields: f });
+      const { data, error } = await db.rpc("wadland_enquiry", { p_who: who, p_fields: f, p_id: uuid(b.id) });
       if (error) throw error;
       return data === "ok" ? out(200, { ok: true }) : out(429, { error: "busy" });
     }
@@ -61,8 +63,8 @@ Deno.serve(async (req) => {
     if (b.action === "save") {
       const d = b.data as { deals?: unknown } | null;
       if (!d || typeof d !== "object" || !Array.isArray(d.deals) || !Number.isSafeInteger(b.version)) return out(400, { error: "data" });
-      const merged = (Array.isArray(b.merged) ? b.merged : []).filter((x) => typeof x === "string" && /^[0-9a-f-]{36}$/.test(x)).slice(0, 50);
-      const { data, error } = await db.rpc("wadland_save", { p_token_hash: th, p_version: b.version, p_data: d, p_merged: merged });
+      const merged = (Array.isArray(b.merged) ? b.merged : []).filter((x) => uuid(x)).slice(0, 50);
+      const { data, error } = await db.rpc("wadland_save", { p_token_hash: th, p_version: b.version, p_data: d, p_merged: merged, p_op: uuid(b.op), p_prev: uuid(b.prev) });
       if (error) throw error;
       if (!data) return out(401, { error: "signed out" });
       return out(data.conflict ? 409 : 200, data);
