@@ -542,6 +542,10 @@ td.empty{padding:18px 14px!important;white-space:normal}
 <script>
 (function(){
 "use strict";
+/* LIVE: the working copy. Signs in, keeps its data on the server and takes real enquiries from the website form.
+   Without it, this page is the demonstration and everything stays on the device. */
+const LIVE=/^\/wadland-office/.test(location.pathname)||/[?&]live\b/.test(location.search);
+const API=window.WADLAND_API||"https://xnpnbpgkwudsasirzuav.supabase.co/functions/v1/wadland", SITE="https://wadland-finance.vercel.app";
 const KEY="wadland-demo-v9", OLDKEYS=["wadland-demo-v8","wadland-demo-v8c","wadland-demo-v8b","wadland-demo-v7"];
 /* v9 adds Andrew's typical deal size to his figures (S.mins.dealSize). Older saves are brought across by migrate() and DEF_M(). */
 const STAGES=["Proposal received","With lender","Approved","Documents signed","Paid out"];
@@ -670,11 +674,11 @@ function migrate(s){
   s.seq=Object.assign({deal:Math.max(2614,mx(s.deals,x=>+String(x.id).split("/")[1]||0),mx(s.received,r=>+String(r.deal).split("/")[1]||0)),enq:Math.max(119,mx(s.enquiries,q=>+String(q.id).slice(2)||0))},s.seq||{});
   return s;
 }
-let S=[KEY,...OLDKEYS].reduce((s,k)=>s||migrate(load(k)),null)||migrate(seed());
+let S=LIVE?migrate(seed()):[KEY,...OLDKEYS].reduce((s,k)=>s||migrate(load(k)),null)||migrate(seed());
 function syncCfg(){LENDERS=S.cfg.lenders.map(l=>l.name);PRODUCTS=S.cfg.products;DOCS=S.cfg.docs;S.deals.forEach(x=>{while(x.docs.length<DOCS.length)x.docs.push(null);if(x.docs.length>DOCS.length)x.docs.length=DOCS.length;});
   const b=S.cfg.biz;document.getElementById("addr").innerHTML=esc(b.company)+" · "+esc(b.addr)+"<br>Authorised and regulated by the Financial Conduct Authority · FRN "+esc(b.frn);
   document.getElementById("foot").textContent=b.name+" is a trading style of "+b.company+", a credit broker, not a lender. Office system prepared for "+b.company+" by WDG Videography, Cheltenham.";}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(LIVE){liveSave();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const lc=s=>{s=String(s||"");return /^[A-Z][a-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s};
 const fill=(t,v)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
 const office=()=>{const b=S.cfg.biz;return "\n\n"+b.greeting+"\n\n"+b.signoff+"\n"+b.name+"\n"+b.office+(b.mobile?" · "+b.mobile:"");};
@@ -721,7 +725,7 @@ function countUp(){
 }
 
 const TABS=[["today","Today"],["inbox","Inbox"],["enq","Enquiries"],["quote","Quote & return"],["deals","Deals"],["diary","Diary"],["cust","Customers"],["comm","Commission"],["acc","Accounts"],["comp","Compliance"],["rep","Monthly report"],["set","Settings"],["save","What it saves"]];
-let route=(()=>{try{return (localStorage.getItem(KEY+"-seen")||localStorage.getItem("wadland-demo-v8-seen"))?"today":"welcome"}catch(e){return "welcome"}})();
+let route=LIVE?"today":(()=>{try{return (localStorage.getItem(KEY+"-seen")||localStorage.getItem("wadland-demo-v8-seen"))?"today":"welcome"}catch(e){return "welcome"}})();
 function idx(){
   const n={enq:S.enquiries.length,comp:missing().length,inbox:S.emails.filter(m=>m.status==="suggest").length};
   const lab=Object.fromEntries(TABS), cur=k=>route===k?' aria-current="page"':"";
@@ -762,7 +766,7 @@ function vToday(){
    <tr><td>Agreements ending within three months</td><td class="n">${ending.length}</td><td class="n"></td></tr>`;
   const tel=p=>p?`<a class="btn o mini" href="tel:${esc(String(p).replace(/\s/g,""))}">Ring</a>`:"";
   const actions=[
-    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Ring ${esc(first(q.name))} about the ${esc(lc(q.goods))}, about ${gbp0(q.amount)}. Already acknowledged.</td><td>${ds(q.at)}</td><td>${tel(q.phone)}</td></tr>`),
+    ...S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${esc(q.farm)}</td><td class="wrap">Ring ${esc(first(q.name))} about the ${esc(lc(q.goods))}, about ${gbp0(q.amount)}.${LIVE?"":" Already acknowledged."}</td><td>${ds(q.at)}</td><td>${tel(q.phone)}</td></tr>`),
     ...missing().map(o=>`<tr data-deal="${o.x.id}"><td class="u">${o.x.id}</td><td>${esc(o.x.client)}</td><td class="wrap"><span class="miss">Outstanding:</span> ${esc(o.m.join("; "))}</td><td>Before submission</td><td>${tel(o.x.phone)}</td></tr>`),
     ...L.filter(x=>x.stage==="With lender").map(x=>S.sent["chase:"+x.id]
       ?`<tr data-deal="${x.id}"><td class="u">${x.id}</td><td>${esc(x.client)}</td><td class="wrap">Chased ${esc(x.lender)} on ${ds(S.sent["chase:"+x.id])}. Ring them if no answer by tomorrow (ref ${esc(x.lref||"to follow")})</td><td>Tomorrow</td><td></td></tr>`
@@ -780,7 +784,7 @@ function vToday(){
     fig("Enquiries waiting for your call",String(S.enquiries.length),gbp0(S.enquiries.reduce((a,q)=>a+q.amount,0))+" asked for")+
     fig("Agreements ending",String(ending.length),"Within three months: worth a call"),5);
   return title("Today","",plate("cow-and-calf","Holstein cow and calf.","tplate",340,118,"A Holstein cow and her calf"),dl(today.toISOString()))+plate("cow-and-calf","","tstrip",390,84,"A Holstein cow and her calf")+phoneBar()+pos+
-  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="empty"><div class="emp">${plate("sq-cattle","","",64,64,"")}<span>Nothing waiting. Everything is sent and filed.</span></div></td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` So far in this demo: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:"")).replace('<section class="sh">','<section class="sh lead">')+
+  sheet("Ready for you to send"+(wait.length+(ask?1:0)?" · "+(wait.length+(ask?1:0)):""),"",["Job","Customer","Status",""],(waitRows||`<tr><td colspan="4" class="empty"><div class="emp">${plate("sq-cattle","","",64,64,"")}<span>Nothing waiting. Everything is sent and filed.</span></div></td></tr>`)+(showSent?sentJ.map(jobRow).join(""):""),doneLine,"The system writes these from what's on file. You read them, change anything you like, and press send. In the full system they go from your own email address."+(jobsDone()?` ${LIVE?"So far":"So far in this demo"}: ${plural(jobsDone(),"job")} done for you, about ${plural(Math.round(minsDone()),"minute")} of work at the times on <button type="button" class="linkb" data-go="save">What it saves</button>.`:"")).replace('<section class="sh">','<section class="sh lead">')+
   sheet("Action list","",["Ref","Customer","Action","Received / due",""],actions||`<tr><td colspan="5" class="empty"><div class="emp">${plate("cow-and-calf","","",64,64,"")}<span>Nothing outstanding.</span></div></td></tr>`,"Click a line to open it. Ring dials straight from your phone.")+
   `<div class="cols"><div>${diary}</div><div>${sheet("Agreements ending soon","",["Customer","Goods","Lender","Ends"],ending.map(a=>`<tr data-ag="${a.id}"><td>${esc(a.client)}</td><td>${esc(a.goods)}</td><td>${esc(a.lender)}</td><td>${ds(a.ends)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">None in the next three months.</td></tr>`,"Worth a call: these customers will be replacing kit.")}</div></div>`;
 }
@@ -828,7 +832,7 @@ function webForm(){
 }
 function vEnq(){
   return title("Enquiries","Quote requests from your website, your emails and calls to the office, all in one list.")+
-  sheet("Enquiries waiting for your call","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty"><div class="emp">${plate("sq-tractor","","",64,64,"")}<span>None waiting. New quote requests from the website arrive here.</span></div></td></tr>`)+webForm();
+  sheet("Enquiries waiting for your call","",["Ref","Received","Name","Business","Goods","#Approx. value","Source"],S.enquiries.map(q=>`<tr data-enq="${q.id}"><td class="u">${q.id}</td><td>${ds(q.at)}</td><td>${esc(q.name)}</td><td>${esc(q.farm)}</td><td>${esc(q.goods)}</td><td class="n">${gbp0(q.amount)}</td><td>${esc(q.src)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty"><div class="emp">${plate("sq-tractor","","",64,64,"")}<span>None waiting. New quote requests from the website arrive here.</span></div></td></tr>`)+(LIVE?`<p class="ref" style="margin-top:14px">Joined to the quote form on your website. <a href="${SITE}/get-a-quote/" target="_blank" rel="noopener">Open the form</a>, send a request, and it lands on this list within a few seconds.</p>`:webForm());
 }
 
 /* Payment months, counted from the start (payments in arrears). Seasonal skips July and August, before harvest money comes in. */
@@ -1041,7 +1045,7 @@ function render(){
   if(route==="save") document.querySelectorAll("[data-m]").forEach(el=>el.onchange=e=>{const k=e.target.dataset.m;M[k]=+e.target.value.replace(/[^\d.]/g,"")||0;if(k==="avgComm"||k==="kept")M.editedV=true;else M.edited=true;save();rerender()});
   if(route==="save"){$("next").onclick=nextSteps;$("yfig").onclick=yourFigures;}
   if(route==="deals") $("newDeal").onclick=()=>newDeal({});
-  if(route==="enq") $("wf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  if(route==="enq"&&$("wf")) $("wf").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
     const n=nextEnq();
     S.enquiries.unshift({id:"E-"+n,name:f.name.trim(),farm:f.farm.trim(),phone:f.phone,goods:f.goods||f.cat,cat:f.cat,amount:+String(f.amount).replace(/[^\d.]/g,"")||0,at:new Date().toISOString(),src:"Website quote form"});
     S.did.form++;S.tour.form=true;save();FRESH='[data-enq="E-'+n+'"]';render();window.scrollTo({top:0,behavior:"smooth"});toast("E-"+n+" is in, with a reply already sent. Nobody typed a thing.");};
@@ -1108,8 +1112,8 @@ function openDeal(id,keep){
 function openEnq(id){
   const q=S.enquiries.find(z=>z.id===id); if(!q) return;
   openDoc(`<div class="dtop"><div><h2 id="dtitle">Enquiry ${esc(q.id)}</h2><div class="ref">${esc(q.farm)} · received ${ds(q.at)} · ${esc(q.src)}</div></div>${closeBtn}</div>
-  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td class="wrap">${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>`)}
-  <p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(first(q.name))} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${esc(q.id)}">Read the reply</button></span></p>
+  ${sheet("Details","",null,`<tr><td style="width:40%">Name</td><td>${esc(q.name)}</td></tr><tr><td>Business</td><td>${esc(q.farm)}</td></tr><tr><td>Telephone</td><td>${esc(q.phone)}</td></tr><tr><td>Goods</td><td class="wrap">${esc(q.goods)}</td></tr><tr><td>Approximate value</td><td class="n">${gbp0(q.amount)}</td></tr>${[["email","Email"],["location","Location"],["deposit","Deposit available"],["term","Preferred term"],["supplier","Supplier"],["message","Message"]].filter(([k])=>q[k]).map(([k,l])=>`<tr><td>${l}</td><td class="wrap">${esc(q[k])}</td></tr>`).join("")}`)}
+  ${LIVE?"":`<p style="margin:14px 0 0"><span class="stamp">Acknowledged</span> <span class="ref">The system replied to ${esc(first(q.name))} the minute this came in, and put it on your action list. <button type="button" class="linkb" data-job="reply:${esc(q.id)}">Read the reply</button></span></p>`}
   <div class="btns acts" style="margin-top:16px">${q.phone?`<a class="btn o wide" href="tel:${esc(String(q.phone).replace(/[^\d+]/g,""))}">Ring ${esc(first(q.name))} · ${esc(q.phone)}</a>`:""}<button class="btn wide" type="button" id="conv">Open a deal for ${esc(q.name)}: everything is filled in</button><button class="btn o" type="button" id="eq">Build a quote and return</button><button class="btn o" type="button" id="eedit">Edit</button></div>`);
   $("eedit").onclick=()=>editEnq(q.id);
   $("eq").onclick=()=>{Object.assign(C,{who:q.farm,contact:q.name,goods:q.goods,price:q.amount,cat:q.cat||guessCat(q.goods)});closeDoc();go("quote");};
@@ -1451,6 +1455,7 @@ const STEPS=[
 ];
 let glistOpen=false, prevDone=null, justDone="";
 function guide(){
+  if(LIVE){$("guide").innerHTML="";return;}
   if(route==="welcome"){$("guide").innerHTML="";$("guide").style.display="none";return;} $("guide").style.display="";
   const flags=STEPS.map(s=>!!s.done()), n=flags.filter(Boolean).length, nx=STEPS.find(s=>!s.done()), left=STEPS.length-n;
   if(prevDone){const k=flags.findIndex((f,i)=>f&&!prevDone[i]); if(k>=0) justDone=STEPS[k].t;}
@@ -1560,7 +1565,7 @@ function nextSteps(){
   openDoc(`<div class="dtop"><div><h2 id="dtitle">What happens next</h2><div class="ref">From Will at WDG Videography, who built this for you.</div></div>${closeBtn}</div>
   <div class="letter"><div class="lt">Andrew, <small>${ds(today.toISOString())}</small></div>
   <p style="margin-top:0">Thank you for taking the time to look round.</p>
-  <p>${yours()}, it gives you back about <b>${hy} hours a year</b>, roughly ${plural(Math.round(hy/8),"working day")}.${jd?` In this demo it has already done or written ${plural(jd,"job")} for you, about ${plural(Math.round(minsDone()),"minute")} of work.`:""}</p>
+  <p>${yours()}, it gives you back about <b>${hy} hours a year</b>, roughly ${plural(Math.round(hy/8),"working day")}.${jd?` ${LIVE?"So far":"In this demo"} it has already done or written ${plural(jd,"job")} for you, about ${plural(Math.round(minsDone()),"minute")} of work.`:""}</p>
   <p>Carrying on as now, those hours still go on typing, chasing and filing, and ${plural(M.renewMonth*12,"agreement")} a year end with no letter unless you remember.</p>
   <p>There's no price on this page because it depends on what you want it to do. We'd work that out together, and talking it through commits you to nothing.</p>
   <p class="sig" style="margin-bottom:0">Will</p><p class="ref" style="margin-top:0">07584 065559 · will@wdgvideography.com</p></div>
@@ -1584,8 +1589,87 @@ function nextSteps(){
 
 /* Longer messages stay up long enough to read. */
 let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(5000,2600+Math.max(0,m.length-60)*35))}
-$("reset").onclick=()=>{S=migrate(seed());M=DEF_M();S.mins=M;save();route="today";closeDoc();render();toast("Demonstration restarted")};
-render();
+$("reset").onclick=()=>{if(LIVE&&!confirm("Put all the sample customers and deals back as they were? Everything typed in so far goes, on every device."))return;S=migrate(seed());M=DEF_M();S.mins=M;save();route="today";closeDoc();render();toast("Demonstration restarted")};
+
+/* ---------- Working copy: sign in, load, save, and pick up enquiries from the website ---------- */
+var LV; /* var, not let: save() can run before this line */
+function liveState(){return LV||(LV={token:"",version:-1,merged:[],dirty:false,busy:false,timer:0,ready:false});}
+async function liveCall(action,body){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action,token:liveState().token},body))});
+  let j={};try{j=await r.json()}catch(e){}
+  return {s:r.status,j};
+}
+function liveStatus(t,bad){const n=$("lvstat");if(n){n.textContent=t;n.className=bad?"bad":"";}}
+function liveSave(){const L=liveState();if(!L.ready)return;L.dirty=true;liveStatus("Saving");clearTimeout(L.timer);L.timer=setTimeout(livePush,600);}
+async function livePush(){
+  const L=liveState();if(L.busy||!L.dirty||!L.ready)return;
+  L.busy=true;L.dirty=false;const merged=L.merged.slice();let retry=0;
+  try{
+    const {s,j}=await liveCall("save",{version:L.version,data:S,merged});
+    if(s===200){L.version=j.version;L.merged=L.merged.filter(x=>!merged.includes(x));if(!L.dirty)liveStatus("Saved");}
+    else if(s===409){L.merged=[];L.dirty=false;L.version=-1;L.busy=false;await livePull();toast("This was changed on another device, so the latest copy has been loaded. Check your last change.");}
+    else if(s===401){liveOut("You've been signed out. Sign in again to carry on.");}
+    else if(s===400||s===413){liveStatus("Not saved: ring Will",1);}
+    else throw new Error(String(s));
+  }catch(e){L.dirty=true;retry=5000;liveStatus("Not saved yet, trying again",1);}
+  L.busy=false;
+  if(L.dirty&&L.ready){clearTimeout(L.timer);L.timer=setTimeout(livePush,retry||100);}
+}
+const WEBCAT={"Dairy cattle":"Dairy cattle","Tractor or machinery":"Tractors & machinery","Milking parlour / tank / dairy equipment":"Milking parlours & dairy equipment","Forestry equipment":"Forestry equipment","Vehicle, 4x4 or trailer":"Pickups, 4x4s & cars"};
+const webAmount=v=>{const m=String(v||"").toLowerCase().replace(/,/g,"").match(/(\d+(?:\.\d+)?)\s*(k|m)?/);return m?Math.round(+m[1]*(m[2]==="k"?1e3:m[2]==="m"?1e6:1)):0;};
+function liveMerge(list){
+  const L=liveState();let last=null;
+  list.filter(e=>!L.merged.includes(e.id)).forEach(e=>{const f=e.f||{},id="E-"+nextEnq();
+    S.enquiries.unshift({id,name:f.name||"",farm:f.business||f.name||"",phone:f.phone||"",goods:f.asset==="Something else"&&f.message?f.message.slice(0,80):(f.asset||"Not said"),cat:WEBCAT[f.asset]||"Other",amount:webAmount(f.price),at:e.at,src:"Website quote form",email:f.email||"",location:f.location||"",deposit:f.deposit||"",term:f.term==="Not sure"?"":(f.term||""),supplier:f.supplier||"",message:f.message||""});
+    L.merged.push(e.id);last={id,name:f.name||"someone"};});
+  return last;
+}
+/* Don't redraw under somebody's hands: wait while a file is open or a box is being typed in. */
+const liveQuiet=()=>!$("doc").classList.contains("on")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+async function livePull(first){
+  const L=liveState();if(L.busy||L.dirty)return;
+  if(!first&&!liveQuiet())return;
+  L.busy=true;
+  try{
+    const {s,j}=await liveCall("load",{version:L.version});
+    if(s===401){L.busy=false;liveOut(first?"":"You've been signed out. Sign in again to carry on.");return;}
+    if(s!==200)throw new Error(String(s));
+    if(L.dirty||(!first&&!liveQuiet())){L.busy=false;return;}
+    let draw=first;
+    if(j.version!==L.version){S=migrate(j.data)||migrate(seed());M=Object.assign(DEF_M(),S.mins);S.mins=M;L.version=j.version;draw=true;}
+    L.ready=true;const got=liveMerge(j.enquiries||[]);L.busy=false;
+    if(got){if(route==="enq")FRESH='[data-enq="'+got.id+'"]';liveSave();draw=true;}
+    if(draw){$("view").classList.add("still");render();}
+    if(got)toast("New enquiry from your website: "+got.name);
+    liveStatus(L.dirty?"Saving":"Saved");
+    document.body.classList.remove("lv-lock");$("lvgate").hidden=true;
+  }catch(e){L.busy=false;if(first){liveGate("Can't reach the office system. Check your internet and try again.");}else liveStatus("No connection",1);}
+}
+function liveGate(msg){document.body.classList.add("lv-lock");$("lvgate").hidden=false;$("lvmsg").textContent=msg||"";setTimeout(()=>$("lvcode").focus(),50);}
+function liveOut(msg){const L=liveState();L.token="";L.ready=false;L.dirty=false;L.merged=[];L.version=-1;clearTimeout(L.timer);try{localStorage.removeItem("wadland-office-token")}catch(e){}closeDoc();$("view").innerHTML="";liveGate(msg);}
+function liveBoot(){
+  const L=liveState();
+  document.title="Wadland Finance office";
+  document.querySelector(".note>span").innerHTML='<b>Working copy</b>Joined to your website.<span class="long"> Customers and figures are samples, and no emails go out yet.</span>';
+  $("rewel").outerHTML='<span id="lvstat">Saved</span><span class="sep">|</span><button type="button" id="lvout">Sign out</button>';
+  $("reset").textContent="Put samples back";
+  const g=document.createElement("div");g.id="lvgate";g.hidden=true;
+  g.innerHTML='<form id="lvform"><img src="'+SITE+'/assets/img/logo.png" alt="Wadland Finance"><h1>Office sign-in</h1><label for="lvcode">Access code</label><input id="lvcode" class="in" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required><p id="lvmsg" role="alert"></p><button class="btn" id="lvgo">Sign in</button><p class="ref">Lost the code? Ring Will on <a href="tel:+447584065559">07584 065559</a>.</p></form>';
+  const st=document.createElement("style");st.textContent='#lvgate{position:fixed;inset:0;z-index:999;background:#f6f1e7;display:grid;place-items:center;padding:20px}#lvgate[hidden]{display:none}#lvform{background:#fff;border:1px solid #d9cdbb;border-top:6px solid #803537;padding:28px;width:min(380px,100%);box-sizing:border-box}#lvform img{width:100%;height:auto;margin-bottom:18px}#lvform h1{font-size:22px;margin:0 0 14px}#lvform label{display:block;margin-bottom:6px;font-weight:600}#lvform .in{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.08em}#lvform .btn{width:100%}#lvmsg{color:#a3262a;min-height:1.4em;margin:8px 0}.lv-lock{overflow:hidden}.lv-lock>*:not(#lvgate){visibility:hidden}#lvstat.bad{font-weight:700;text-decoration:underline}';
+  document.head.appendChild(st);document.body.appendChild(g);
+  $("lvout").onclick=async()=>{if(L.dirty){await livePush();if(L.dirty&&!confirm("Your last change hasn't saved. Sign out anyway?"))return;}liveCall("logout",{}).catch(()=>{});liveOut("");};
+  $("lvform").onsubmit=async e=>{e.preventDefault();const b=$("lvgo");b.disabled=true;$("lvmsg").textContent="";
+    try{const {s,j}=await liveCall("login",{code:$("lvcode").value});
+      if(s===200){L.token=j.token;try{localStorage.setItem("wadland-office-token",j.token)}catch(e){}$("lvcode").value="";await livePull(true);}
+      else $("lvmsg").textContent=s===401?"That code isn't right. Check it and try again.":s===429?"Too many tries. Wait 15 minutes and try again.":"Something went wrong at our end. Try again in a minute.";
+    }catch(x){$("lvmsg").textContent="Can't reach the office system. Check your internet and try again.";}
+    b.disabled=false;};
+  try{L.token=localStorage.getItem("wadland-office-token")||""}catch(e){}
+  if(L.token){document.body.classList.add("lv-lock");livePull(true);}else liveGate("");
+  setInterval(()=>{if(L.ready&&!document.hidden)livePull()},5000);
+  addEventListener("beforeunload",e=>{if(L.dirty||(L.busy&&L.merged.length)){e.preventDefault();e.returnValue="";}});
+}
+if(LIVE)liveBoot();else render();
 })();
 </script>
 </body>

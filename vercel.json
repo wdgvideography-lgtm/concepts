@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/wadland-office", "destination": "/wadland-finance/index.html" },
+    { "source": "/wadland-office/", "destination": "/wadland-finance/index.html" }
+  ]
+}
